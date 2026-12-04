@@ -1,0 +1,2237 @@
+{
+ "dizin": {
+  "plugin_01EHy1YLV4sSFaCaZ5zowWX2": {
+   "ad": "superpowers",
+   "tr": "Claude Code için en çok kurulan çekirdek skill kütüphanesi: test odaklı geliştirme (TDD), sistematik hata ayıklama, planlama ve ekip çalışması kalıpları. Claude'u 'disiplinli bir yazılımcı' gibi çalıştırır.",
+   "ne": "Her türlü yazılım işinde temel kurulum olarak. İlk kurulacak eklenti adayı.",
+   "o": 0,
+   "c": "gelistirme",
+   "ne_en": "As a baseline for any software work. A strong first plugin to install."
+  },
+  "plugin_016WkCjDZNAp2VwfqCc2ys5r": {
+   "ad": "frontend-design",
+   "tr": "Claude'un arayüz tasarımlarını jenerik 'yapay zekâ görünümünden' çıkarıp özgün, üretim kalitesinde frontend'lere dönüştüren resmî tasarım skill'i.",
+   "ne": "Web sayfası, panel, landing page gibi her türlü arayüz işinde.",
+   "o": 1,
+   "c": "tasarim",
+   "ne_en": "For any UI work: web pages, dashboards, landing pages."
+  },
+  "plugin_01NihsByPfMrNrrZNJ71sjDZ": {
+   "ad": "design",
+   "tr": "Tasarım iş akışlarını hızlandırır: eleştiri, tasarım sistemi yönetimi, UX yazımı, erişilebilirlik denetimi, araştırma sentezi ve geliştiriciye teslim şartnameleri.",
+   "c": "tasarim"
+  },
+  "plugin_01U1PuBFMyps7B5tUJWterQe": {
+   "ad": "small-business",
+   "tr": "Küçük işletmeler için hazır iş akışları. Kullandığın araçların çoğunu destekler; para veya müşteriyle ilgili her adımı sen onaylarsın.",
+   "c": "finans"
+  },
+  "plugin_01HsrifXEkNiRffGnsJjeCsW": {
+   "ad": "marketing",
+   "tr": "İçerik üretme, kampanya planlama ve pazarlama kanallarındaki performansı analiz etme. Marka sesini korur, rakipleri izler ve neyin işe yaradığını raporlar.",
+   "c": "pazarlama"
+  },
+  "plugin_016dnwu4WzteEYy8fvmDjLhm": {
+   "ad": "engineering",
+   "tr": "Mühendislik iş akışlarını kolaylaştırır: günlük toplantılar, kod incelemesi, mimari kararlar, olay müdahalesi ve teknik dokümantasyon.",
+   "c": "gelistirme"
+  },
+  "plugin_01HCuQuLxGMRQ7ttHKH7bRYV": {
+   "ad": "vercel",
+   "tr": "Vercel'in resmî eklentisi: Next.js ve Vercel platformu için 40 skill, dağıtım ajanları ve MCP.",
+   "ne": "Next.js/Vercel ile çalışıyorsanız.",
+   "o": 22,
+   "c": "devops",
+   "ne_en": "If you work with Next.js or Vercel."
+  },
+  "plugin_015Hrgog4AiEPSVU1rzCeFXS": {
+   "ad": "playwright",
+   "tr": "Microsoft'un Playwright MCP sunucusu: Claude gerçek bir tarayıcıyı açar, sayfalarda gezer, tıklar, form doldurur, ekran görüntüsü alır ve uçtan uca test yazar.",
+   "ne": "Web uygulamanızı Claude'a test ettirmek veya web otomasyonu için.",
+   "o": 5,
+   "c": "test",
+   "ne_en": "To have Claude test your web app or automate the browser."
+  },
+  "plugin_01QyHCxSMucjQpmhQU4hfvsP": {
+   "ad": "remotion",
+   "tr": "Remotion ile kodla video üretimi için skill'ler: animasyonlar, ses, altyazı, 3B ve en iyi uygulamalar.",
+   "ne": "React ile programatik video üretiyorsanız.",
+   "o": 27,
+   "c": "tasarim",
+   "ne_en": "If you produce videos programmatically with React."
+  },
+  "plugin_015bAW73cuf3cTDsGjbrieKN": {
+   "ad": "data",
+   "tr": "SQL yazma, veri setlerini keşfetme, görselleştirme ve panolar oluşturma; ham veriyi paydaşlar için anlaşılır bir hikâyeye çevirme.",
+   "c": "veri"
+  },
+  "plugin_01HSXhmNS9egGNRrRQxRREfe": {
+   "ad": "humanizer-blader",
+   "tr": "Yapay zekâ tarafından yazıldığı belli olan metinleri, söylediğini değiştirmeden doğal insan diline çeviren skill.",
+   "ne": "Blog yazısı, e-posta, rapor gibi metinlerde 'AI kokusunu' gidermek için.",
+   "o": 26,
+   "c": "icerik",
+   "ne_en": "To remove the 'AI smell' from blog posts, emails and reports."
+  },
+  "plugin_01H2b1SNCyLiDAHuAwB9oyru": {
+   "ad": "feature-dev",
+   "tr": "Yeni özellik geliştirmeyi kod keşfi, mimari tasarım ve kalite inceleme ajanlarıyla adım adım yürüten resmî iş akışı (/feature-dev).",
+   "ne": "Orta-büyük bir özelliği planlı biçimde eklemek için.",
+   "o": 10,
+   "c": "gelistirme",
+   "ne_en": "To add a medium or large feature in a planned way."
+  },
+  "plugin_01VbkhYbom9BSwYHPzgf867r": {
+   "ad": "slack",
+   "tr": "Slack MCP sunucusu üzerinden çalışma alanınla etkileşime girmeni ve Slack uygulamaları geliştirmeni sağlayan skill ve komutlar sunar.",
+   "c": "entegrasyon"
+  },
+  "plugin_019MTZkxwQYvwEBQZ3R1Aphi": {
+   "ad": "product-management",
+   "tr": "Özellik şartnameleri yazma, yol haritası planlama ve kullanıcı araştırmasını sentezleme. Paydaşları bilgilendirmeye ve rekabeti izlemeye yardım eder.",
+   "c": "finans"
+  },
+  "plugin_015xvoVFVanvd4nr52Do7ZFL": {
+   "ad": "productivity",
+   "tr": "Görevleri yönetir, günü planlar ve işle ilgili önemli bağlamı hatırlar. Takvim, e-posta ve sohbetle eşitlenerek her şeyi düzenli tutar.",
+   "c": "entegrasyon"
+  },
+  "plugin_0138UoTmrDkD4Ypf8C9PrBry": {
+   "ad": "legal",
+   "tr": "Kurum içi hukuk ekipleri için sözleşme incelemesi, NDA ön değerlendirmesi ve uyum iş akışlarını hızlandırır; hukuki metin taslağı ve emsal araştırması düzenlemeye yardım eder.",
+   "c": "hukuk"
+  },
+  "plugin_019ubZpA3S2x4Xbsq2iHt2ew": {
+   "ad": "telegram",
+   "tr": "Claude Code'u Telegram'a bağlayan bir mesajlaşma köprüsü; eşleştirme ve izin listelerini /telegram:access ile yönetirsin.",
+   "c": "entegrasyon"
+  },
+  "plugin_01A8s6U9zNVd1qqbLhjK69dB": {
+   "ad": "canva",
+   "tr": "Canva MCP sunucusuyla Canva tasarımlarını oluşturma, düzenleme, inceleme, yeniden boyutlandırma ve marka uygunluğu kontrolü için 6 skill sunar.",
+   "c": "tasarim"
+  },
+  "plugin_0111M8RYXWTkHsffqFq97nwz": {
+   "ad": "sales",
+   "tr": "Görüşme hazırlığı, özetleme ve takip, hesap araştırması, fırsat ve satış hattı incelemesi ile tahmin yazımı. CRM, e-posta, takvim ve sohbet araçlarıyla çalışır.",
+   "c": "pazarlama"
+  },
+  "plugin_01L15NTwEEYGLckJfUz6XWi9": {
+   "ad": "adobe",
+   "tr": "Adobe Creative Cloud araçlarını görsel, vektör, tasarım ve video işleri için Claude'a bağlar. Birden fazla dosyayı birlikte düzenleme ve farklı platformlara uyarlama gibi işleri destekler.",
+   "c": "tasarim"
+  },
+  "plugin_01NMeKbEPbSRL2twcewiSEZZ": {
+   "ad": "atlassian-mcp",
+   "tr": "Jira ve Confluence gibi Atlassian ürünlerine bağlanır; issue arar ve oluşturur, dokümanlara ve sprint'lere erişir.",
+   "c": "entegrasyon"
+  },
+  "plugin_013nz3YHswfyrGivPmgdEwzf": {
+   "ad": "unity",
+   "tr": "Unity'nin resmi eklentisi. Oyun geliştirme, gelir modeli (monetizasyon) ve performans iyileştirme konularında hazırlanmış 33 skill sunar.",
+   "c": "mobil"
+  },
+  "plugin_01HpFoxT4AXSomnsUsdNwNmJ": {
+   "ad": "pr-review-toolkit",
+   "tr": "Yorumları, testleri, hata yönetimini, tip tasarımını ve kod kalitesini ayrı ayrı inceleyen 6 uzman alt ajanlık PR inceleme seti.",
+   "ne": "Kapsamlı, çok yönlü bir PR incelemesi istediğinizde.",
+   "o": 11,
+   "c": "inceleme",
+   "ne_en": "When you want a thorough, multi-angle PR review."
+  },
+  "plugin_01AFwazU2BTWND9QztZYk5Lm": {
+   "ad": "skill-creator",
+   "tr": "Kendi skill'lerinizi oluşturmanızı, düzenlemenizi ve test etmenizi sağlayan resmî araç; skill performansını ölçer.",
+   "ne": "Tekrarlanan bir işinizi Claude'a kalıcı olarak öğretmek istediğinizde.",
+   "o": 6,
+   "c": "gelistirme",
+   "ne_en": "When you want to teach Claude a recurring task for good."
+  },
+  "plugin_018nsutC6TcBmEn1aMZx1WLp": {
+   "ad": "supabase",
+   "tr": "Supabase veritabanı, kimlik doğrulama ve depolama işlemlerini Claude'dan yönetin (resmî MCP + skill'ler).",
+   "ne": "Supabase kullanan projelerde.",
+   "o": 18,
+   "c": "veri",
+   "ne_en": "In projects that use Supabase."
+  },
+  "plugin_01JTAeRBKz5qZmrFddrzgi1w": {
+   "ad": "desktop-commander",
+   "tr": "Terminal komutları, süreç yönetimi ve metin, kod, PDF, DOCX, Excel gibi dosyalar üzerinde işlem yapan MCP sunucusu.",
+   "c": "arac"
+  },
+  "plugin_01FCA2iXVUFm4QfQTykpCmUp": {
+   "ad": "finance",
+   "tr": "Finans ve muhasebe işlerini kolaylaştırır: yevmiye kayıtları, mutabakat, mali tablolar, sapma analizi, denetim hazırlığı ve ay sonu kapanışı.",
+   "c": "finans"
+  },
+  "plugin_01ByNK96rdBp7356mRiU9UBM": {
+   "ad": "skills-for-real-engineers",
+   "tr": "Matt Pocock'un 'gerçek mühendisler için' skill seti: sorgulayıcı planlama, şartname/ticket akışları, TDD ve TypeScript uzmanlığı.",
+   "ne": "TypeScript ağırlıklı, disiplinli mühendislik isteyenler için.",
+   "o": 16,
+   "c": "gelistirme",
+   "ne_en": "For TypeScript-heavy work that needs disciplined engineering."
+  },
+  "plugin_01TMFRmzYxAFEnvSDaES5sMX": {
+   "ad": "context7",
+   "tr": "Kütüphane ve framework'lerin GÜNCEL dokümantasyonunu Claude'a anında getirir; eski API'lerle kod yazma hatalarını azaltır. Uzak sunucu — Node.js gerekmez.",
+   "ne": "Next.js, React, Laravel gibi hızlı değişen teknolojilerle çalışırken.",
+   "o": 3,
+   "c": "dokuman",
+   "ne_en": "When working with fast-moving tech such as Next.js, React or Laravel."
+  },
+  "plugin_01AnRf8DdeVetJo1m8RMZMw1": {
+   "ad": "bio-research",
+   "tr": "Klinik öncesi araştırma araçlarına ve veri tabanlarına (literatür taraması, genomik analiz, hedef önceliklendirme) bağlanarak erken aşama yaşam bilimleri Ar-Ge'sini hızlandırır.",
+   "c": "bilim"
+  },
+  "plugin_01X1h8zYr916YSekmWLnU9Lv": {
+   "ad": "plugin-management",
+   "tr": "Kurumunun araç ve iş akışlarına uygun eklentiler oluşturmanı, özelleştirmeni ve yönetmeni sağlar; MCP sunucularını ve şablonları ayarlamaya yardım eder.",
+   "c": "arac"
+  },
+  "plugin_01MkFZwCXx2sgwCsYBY7hesv": {
+   "ad": "claude-security-plugin",
+   "tr": "Bir ajan ekibi kodu haritalar, sömürülebilir açıkları arar ve her bulguyu sorgular; yamaları bir ajan paneli analiz eder, istersen uygularsın.",
+   "c": "guvenlik"
+  },
+  "plugin_01CFsqYWU2wWxAdUeLYrd4jG": {
+   "ad": "stripe",
+   "tr": "Stripe ile geliştirme yapmak için skill, alt ajan, komut, hook ve MCP sunucusu sunan eklenti.",
+   "c": "finans"
+  },
+  "plugin_012AU77HkaAuTLP2yChmqXZu": {
+   "ad": "operations-anthropics-ychmqxzu",
+   "tr": "İş operasyonlarını düzenler: tedarikçi yönetimi, süreç dokümantasyonu, değişim yönetimi, kapasite planlama ve uyum takibi.",
+   "c": "finans"
+  },
+  "plugin_01MC5nV2ZqW1XsGJ4LNtxZkX": {
+   "ad": "claude-code-setup",
+   "tr": "Kod tabanını inceleyip projeye uygun Claude Code otomasyonlarını (hook, skill, MCP sunucusu, alt ajan) önerir.",
+   "c": "ajan"
+  },
+  "plugin_01NAd3dsgXFVGMy1fdytdPFp": {
+   "ad": "figma",
+   "tr": "Figma'nın resmî MCP sunucusu ve skill'leri: tasarımları doğrudan koda dönüştürme, bileşenleri ve değişkenleri okuma.",
+   "ne": "Figma'daki tasarımı birebir koda dökmek için.",
+   "o": 17,
+   "c": "tasarim",
+   "ne_en": "To turn a Figma design into code faithfully."
+  },
+  "plugin_01PmEcZwv4mEjdZ5m6yd7Pkz": {
+   "ad": "unreal-engine-skills",
+   "tr": "Unreal Editor'ü Claude Code'dan MCP ile doğrudan yönetmeni sağlar. Aktörler, blueprint'ler, malzemeler, Niagara, Sequencer gibi 30'dan fazla araç grubunda yüzlerce araç sunar.",
+   "c": "mobil"
+  },
+  "plugin_01S65wMjDyPfGSBaqWKdSVkb": {
+   "ad": "hostinger-connector",
+   "tr": "Hostinger hizmetlerini (web siteleri, alan adı ve DNS, e-posta, WordPress, VPS vb.) dağıtıp yönetmeni sağlar. Uzak MCP sunucusu olarak çalışır, tarayıcıdan OAuth ile giriş yapılır.",
+   "c": "devops"
+  },
+  "plugin_01C6GUm4RjB18UXz4nswo3jR": {
+   "ad": "code-review-anthropics",
+   "tr": "Pull request'leri birden çok uzman ajanla inceleyen ve yalnızca güven puanı yüksek bulguları raporlayan resmî kod inceleme komutu (/code-review).",
+   "ne": "PR açmadan veya birleştirmeden önce son kontrol için.",
+   "o": 2,
+   "c": "inceleme",
+   "ne_en": "As a final check before opening or merging a PR."
+  },
+  "plugin_01GeKBm9wT4TEFYH32DvEcVo": {
+   "ad": "expo",
+   "tr": "Expo uygulamalarını geliştirme, yayımlama, yükseltme ve hata ayıklama için resmi Expo skill'leri ve MCP sunucusu.",
+   "c": "mobil"
+  },
+  "plugin_014b7GAaN2CXWRovTnuWiiXN": {
+   "ad": "discord",
+   "tr": "Claude Code'u Discord'a bağlayan bir mesajlaşma köprüsü; eşleştirme ve izin listelerini /discord:access ile yönetirsin.",
+   "c": "entegrasyon"
+  },
+  "plugin_01PvJ7iKixTV6hcWU6ZdktXU": {
+   "ad": "shopify-ai-toolkit",
+   "tr": "Ayrıntılı açıklaması olmayan Shopify eklentisi; 2 skill ve 2 hook içerir, depo CLI ve IDE'ler için ajan eklentileri sunuyor.",
+   "c": "gelistirme"
+  },
+  "plugin_01JG8UYsyjGG78nRUjqX4zDy": {
+   "ad": "claude-md-management",
+   "tr": "Projelerdeki CLAUDE.md dosyalarını denetleyip iyileştirir ve oturumda öğrenilenleri kalıcı talimatlara dönüştürür.",
+   "ne": "Claude'un projenizi her seferinde daha iyi tanıması için.",
+   "o": 8,
+   "c": "bellek",
+   "ne_en": "So Claude knows your project better every session."
+  },
+  "plugin_01PqegdHovgt1xRQarhh9gSr": {
+   "ad": "microsoft-docs",
+   "tr": "Azure, .NET, Windows ve diğer Microsoft ürünlerinin resmi dokümantasyonuna, API başvurularına ve kod örneklerine erişim sağlar.",
+   "c": "dokuman"
+  },
+  "plugin_01EQqFBo4Dpi1tnmDTkJXKLU": {
+   "ad": "sentry",
+   "tr": "Sentry'yi kullanarak hata ayıklamaya yardım eden, MCP ve skill yetenekleri sunan eklenti.",
+   "c": "izleme"
+  },
+  "plugin_01MyKgvwreqUYd1r6dDtjjdH": {
+   "ad": "human-resources",
+   "tr": "İnsan kaynakları işleri için: işe alım, işe başlama, performans değerlendirmesi, ücret analizi ve politika danışmanlığı.",
+   "c": "finans"
+  },
+  "plugin_01Q95PB4GN9wQRfafwfVMjBG": {
+   "ad": "linear",
+   "tr": "Linear'a bağlanır; issue oluşturma, proje yönetimi, durum güncelleme ve çalışma alanında arama yapabilirsin.",
+   "c": "entegrasyon"
+  },
+  "plugin_01N5ZwmqQgssDR3QMy1Mguvw": {
+   "ad": "pdf-viewer",
+   "tr": "PDF'leri canlı etkileşimli bir görüntüleyicide görme, not ekleme ve imzalama. Formları görsel geri bildirimle doldurur, onay damgası ve imza ekler, işaretli kopyayı indirtir.",
+   "c": "arac"
+  },
+  "plugin_01MPG8MvUC7j7HBGBLof3HSP": {
+   "ad": "cloudflare",
+   "tr": "Cloudflare Workers, Pages, D1, R2 ve diğer Cloudflare hizmetleri için resmî skill'ler ve uzak MCP sunucusu.",
+   "ne": "Cloudflare üzerinde uygulama yayınlıyorsanız.",
+   "o": 21,
+   "c": "devops",
+   "ne_en": "If you deploy apps on Cloudflare."
+  },
+  "plugin_012ekFBTpAtGio1Cq2rof1yp": {
+   "ad": "posthog",
+   "tr": "PostHog analitiği, özellik bayrakları, deneyler, hata takibi ve içgörülere erişim sağlar; isteğe bağlı olarak oturumları PostHog'a aktarır.",
+   "c": "izleme"
+  },
+  "plugin_01JP7SGaKGWMK6hV9hCgm96m": {
+   "ad": "github",
+   "tr": "GitHub'ın resmî MCP sunucusu: issue, pull request, kod arama ve depo yönetimini Claude'dan yapın.",
+   "ne": "GitHub'da iş takibi ve PR yönetimini sohbetten yapmak için.",
+   "uyari": "GitHub kişisel erişim jetonu (PAT) gerekir.",
+   "o": 4,
+   "c": "gelistirme",
+   "ne_en": "To manage GitHub issues and PRs from the chat.",
+   "uyari_en": "Requires a GitHub personal access token (PAT)."
+  },
+  "plugin_01BKi4GkxCGdNFF7AZrV6dVn": {
+   "ad": "superdesign",
+   "tr": "Superdesign sonsuz tuvalinde arayüz, sunum ve pazarlama grafikleri tasarlar veya yeniden tasarlar; onaylı taslaklar ve dallanabilir versiyonlarla çalışır.",
+   "c": "tasarim"
+  },
+  "plugin_01FNdxfWFwpKf2VnA2W1ASZZ": {
+   "ad": "video-shotcraft",
+   "tr": "Remotion ile sinematik ürün tanıtım videoları hazırlar: çekim tarifleri, hareket önizlemeleri, yeniden kullanılabilir bileşenler, ses efektleri ve hazır şablon içerir.",
+   "c": "icerik"
+  },
+  "plugin_016wbqmiDvQGTdeBgv5jieuy": {
+   "ad": "brand-voice",
+   "tr": "Mevcut belge ve konuşmalardan marka sesini çıkarır, uygulanabilir yönergeler üretir ve yapay zekayla yazılan içeriği bu tona göre denetler.",
+   "c": "icerik"
+  },
+  "plugin_01J1kkip18C8aSz9JV3V2uv2": {
+   "ad": "equity-research",
+   "tr": "Hisse araştırması araçları: bilanço ve kazanç analizi, kapsama başlatma raporları ve araştırma iş akışları.",
+   "c": "finans"
+  },
+  "plugin_01BQKGRNrB73v7htZcidMUHU": {
+   "ad": "firecrawl",
+   "tr": "Tek komutla web'de arama yapar, sayfaları kazır, tarar ve haritalar; güncel web ve geliştirici dokümanlarına erişim sağlar.",
+   "c": "dokuman"
+  },
+  "plugin_01LGBxE5BHvK5dZF6ou3aqEf": {
+   "ad": "imessage",
+   "tr": "Claude Code için iMessage kanalı; chat.db'yi doğrudan okur, AppleScript ile mesaj gönderir. Eşleştirme ve izin listeleri /imessage:access ile yönetilir.",
+   "c": "entegrasyon"
+  },
+  "plugin_01MCSRwmWEEXmvBG7yR6z1tG": {
+   "ad": "obsidian",
+   "tr": "Yerel Obsidian kasalarıyla çalışmak için Obsidian CLI ve skill'ler sunar: Markdown, Bases, Canvas, Sync, Publish, web içeriği çıkarma ve şablonlar.",
+   "c": "dokuman"
+  },
+  "plugin_01HGtSnvRokiy8TtWCpGNbGQ": {
+   "ad": "exa-deep-research",
+   "tr": "Exa ile web araması, içerik çekme ve çok adımlı araştırma yapmak için MCP araçları ve skill'ler sunar.",
+   "c": "dokuman"
+  },
+  "plugin_013tXApMKxxVX9WB2935CxEC": {
+   "ad": "commit-commands",
+   "tr": "Commit atma, push etme ve pull request açmayı tek komuta indiren git iş akışı komutları.",
+   "ne": "Git işlerini hızlandırmak için.",
+   "o": 12,
+   "c": "gelistirme",
+   "ne_en": "To speed up everyday Git work."
+  },
+  "plugin_01QCL2tXoZfWQ824WeMyCUMt": {
+   "ad": "aws-core",
+   "tr": "AWS'de uygulama geliştirme, dağıtım ve işletme için altyapı kodu (CDK, CloudFormation) ve temel servislere dair 25 skill ile MCP sunucusu sunar.",
+   "c": "devops"
+  },
+  "plugin_011QnL7NVU9yKGFYDrmeJ6tL": {
+   "ad": "enterprise-search",
+   "tr": "E-posta, sohbet, belgeler ve wiki'ler dahil şirketin tüm araçlarında tek yerden arama yapar; uygulamalar arasında geçiş gerektirmez.",
+   "c": "dokuman"
+  },
+  "plugin_0169Sn8x5BnKRTvikV8TUX3S": {
+   "ad": "code-simplifier",
+   "tr": "Yeni yazılan kodu işlevini bozmadan sadeleştiren, okunabilirliği ve bakımı kolaylaştıran resmî alt ajan.",
+   "ne": "Claude bir özellik bitirdikten sonra temizlik turu için.",
+   "o": 7,
+   "c": "inceleme",
+   "ne_en": "For a clean-up pass after Claude finishes a feature."
+  },
+  "plugin_01RaeWBGjaiekDknYxuQoWKr": {
+   "ad": "commercial-legal",
+   "tr": "Satıcı sözleşmelerini, NDA'ları ve SaaS aboneliklerini oyun kitabına göre inceler; yenileme ve iptal tarihlerini takip eder, onaycıya yönlendirir ve incelemeyi iş ekibine anlaşılır özete çevirir.",
+   "c": "hukuk"
+  },
+  "plugin_01U5eeASuPfvks9FQ275ueD5": {
+   "ad": "customer-support",
+   "tr": "Destek taleplerini sınıflandırır, yanıt taslağı yazar, sorunları yükseltir ve bilgi tabanı oluşturur. Çözülen sorunları self-servis içeriğe dönüştürür.",
+   "c": "entegrasyon"
+  },
+  "plugin_01SR2nZ5LzhtkGcomqrEdGAn": {
+   "ad": "plugin-dev",
+   "tr": "Ajan, komut, hook ve MCP entegrasyonu içeren Claude Code eklentileri geliştirmek için skill ve ajanlardan oluşan araç seti.",
+   "c": "gelistirme"
+  },
+  "plugin_019GTc7zXekParDCYuLqytDL": {
+   "ad": "wix-ai-website-builder-custom-domains",
+   "tr": "Sohbet içinden Wix ile site kurmanı ve alan adı almanı sağlar. İstediğin işlevlere göre eksiksiz bir site oluşturur; 15 skill ve bir MCP içerir.",
+   "c": "gelistirme"
+  },
+  "plugin_01MVyeJmp4p8FRf7bdQDcQdj": {
+   "ad": "gitlab",
+   "tr": "GitLab'a bağlanır; depoları, merge request'leri, CI/CD hatlarını, issue'ları ve wiki'leri yönetebilirsin.",
+   "c": "gelistirme"
+  },
+  "plugin_01D7i22C14xn5a8mw3dTqRZ3": {
+   "ad": "market-researcher",
+   "tr": "Bir sektör veya temadan sektör genel görünümü, rekabet ortamı, emsal karşılaştırmaları ve fikir kısa listesi çıkarır.",
+   "c": "finans"
+  },
+  "plugin_01KcREhL2QMiRR8YATnLgxEq": {
+   "ad": "code-modernization",
+   "tr": "Eski kod tabanlarını /modernize ile adım adım yeniler: değerlendirme, harita, koddan çıkarılan iş kuralları, onaylı plan, sonra yükseltme veya yeniden yazım ve doğrulama.",
+   "c": "inceleme"
+  },
+  "plugin_012JuxjRHWh8PpfkVqRQFMmr": {
+   "ad": "resend",
+   "tr": "Resend ile e-posta gönderme ve alma, React Email ile şablon hazırlama ve e-posta teslim edilebilirliği için iyi uygulamaları kapsayan skill'ler ve bir MCP içerir.",
+   "c": "entegrasyon"
+  },
+  "plugin_01DPj6zRvnrEDJmxQQxau3sh": {
+   "ad": "hookify",
+   "tr": "Konuşmadaki istenmeyen davranışları analiz edip bunları engelleyen hook'ları kolayca oluşturur (/hookify).",
+   "ne": "Claude'un tekrar eden bir hatasını kalıcı kuralla durdurmak için.",
+   "o": 23,
+   "c": "ajan",
+   "ne_en": "To stop a mistake Claude keeps repeating with a permanent rule."
+  },
+  "plugin_01A12nLYcve5NkNi7GDoCFew": {
+   "ad": "ralph-loop",
+   "tr": "Claude'u aynı görev üzerinde tamamlanana kadar tekrar tekrar çalıştıran 'Ralph Wiggum' döngü tekniği; uzun, otonom işler için.",
+   "ne": "Net bir bitiş kriteri olan uzun görevleri gözetimsiz yürütmek için.",
+   "uyari": "Kontrolsüz döngü kullanım limitinizi hızla tüketebilir; bitiş koşulunu net yazın.",
+   "o": 13,
+   "c": "ajan",
+   "ne_en": "To run long tasks with a clear finish line unattended.",
+   "uyari_en": "An unchecked loop can burn through your usage limit fast; state the stop condition clearly."
+  },
+  "plugin_019XfZcrVENXY37vtanXhHma": {
+   "ad": "claude-for-manufacturing",
+   "tr": "Üretim tesisleri için skill'ler: dışa aktarımları tek veri setinde birleştirme, çizimlerden sipariş üretimi fiyatlama, uygunsuzluk ve 8D raporları, arıza teşhisi ve sabah rakamlarını raporlama.",
+   "c": "finans"
+  },
+  "plugin_01RwHQq1teL1M7XDzyh8VDut": {
+   "ad": "litigation-legal",
+   "tr": "Dava portföyünü yönetir (dosyalar, süreler, saklama talimatları, dış avukatlar) ve iddia tabloları, kronolojiler, ifade hazırlığı, gizlilik kayıtları ve dilekçe taslakları üretir.",
+   "c": "hukuk"
+  },
+  "plugin_01Lq4PM8AsXvFzi312wJn2jW": {
+   "ad": "ip-legal",
+   "tr": "Fikri mülkiyet için marka taraması, işletme özgürlüğü ön değerlendirmesi, buluş bildirimlerinin ilk patent uygunluğu kontrolü, ihtar ve DMCA yazıları ile açık kaynak uyumu denetimi yapar.",
+   "c": "hukuk"
+  },
+  "plugin_01RU1wohTaaFcjmELeetA5A4": {
+   "ad": "coderabbit",
+   "tr": "Yapay zekânın yazdığı koda güvenmeye yardım eden CodeRabbit'in kod inceleme ve denetim araçlarını Claude Code'a getirir.",
+   "c": "inceleme"
+  },
+  "plugin_01Bum4QJpVjX6cHrbAyyGsCR": {
+   "ad": "firebase",
+   "tr": "Firebase projelerini Claude'dan yönetin: Firestore, kimlik doğrulama, hosting ve fonksiyonlar.",
+   "ne": "Firebase tabanlı uygulamalarda.",
+   "o": 19,
+   "c": "veri",
+   "ne_en": "In Firebase-based apps."
+  },
+  "plugin_01U3dn9FAAWkAriPixdSB6XF": {
+   "ad": "railway",
+   "tr": "Railway üzerinde uygulama ve altyapıyı dağıtma, yapılandırma, izleme ve sorun giderme için skill ve barındırılan MCP sunucusu sunar.",
+   "c": "devops"
+  },
+  "plugin_017Fey8pNiHSaiPt3QesfMLE": {
+   "ad": "render",
+   "tr": "Render üzerinde uygulama dağıtma, hata ayıklama ve izleme. Skill'ler, bir alt ajan, komutlar, render.yaml doğrulama hook'u ve hazır ayarlı Render MCP sunucusu içerir.",
+   "c": "devops"
+  },
+  "plugin_01Qm8rHer4a3tWSLXPWyvcGy": {
+   "ad": "mcp-server-dev",
+   "tr": "Claude ile çalışan MCP sunucuları tasarlamak ve kurmak için dağıtım modelleri, araç tasarımı, kimlik doğrulama ve MCP uygulamaları konusunda rehberlik eden skill'ler.",
+   "c": "gelistirme"
+  },
+  "plugin_01VzERwShUgnp5FNXCsa6BSy": {
+   "ad": "zapier",
+   "tr": "8.000'den fazla uygulamayı Claude'a bağlar; Zapier eylemlerini keşfedip etkinleştirmeni ve çalıştırmanı sağlar.",
+   "c": "entegrasyon"
+  },
+  "plugin_01AY5nMLjRQemg6Jufuh98cR": {
+   "ad": "privacy-legal",
+   "tr": "Veri işleme faaliyetlerini sınıflandırır, etki değerlendirmeleri (PIA) üretir, veri işleme sözleşmelerini inceler, yasal sürelere uygun erişim talebi yanıtları yazar ve politika sapmalarını izler.",
+   "c": "hukuk"
+  },
+  "plugin_015NGD3LihFvUrKakVZ21LK5": {
+   "ad": "private-equity",
+   "tr": "Özel sermaye (private equity) için anlaşma bulma ve iş akışı araçları: şirket keşfi, CRM entegrasyonu ve kurucularla iletişim.",
+   "c": "finans"
+  },
+  "plugin_01H22Hfe7tm4y5NQNffQ1i5H": {
+   "ad": "browser-use",
+   "tr": "Claude'a gerçek bir tarayıcı verir (Chrome'un veya Browser Use Cloud): gezinme, veri çekme, form doldurma, site testi ve ekran görüntüsü.",
+   "c": "test"
+  },
+  "plugin_01BWYasvRG6BHLjrRhGYBsVn": {
+   "ad": "investment-banking",
+   "tr": "Yatırım bankacılığı için verimlilik araçları: müşteri ve piyasa görüşleri, sunum hazırlama, finansal analiz ve işlem yönetimi.",
+   "c": "finans"
+  },
+  "plugin_0137QzrMDjBQSbSFgSfwhoUz": {
+   "ad": "deploy-on-aws",
+   "tr": "Mimari önerisi, maliyet tahmini ve altyapı kodu ile AWS'ye uygulama dağıtır; draw.io XML biçiminde mimari diyagramı üretir.",
+   "c": "devops"
+  },
+  "plugin_01CXqfjs2NwfE5V8SrMrnakx": {
+   "ad": "huggingface-skills",
+   "tr": "hf komut satırı aracıyla Hugging Face Hub işlemleri: depo yönetimi, işler, veri setleri, modeller ve Spaces.",
+   "c": "veri"
+  },
+  "plugin_013dk5DgFhaGYkThd5xxR2xY": {
+   "ad": "model-builder",
+   "tr": "DCF, LBO, 3 kalemli model ve emsal analizi gibi finansal modelleri doğrudan Excel içinde kurar.",
+   "c": "finans"
+  },
+  "plugin_01NHhWgHyH3JsN1gtunxx458": {
+   "ad": "session-report",
+   "tr": "Yerel oturum kayıtlarından token kullanımı, önbellek verimi, alt ajanlar, skill'ler ve en pahalı istemleri gösteren incelenebilir bir HTML raporu üretir.",
+   "c": "bellek"
+  },
+  "plugin_01WtMpZuoEUMdwTwV3oHf8rF": {
+   "ad": "neon",
+   "tr": "Neon arka ucunu yönetmek için skill'ler sunar: Postgres, kimlik doğrulama, gerçek zamanlı özellikler, nesne depolama, fonksiyonlar, Data API ve AI Gateway.",
+   "c": "veri"
+  },
+  "plugin_01KsAVH8k9QhYsANH62Mg8Rz": {
+   "ad": "mongodb-self-managed-mcp",
+   "tr": "Bağlantı dizesiyle herhangi bir MongoDB'ye bağlanır; veriyi keşfetme, koleksiyon yönetme ve sorgu iyileştirme için MCP sunucusu ve skill'ler sunar.",
+   "c": "veri"
+  },
+  "plugin_0142s5xVpCicSv6PyxoA4zoM": {
+   "ad": "law-student",
+   "tr": "Hukuk öğrencileri için Sokratik tekrar, dava özetleri, konu taslakları, baro sınavı hazırlığı, IRAC alıştırması notlandırma ve çalışma planı. Ödevi öğrenci yerine yazmaz.",
+   "c": "egitim"
+  },
+  "plugin_01PVxF6gp7yiXzE5esxW13JX": {
+   "ad": "playground",
+   "tr": "Görsel kontroller, canlı önizleme ve kopyalanabilir istem çıktısı olan, tek dosyalık etkileşimli HTML deneme alanları oluşturur.",
+   "c": "gelistirme"
+  },
+  "plugin_01Ms42pvmy3zXSgDFiR7orxN": {
+   "ad": "cocounsel-legal",
+   "tr": "CoCounsel Legal ile Westlaw ve Practical Law kaynaklarına bağlantılı atıflar içeren kapsamlı Westlaw Deep Research raporları sunar.",
+   "c": "hukuk"
+  },
+  "plugin_01KoJM9x9brkb7A6b6NAaLi4": {
+   "ad": "employment-legal",
+   "tr": "İşe alım ve işten çıkarmalarda eyalet bazlı risk işaretleri verir, çalışanları sınıflandırır, izin sürelerini takip eder, iç soruşturmaları yürütür ve politika taslakları hazırlar.",
+   "c": "hukuk"
+  },
+  "plugin_01Fazd36tx8fGKuiHpxiViPP": {
+   "ad": "dataverse",
+   "tr": "Microsoft Dataverse için kayıt işlemleri, toplu veri işleri, gelişmiş sorgular, şema, yönetim, güvenlik ve çözüm yaşam döngüsünü kapsayan 9 skill sunar.",
+   "c": "veri"
+  },
+  "plugin_017CkmvTyreEMZMhdtoQ2Pgv": {
+   "ad": "qt-development-skills",
+   "tr": "Qt yazılım geliştirme için skill'ler: Qt C++/QML kod incelemesi, QML kodlama ve belgeleme. Yapay zeka çıktısının dikkatle kontrol edilmesi gerektiği belirtiliyor.",
+   "c": "gelistirme"
+  },
+  "plugin_01H332wKFDJtBJeiU6ze3ZR5": {
+   "ad": "netlify",
+   "tr": "Netlify platformu için 15 skill ve bir MCP sunucusu getirir; Netlify üzerinde site geliştirme ve dağıtım işlerinde Claude'a yardımcı olur.",
+   "c": "devops"
+  },
+  "plugin_01MfWZvLT1xbkna3wSVxghjb": {
+   "ad": "nvidia-skills",
+   "tr": "GPU hızlandırma, CUDA, yapay zeka ajanları, eğitim, çıkarım, robotik ve Omniverse gibi işler için doğru NVIDIA skill'ini bulmaya yardım eder.",
+   "c": "gelistirme"
+  },
+  "plugin_01R1FQdXm5wMe3Cmqz8eJfhL": {
+   "ad": "earnings-reviewer",
+   "tr": "Kazanç görüşmelerini ve dosyalamaları okuyup model güncellemesine ve not taslağına dönüştürür.",
+   "c": "finans"
+  },
+  "plugin_018MPJJp3o3FDbyyiV6hsprE": {
+   "ad": "aikido",
+   "tr": "Aikido Security ile kodu (SAST, sırlar, IaC) tarar ve Aikido akışındaki tüm sorunları listeler.",
+   "c": "guvenlik"
+  },
+  "plugin_014T58JGTJZ7fApfDdnbvVeM": {
+   "ad": "asana",
+   "tr": "Asana MCP sunucusuna bağlanarak görev oluşturma ve yönetme, proje arama ve atamaları güncelleme imkânı verir. Kendi Asana OAuth uygulamanın kurulmasını gerektirir.",
+   "c": "entegrasyon"
+  },
+  "plugin_01E8Y18pVPaJxSehAMQ8hwc4": {
+   "ad": "project-artifact",
+   "tr": "Proje durumunu özetleyen sekmeli bir durum sayfası üretip yayımlar: genel bakış, iş akışı sırası, sonraki adımlar, riskler ve kararlar gibi bölümler.",
+   "c": "finans"
+  },
+  "plugin_01QFRch9J615HUjPwsHycJ94": {
+   "ad": "liquid-skills",
+   "tr": "Shopify temaları için Liquid dilinin temellerini, CSS/JS/HTML kodlama standartlarını ve WCAG erişilebilirlik kalıplarını Claude'a öğreten 3 skill içerir.",
+   "c": "gelistirme"
+  },
+  "plugin_013o3WvNmLGQARbHrN7NwnKf": {
+   "ad": "datadog",
+   "tr": "Hazır Datadog MCP sunucusuyla log, metrik, iz ve panoları sohbet ederek sorgulamanı sağlar. Eklenti önizleme aşamasında.",
+   "c": "izleme"
+  },
+  "plugin_0148pWa7d55Rsk6YFHFJYLYk": {
+   "ad": "pitch-agent",
+   "tr": "Emsaller, benzer işlemler ve LBO analizinden markalı bir sunum dosyasına kadar baştan sona pitch hazırlar.",
+   "c": "finans"
+  },
+  "plugin_01FSGXjkHHNTchp5B6WJJYxD": {
+   "ad": "intercom",
+   "tr": "Intercom çalışma alanını Claude'a bağlar: konuşmaları arama, destek örüntülerini inceleme, kişi ve şirket bilgilerine bakma ve Intercom Messenger'ı kurma.",
+   "c": "entegrasyon"
+  },
+  "plugin_01QHmzsqvERUkKPRnaXmywpi": {
+   "ad": "sonarqube",
+   "tr": "SonarQube'un kod kalitesi ve güvenlik denetimlerini ajanın kodlama döngüsüne getirir: hata, açık ve sızan sır taraması.",
+   "c": "guvenlik"
+  },
+  "plugin_01ML1DrUm3ECMrF117PRqR2H": {
+   "ad": "serena",
+   "tr": "Kodu anlamsal düzeyde anlayan MCP araç seti: sembol bazlı arama ve düzenleme ile büyük projelerde verimli çalışma.",
+   "ne": "Büyük, çok dosyalı kod tabanlarında.",
+   "o": 25,
+   "c": "gelistirme",
+   "ne_en": "In large, many-file codebases."
+  },
+  "plugin_01RhRGSmpytvAdFGjiyxymmQ": {
+   "ad": "claude-for-msft-365-install",
+   "tr": "Claude Office eklentisi için Vertex AI, Bedrock, Azure AI Foundry veya LLM ağ geçidi üzerinden doğrudan bulut erişimi kurar; eklenti manifestini hazırlar ve Azure yönetici onayında yol gösterir.",
+   "c": "devops"
+  },
+  "plugin_01EGzXVmK4mP5WHzF4z8KN3u": {
+   "ad": "auth0",
+   "tr": "Auth0 için hızlı başlangıç rehberleri, başka sağlayıcılardan geçiş ve çok faktörlü kimlik doğrulama (MFA) skill'leri sunar.",
+   "c": "guvenlik"
+  },
+  "plugin_01VZZDRBYpgMhMSNHTU2k65B": {
+   "ad": "ruflo-ai-team",
+   "tr": "Claude'a işi bölüştüren, ilerlemeyi koordine eden, onaylı bağlamı hatırlayan ve kanıta dayalı sonuç döndüren, kiracı bazında yalıtılmış bir yapay zeka ekibi kazandırır.",
+   "c": "ajan"
+  },
+  "plugin_01GumQGnWyWgYxiV3RGz1y46": {
+   "ad": "text-to-cad",
+   "tr": "STEP, GLB, STL veya 3MF biçiminde 3B model üretmek için yerel iş akışları sunar; üretime uygunluk kontrolü, mühendislik çizimleri ve 3B yazıcı, sac, CNC bağlantıları da içerir.",
+   "c": "mobil"
+  },
+  "plugin_018XgL2ZbwBA7bVrRvr6smTp": {
+   "ad": "math-olympiad",
+   "tr": "IMO, Putnam, USAMO gibi yarışma matematiği sorularını çözer. Kanıtları temiz bağlamlı doğrulayıcılarla sınar; emin olunamayan durumda tahmin yürütmek yerine çekimser kalır.",
+   "c": "bilim"
+  },
+  "plugin_01NfSuUV6T89Z9eixvK9WG9R": {
+   "ad": "receipts",
+   "tr": "Kişisel Claude Code etki raporu hazırlar: neleri tamamladığın, hangi projelere gittiği ve her projenin kullanımdaki payı. Yerel transkriptleri ve salt okunur git bilgisini kullanır.",
+   "c": "arac"
+  },
+  "plugin_01CcfNTfiUK85Hnx7ZfHTrgv": {
+   "ad": "sentry-cli",
+   "tr": "Sentry'ye komut satırından erişmek için Sentry CLI kullanımını öğreten bir skill içerir.",
+   "c": "izleme"
+  },
+  "plugin_01LyESfYj28vzXm1WgdtjL9S": {
+   "ad": "meeting-prep-agent",
+   "tr": "Her müşteri toplantısından önce bir bilgi dosyası (brifing paketi) hazırlar.",
+   "c": "finans"
+  },
+  "plugin_01L4iJfQfehLkbShYVJXhFWL": {
+   "ad": "month-end-closer",
+   "tr": "Ay sonu kapanışı için tahakkuklar, devir hesapları ve sapma yorumlarını hazırlar.",
+   "c": "finans"
+  },
+  "plugin_0142kSBtHi78Kc7jPxBnZRxn": {
+   "ad": "agent-sdk-dev",
+   "tr": "Claude Agent SDK ile uygulama geliştirmeye yardım eden ajanlar ve komut içerir.",
+   "c": "ajan"
+  },
+  "plugin_01Chjoi55PTXn4u5SyxYT3eC": {
+   "ad": "common-room",
+   "tr": "Common Room'u satış ve pazara çıkış asistanına çevirir: hesap ve kişi araştırması, görüşme hazırlığı ve e-posta, LinkedIn, telefon için kişiselleştirilmiş iletişim taslakları.",
+   "c": "pazarlama"
+  },
+  "plugin_016EarZBaarj54HZsWyfPzoj": {
+   "ad": "mcp-tunnels",
+   "tr": "Claude'u Anthropic MCP tüneli üzerinden özel bir MCP sunucusuna bağlar. Docker Compose ile sertifika, proxy, cloudflared ve örnek sunucu kurulumunu baştan sona yürütür.",
+   "c": "gelistirme"
+  },
+  "plugin_01Dxw9ASgxBQJgkT7dKyebNt": {
+   "ad": "laravel-boost",
+   "tr": "Laravel'in resmî yapay zekâ aracı: projenizin yapısını, veritabanını ve sürüme uygun dokümanları Claude'a açar.",
+   "ne": "Laravel projelerinde.",
+   "uyari": "PHP ve projede laravel/boost paketi gerekir.",
+   "o": 20,
+   "c": "gelistirme",
+   "ne_en": "In Laravel projects.",
+   "uyari_en": "Requires PHP and the laravel/boost package in the project."
+  },
+  "plugin_01AazkdfJfhpiLUcN7VLbsKE": {
+   "ad": "semgrep-guardian",
+   "tr": "Semgrep ile ajanın yazdığı koddaki güvenlik açıklarını tarar.",
+   "c": "guvenlik"
+  },
+  "plugin_016x7gVw3RhL4jfL2Doi6dy7": {
+   "ad": "mcp-apps",
+   "tr": "Etkileşimli arayüzlü MCP Uygulamaları geliştirmek için 4 skill sunar; sohbet arayüzlerine gömülen MCP sunucu arayüzleri için resmi protokolü temel alır.",
+   "c": "gelistirme"
+  },
+  "plugin_01HThKDi13kZtqFBwEoksMkF": {
+   "ad": "legalzoom",
+   "tr": "LegalZoom ile işletmeler için hukuki yardım sağlar: sözleşme incelemesi ve avukat danışmanlığına erişim. Bir skill, bir komut ve bir MCP içerir.",
+   "c": "hukuk"
+  },
+  "plugin_01Fk5LHREcbpdjnPU9e34daL": {
+   "ad": "databases-on-aws",
+   "tr": "AWS veritabanı ürünleri için uzman rehberlik: şema tasarımı, sorgu çalıştırma, geçişler ve iş yüküne uygun veritabanını seçme. Skill, hook ve 3 MCP içerir.",
+   "c": "veri"
+  },
+  "plugin_01QGUsZ8oQPduwuFfkvPsfMp": {
+   "ad": "mintlify",
+   "tr": "Mintlify ile dokümantasyon siteleri kurar; markdown dışı dosyaları MDX sayfalarına çevirir, içerik ekler ve günceller.",
+   "c": "dokuman"
+  },
+  "plugin_01QNFh7VtyyUCtXbWmavoLD1": {
+   "ad": "bright-data",
+   "tr": "Bright Data ile web sayfalarını markdown olarak çekme (bot ve CAPTCHA engellerini aşarak), Google araması ve 40'tan fazla siteden yapılandırılmış veri çıkarma için 21 skill sunar.",
+   "c": "dokuman"
+  },
+  "plugin_01QQNxC2oJNKDr8aFMKrs8hy": {
+   "ad": "valuation-reviewer",
+   "tr": "GP paketlerini alır, değerleme şablonunu çalıştırır ve LP raporlamasını hazırlar.",
+   "c": "finans"
+  },
+  "plugin_015LXUMiWQs75utmrpVQ51fB": {
+   "ad": "miro",
+   "tr": "Miro panolarına güvenli erişim sağlar; pano içeriğini okur, diyagram oluşturur ve koda dönüştürmeye yardım eder.",
+   "c": "tasarim"
+  },
+  "plugin_01W7vsAhWovPrFH83FVWDH9m": {
+   "ad": "aws-serverless",
+   "tr": "AWS sunucusuz (serverless) servisleriyle uygulama tasarlama, geliştirme, dağıtma, test etme ve hata ayıklama için skill'ler ve MCP sunucusu sunar.",
+   "c": "devops"
+  },
+  "plugin_01KSF4tDGfZvVBiq6fuyDvnM": {
+   "ad": "terraform",
+   "tr": "Terraform MCP sunucusuyla kod olarak altyapı (IaC) geliştirmeyi otomatikleştirir.",
+   "c": "devops"
+  },
+  "plugin_01UGH4GPoG6EYKUcJJSr9Ktb": {
+   "ad": "gl-reconciler",
+   "tr": "Defter kebir uyuşmazlıklarını bulur, kök nedenini izler ve onay için ilgili kişiye yönlendirir.",
+   "c": "finans"
+  },
+  "plugin_011jua8PhJHhU2DQMxCXwXG6": {
+   "ad": "statement-auditor",
+   "tr": "Önceden hazırlanmış LP ekstrelerini dağıtımdan önce denetler.",
+   "c": "finans"
+  },
+  "plugin_0173Ly7MjZQqU1sWx4TYEJCn": {
+   "ad": "postiz",
+   "tr": "Postiz komut satırı aracıyla X, LinkedIn, Reddit, YouTube, TikTok, Instagram dahil 28'den fazla platformda gönderi zamanlama, medya yükleme ve analitik takibi yapar.",
+   "c": "pazarlama"
+  },
+  "plugin_01UmmfZGiNryziYaVgUXjsru": {
+   "ad": "fakechat",
+   "tr": "Claude Code için yerel makinede çalışan, iMessage tarzı bir web sohbeti; dosya yükleme ve düzenleme denemek için test ortamıdır, erişim denetimi yoktur.",
+   "c": "gelistirme"
+  },
+  "plugin_01BL8A8FyvX9wJk4whJS4C6d": {
+   "ad": "fund-admin",
+   "tr": "Fon yönetimi ve finans operasyonları için skill'ler: defter kebir mutabakatı, uyuşmazlık izleme, tahakkuk, devir hesapları, sapma yorumları ve NAV doğrulaması.",
+   "c": "finans"
+  },
+  "plugin_014hdgX25545yWKxyVYi2s5v": {
+   "ad": "pinecone",
+   "tr": "Pinecone vektör veritabanında indeks yönetimi, sorgulama ve hızlı prototipleme sağlar; /quickstart ile AGENTS.md ve Python projesi oluşturur.",
+   "c": "veri"
+  },
+  "plugin_011XNiueDpzzt16NPrYSsgTd": {
+   "ad": "remember",
+   "tr": "Konuşmaları özetleyip sıkıştırarak günlük kayıtlara dönüştüren sürekli bellek; Claude önceki günlerde ne yaptığını hatırlar.",
+   "c": "bellek"
+  },
+  "plugin_01L7uUYAXGiHXQTEs9d51GSs": {
+   "ad": "claude-opus-4-5-migration",
+   "tr": "Kodunu ve istemlerini Sonnet 4.x ve Opus 4.1 modellerinden Opus 4.5'e taşımana yardım eder.",
+   "c": "gelistirme"
+  },
+  "plugin_019K1wtCHaGFUapuGbMYrL1c": {
+   "ad": "sonatype-guide",
+   "tr": "Sonatype Guide ile yazılım tedarik zinciri güvenliği: bağımlılıklardaki açıkları tarar, sürüm önerir ve bileşen kalitesini kontrol eder.",
+   "c": "guvenlik"
+  },
+  "plugin_01Ad8EpZqFFk5hckwEuBpDdJ": {
+   "ad": "circleback",
+   "tr": "Circleback'e bağlanarak toplantılarda, e-postalarda ve takvim etkinliklerinde arama yapmanı sağlar.",
+   "c": "entegrasyon"
+  },
+  "plugin_01BdfoGVYa2UgtLdGYWf2Cvw": {
+   "ad": "kyc-screener",
+   "tr": "Müşteri kabul belgelerini okur, kural motorunu çalıştırır ve eksikleri işaretler (KYC taraması).",
+   "c": "finans"
+  },
+  "plugin_01WZSSm7oBdXWXorWperqSTp": {
+   "ad": "redis-development",
+   "tr": "Redis geliştirme için en iyi uygulamalar: veri yapıları, sorgu motoru, vektör arama, önbellekleme ve performans. Resmi redis.io belgelerine canlı erişim de sağlar.",
+   "c": "veri"
+  },
+  "plugin_01AXWKSPyqNxBNUurBfKbT5a": {
+   "ad": "sourcegraph",
+   "tr": "Sourcegraph MCP ile kod arama, kodda gezinme, geçmişi inceleme ve Deep Search imkânı verir.",
+   "c": "dokuman"
+  },
+  "plugin_01AVAmYpYeP4f27XrRoT3ToQ": {
+   "ad": "42crunch-api-security-testing",
+   "tr": "Geliştirme sırasında API güvenlik sorunlarını yakalamak için OpenAPI denetimi, tarama, düzeltme ve doğrulama adımlarını yapan 5 skill içerir.",
+   "c": "guvenlik"
+  },
+  "plugin_01YJE54u8rtUn9qdKKqoHrG6": {
+   "ad": "astronomer",
+   "tr": "Veri mühendisliği eklentisi: veri ambarı keşfi, pipeline yazımı ve Airflow entegrasyonu için 34 skill içerir.",
+   "c": "veri"
+  },
+  "plugin_01FVGrvxhiWxcVJR6Up1DEk5": {
+   "ad": "operations-anthropics-6up1dek5",
+   "tr": "Operasyon iş akışları: KYC belgelerini ayrıştırma ve kural tablosuna göre değerlendirme.",
+   "c": "finans"
+  },
+  "plugin_01BhaZwnvRLsEFWTWBcKovZ3": {
+   "ad": "deepeval",
+   "tr": "Yapay zeka uygulamalarına DeepEval ile değerlendirme, izleme, veri seti, Confident AI raporları ve iteratif iyileştirme döngüleri eklemek için 3 skill içerir.",
+   "c": "test"
+  },
+  "plugin_01QpeZt3JxEKiTKySVaL3vxT": {
+   "ad": "pydantic-ai",
+   "tr": "Pydantic AI ile üretim düzeyinde ajanlar kurmaya (araçlar, yapılandırılmış çıktı, akış, test) ve LangChain gibi çatılardan taşımaya yardım eden 9 skill.",
+   "c": "ajan"
+  },
+  "plugin_01EreBZhujRSLbsxAVGfLMZo": {
+   "ad": "amazon-location-service",
+   "tr": "Amazon Location Service ile harita, yer arama, adres çözümleme ve rota gibi konum özelliklerini uygulamalara eklemeye rehberlik eder; kimlik doğrulama ve SDK kurulumunu da kapsar.",
+   "c": "gelistirme"
+  },
+  "plugin_013oJpGXGYqLizKokv8XHjwt": {
+   "ad": "cwc-makers",
+   "tr": "Code-with-Claude Makers Cardputer için kurulum: tek bir /maker-setup komutu depoyu indirir, UIFlow yazılımını yükler ve Claude Buddy uygulamasını M5Stack Cardputer-Adv'ye kurar.",
+   "c": "mobil"
+  },
+  "plugin_015pexE68skqmEKBnKhHG1xb": {
+   "ad": "prisma",
+   "tr": "Prisma MCP ile Postgres veritabanı yönetimi, şema migration'ları, SQL sorguları ve bağlantı dizesi yönetimi yapılır; Prisma Postgres veritabanı oluşturulabilir.",
+   "c": "veri"
+  },
+  "plugin_012cdoDPefZcqH6khCb3Led7": {
+   "ad": "pagerduty-pre-commit-risk-score",
+   "tr": "PagerDuty'nin commit öncesi risk değerlendirmesi yapan ve yapay zeka ajanları için PagerDuty skill'i oluşturmaya yardım eden eklenti koleksiyonu (erken erişim). 2 komut ve bir MCP içerir.",
+   "c": "izleme"
+  },
+  "plugin_014XQA4S54ihpMkQfkE3aHBU": {
+   "ad": "cloud-sql-postgresql",
+   "tr": "Cloud SQL for PostgreSQL veritabanı oluşturmanı, bağlanmanı ve veriyle çalışmanı sağlayan bir MCP sunucusu içerir.",
+   "c": "veri"
+  },
+  "plugin_01AXPKYz7Vs6DDgn2pKAb6BX": {
+   "ad": "financial-analysis",
+   "tr": "Temel finansal modelleme ve analiz araçları: DCF, emsaller, LBO, 3 kalemli modeller, rekabet analizi ve sunum kalite kontrolü.",
+   "c": "finans"
+  },
+  "plugin_01GEy184wy8AGFqpCu1GmeyJ": {
+   "ad": "azure-skills",
+   "tr": "Azure kaynak yönetimi, dağıtım ve altyapı izleme için Microsoft Azure MCP sunucusu ve 28 skill sunar.",
+   "c": "devops"
+  },
+  "plugin_01UNm8PUmmGNPyy99WdYH4Cd": {
+   "ad": "vanta",
+   "tr": "Claude'u Vanta güvenlik ve uyumluluk platformuna bağlar. Başarısız uyumluluk testlerini listeler, düzeltme bağlamını getirir ve kod değişikliğiyle düzeltmene yardım eder.",
+   "c": "guvenlik"
+  },
+  "plugin_0139dZJvm6pPmVYiFKGijWve": {
+   "ad": "ui-theme-designer",
+   "tr": "SAP UI theme designer, SAP Tasarım Sistemi ve SAP Fiori tasarım token'ları hakkında kodlama ajanlarına bilgi sağlayan 2 skill içerir.",
+   "c": "tasarim"
+  },
+  "plugin_01D9bXQ3VhZhcMbv7nUkSncT": {
+   "ad": "endor-labs-agent-kit",
+   "tr": "Endor Labs'in uygulama güvenliği iş akışları için hazırladığı 11 alt ajan, bir skill ve 3 hook içeren kurulum paketi.",
+   "c": "guvenlik"
+  },
+  "plugin_01LEFxeSAZkTaCY49AvSMkWJ": {
+   "ad": "aws-agents",
+   "tr": "AWS üzerinde yapay zeka ajanı geliştirme, dağıtma ve işletme için skill'ler: Bedrock AgentCore, MCP ile araç bağlama, çoklu ajan, bellek, değerlendirme ve gözlemlenebilirlik.",
+   "c": "devops"
+  },
+  "plugin_01Y3hDKLyj6YqJa52nYy2Rw1": {
+   "ad": "fastly",
+   "tr": "Fastly geliştirme araçları ve platform bilgisi için 10 skill sunar.",
+   "c": "devops"
+  },
+  "plugin_015zVcfLoFTfpJbpUBunRUmL": {
+   "ad": "theme-examples",
+   "tr": "Masaüstü uygulamasında sohbetin arkasına 38 animasyonlu arka plan ekleyen örnek eklenti. Proje veya oturum başına seçilebilir; kopyalayıp değiştirmek için iyi bir başlangıç.",
+   "c": "tasarim"
+  },
+  "plugin_01CAzPisPVUC9GpXRiS2K7RE": {
+   "ad": "daisyui",
+   "tr": "Tailwind CSS için daisyUI bileşen kütüphanesi skill'i. HTML veya JSX üretirken kullanılması öneriliyor.",
+   "c": "tasarim"
+  },
+  "plugin_01B5z3YepkKs4aiZe4Wp2Z7G": {
+   "ad": "kotlin-lsp-anthropics",
+   "tr": "Kotlin için dil sunucusuyla kod anlayışı sağlar.",
+   "c": "dil"
+  },
+  "plugin_01RMyLrqegEQYSCXmguX6Msn": {
+   "ad": "ruby-lsp",
+   "tr": "Ruby için dil sunucusuyla kod anlayışı ve analiz sağlar.",
+   "c": "dil"
+  },
+  "plugin_01EN5Z8bmBMjAJaka5b4Y1Yb": {
+   "ad": "clangd-lsp",
+   "tr": "C ve C++ için clangd dil sunucusuyla kod anlayışı sağlar.",
+   "c": "dil"
+  },
+  "plugin_01MAawxfjKLJakdEFRHsgHgW": {
+   "ad": "csharp-lsp",
+   "tr": "C# için dil sunucusuyla kod anlayışı sağlar.",
+   "c": "dil"
+  },
+  "plugin_01UTUfCieHMQhb45drgHmmoy": {
+   "ad": "gopls-lsp",
+   "tr": "Go için dil sunucusuyla kod anlayışı ve yeniden düzenleme desteği sağlar.",
+   "c": "dil"
+  },
+  "plugin_01TDeXceKk42ztk66ntW4tG2": {
+   "ad": "jdtls-lsp",
+   "tr": "Java için Eclipse JDT.LS dil sunucusuyla kod anlayışı sağlar.",
+   "c": "dil"
+  },
+  "plugin_01Gji441JNiRykpg3EisyAfS": {
+   "ad": "lua-lsp",
+   "tr": "Lua için dil sunucusuyla kod anlayışı sağlar.",
+   "c": "dil"
+  },
+  "plugin_01EdjYhb5mfDqTyWP8X4d9PQ": {
+   "ad": "php-lsp",
+   "tr": "PHP için Intelephense dil sunucusuyla kod anlayışı sağlar.",
+   "c": "dil"
+  },
+  "plugin_01UqeQBXjHWFZhj7Ej8eWVVe": {
+   "ad": "pyright-lsp",
+   "tr": "Python için Pyright dil sunucusuyla tür denetimi ve kod anlayışı sağlar.",
+   "c": "dil"
+  },
+  "plugin_01YX3EQ3Usdn9V8QWy5uPQ3h": {
+   "ad": "rust-analyzer-lsp",
+   "tr": "Rust için dil sunucusuyla kod anlayışı ve analiz sağlar.",
+   "c": "dil"
+  },
+  "plugin_01J5qV2MLJ3pNYTToVvoRGtD": {
+   "ad": "swift-lsp-anthropics",
+   "tr": "Swift için SourceKit-LSP dil sunucusuyla kod anlayışı sağlar.",
+   "c": "dil"
+  },
+  "plugin_01V9iSVQZwCFB3ejigRk1jp1": {
+   "ad": "typescript-lsp",
+   "tr": "TypeScript/JavaScript için dil sunucusu: Claude tanıma gitme, referans bulma ve tip hatalarını anında görme yeteneği kazanır.",
+   "ne": "TS/JS projelerinde daha isabetli düzenlemeler için.",
+   "uyari": "typescript-language-server programı (Node.js ile) kurulmalıdır.",
+   "o": 14,
+   "c": "dil",
+   "ne_en": "For more accurate edits in TS/JS projects.",
+   "uyari_en": "The typescript-language-server program (via Node.js) must be installed."
+  },
+  "plugin_01JjTbnvJ6JjNRyic4eGF2hH": {
+   "ad": "explanatory-output-style",
+   "tr": "Claude'un yaptığı her işin 'neden'ini öğretici notlarla açıklamasını sağlayan çıktı stili.",
+   "ne": "Kodun nasıl çalıştığını öğrenmek isteyenler için.",
+   "o": 24,
+   "c": "egitim",
+   "ne_en": "For people who want to learn how the code works."
+  },
+  "plugin_01BpPVeniEYfH7Hf8p4kVSiC": {
+   "ad": "learning-output-style",
+   "tr": "Karar anlarında senden anlamlı kod katkısı isteyen etkileşimli öğrenme modu (yayımlanmamış Learning çıktı stilinin karşılığı).",
+   "c": "egitim"
+  },
+  "plugin_016ydqnK7c6L5KkLtX7u9eZe": {
+   "ad": "security-guidance",
+   "tr": "Dosya düzenlemelerinde komut enjeksiyonu, XSS ve güvensiz kod kalıplarına karşı otomatik uyarı veren güvenlik hook'ları.",
+   "ne": "Her projede arka planda çalışan bir güvenlik emniyet kemeri olarak.",
+   "o": 9,
+   "c": "guvenlik",
+   "ne_en": "As a security seatbelt running in the background of every project."
+  },
+  "plugin_01Ja4fp3VGuZJMGzj4ubp98K": {
+   "ad": "document-skills",
+   "tr": "Anthropic'in belge skill'leri: Word (docx), PDF, PowerPoint (pptx) ve Excel (xlsx) dosyalarını oluşturma ve düzenleme.",
+   "ne": "Ofis belgeleriyle çalışıyorsanız.",
+   "o": 28,
+   "c": "dokuman",
+   "ne_en": "If you work with office documents."
+  }
+ },
+ "resmi": {
+  "chrome-devtools-mcp": {
+   "tr": "Chrome DevTools'u kodlama ajanına açar: performans izleme, ağ istekleri, konsol logları ve hata ayıklama.",
+   "ne": "Frontend performans ve hata ayıklama işlerinde.",
+   "o": 15,
+   "c": "test",
+   "ne_en": "For frontend performance and debugging work."
+  },
+  "hyperframes": {
+   "tr": "HeyGen'in açık kaynak yapay zekâ video düzenleyicisi: kendi görüntülerinizi düzenleyin veya Claude ile video oluşturun.",
+   "ne": "Video içerik üretimi için.",
+   "o": 29,
+   "c": "icerik",
+   "ne_en": "For producing video content."
+  },
+  "modern-web-guidance": {
+   "tr": "Kodlama ajanını güncel web geliştirme en iyi uygulamalarıyla donatan, Google Chrome ekibinin 2 skill'lik eklentisi.",
+   "c": "gelistirme"
+  },
+  "zoom-plugin": {
+   "tr": "REST API, SDK, webhook, bot ve MCP kullanan Zoom entegrasyonlarını planlamak, geliştirmek ve hata ayıklamak için 33 skill ve 7 MCP içerir.",
+   "c": "entegrasyon"
+  }
+ },
+ "harici": [
+  {
+   "repo": "affaan-m/ECC",
+   "n": "Everything Claude Code (ECC)",
+   "t": "plugin",
+   "c": "koleksiyon",
+   "pid": "ecc@ecc",
+   "pre": [
+    "claude plugin marketplace add affaan-m/ECC"
+   ],
+   "cmd": [
+    "claude plugin install ecc@ecc"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Claude Code için devasa bir 'ajan donanımı' paketi: 72 ajan, 300+ skill, hook'lar, kurallar ve seçmeli kurulum profilleri.",
+   "ne": "Claude Code'u hazır ve kapsamlı bir düzenle donatmak isteyenler için.",
+   "uyari": "Çok büyük bir paket; bağlam maliyeti yüksek olabilir. Superpowers gibi diğer büyük paketlerle birlikte kurmayın.",
+   "ne_en": "For people who want Claude Code fully kitted out in one go.",
+   "uyari_en": "A very large package with a potentially high context cost. Don't combine it with other large packs such as Superpowers."
+  },
+  {
+   "repo": "multica-ai/andrej-karpathy-skills",
+   "n": "Karpathy kuralları (CLAUDE.md)",
+   "t": "plugin",
+   "c": "gelistirme",
+   "pid": "andrej-karpathy-skills@karpathy-skills",
+   "pre": [
+    "claude plugin marketplace add multica-ai/andrej-karpathy-skills"
+   ],
+   "cmd": [
+    "claude plugin install andrej-karpathy-skills@karpathy-skills"
+   ],
+   "tr": "Andrej Karpathy'nin LLM'lerle kod yazma gözlemlerinden derlenmiş tek bir CLAUDE.md kural seti: şişkin kod yazmamak, varsayımları sorgulamak, sade çözüm.",
+   "ne": "Claude'un gereğinden karmaşık kod üretmesinden şikâyetçiyseniz.",
+   "o": 38,
+   "ne_en": "If Claude writes more complex code than it needs to."
+  },
+  {
+   "repo": "DietrichGebert/ponytail",
+   "n": "Ponytail",
+   "t": "plugin",
+   "c": "gelistirme",
+   "pid": "ponytail@ponytail",
+   "pre": [
+    "claude plugin marketplace add DietrichGebert/ponytail"
+   ],
+   "cmd": [
+    "claude plugin install ponytail@ponytail"
+   ],
+   "tr": "Claude'u 'en tembel kıdemli geliştirici' gibi düşündürür: en iyi kod yazılmayan koddur ilkesiyle hazır çözümü, mevcut kütüphaneyi ve en kısa yolu seçtirir.",
+   "ne": "Aşırı mühendisliği ve gereksiz soyutlamaları azaltmak için.",
+   "ne_en": "To cut over-engineering and needless abstractions."
+  },
+  {
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "n": "UI/UX Pro Max",
+   "t": "plugin",
+   "c": "tasarim",
+   "pid": "ui-ux-pro-max@ui-ux-pro-max-skill",
+   "pre": [
+    "claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill"
+   ],
+   "cmd": [
+    "claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill"
+   ],
+   "tr": "Pek çok platform ve framework için tasarım zekâsı: stil, renk paleti, tipografi ve bileşen önerileriyle profesyonel arayüzler üretir.",
+   "ne": "Web/mobil arayüz tasarlarken jenerik görünümden kaçmak için.",
+   "o": 30,
+   "ne_en": "To avoid a generic look when designing web or mobile UIs."
+  },
+  {
+   "repo": "Graphify-Labs/graphify",
+   "n": "Graphify",
+   "t": "plugin",
+   "c": "bellek",
+   "pid": "graphify@graphify",
+   "pre": [
+    "claude plugin marketplace add Graphify-Labs/graphify"
+   ],
+   "cmd": [
+    "claude plugin install graphify@graphify"
+   ],
+   "tr": "Kod, doküman, makale, görsel ve video klasörlerini sorgulanabilir bir bilgi grafiğine dönüştürür; yerel MCP araçlarıyla Claude neyin nerede olduğunu hızla bulur.",
+   "ne": "Büyük ve karmaşık projelerde Claude'un yönünü kaybetmemesi için.",
+   "ne_en": "So Claude doesn't lose its way in large, complex projects."
+  },
+  {
+   "repo": "garrytan/gstack",
+   "n": "gstack",
+   "t": "plugin",
+   "c": "inceleme",
+   "pid": "gstack@gstack",
+   "pre": [
+    "claude plugin marketplace add garrytan/gstack"
+   ],
+   "cmd": [
+    "claude plugin install gstack@gstack"
+   ],
+   "tr": "Garry Tan'ın ajanla yazılmış kodu güvenle yayına alma seti: kod inceleme, QA, yıkıcı komutlara karşı koruma ve kanıtlı PR süreci.",
+   "ne": "Claude'a çok iş yaptırıp yine de kaliteden emin olmak isteyenler için.",
+   "o": 41,
+   "ne_en": "For people who delegate a lot to Claude and still want to be sure of quality."
+  },
+  {
+   "repo": "Leonxlnx/taste-skill",
+   "n": "Taste",
+   "t": "plugin",
+   "c": "tasarim",
+   "pid": "taste-skill@taste-skill",
+   "pre": [
+    "claude plugin marketplace add Leonxlnx/taste-skill"
+   ],
+   "cmd": [
+    "claude plugin install taste-skill@taste-skill"
+   ],
+   "tr": "Kodlama ajanına 'zevk' kazandıran skill'ler: sanat yönetimi, referans görsellerle çalışma ve tarayıcıda görsel kontrol."
+  },
+  {
+   "repo": "JuliusBrussee/caveman",
+   "n": "Caveman",
+   "t": "plugin",
+   "c": "bellek",
+   "pid": "caveman@caveman",
+   "pre": [
+    "claude plugin marketplace add JuliusBrussee/caveman"
+   ],
+   "cmd": [
+    "claude plugin install caveman@caveman"
+   ],
+   "tr": "'Az kelime, çok iş': Claude'un yanıtlarını kısaltan skill ve yerel proxy ile token tüketimini belirgin biçimde düşürür.",
+   "ne": "Kullanım limitine sık takılıyorsanız.",
+   "o": 40,
+   "ne_en": "If you often hit your usage limit."
+  },
+  {
+   "repo": "addyosmani/agent-skills",
+   "n": "Addy Osmani · Agent Skills",
+   "t": "plugin",
+   "c": "gelistirme",
+   "pid": "agent-skills@addy-agent-skills",
+   "pre": [
+    "claude plugin marketplace add addyosmani/agent-skills"
+   ],
+   "cmd": [
+    "claude plugin install agent-skills@addy-agent-skills"
+   ],
+   "tr": "Addy Osmani'nin üretim kalitesinde mühendislik skill'leri: performans, erişilebilirlik, test ve kod kalitesinde yerleşik iyi uygulamalar."
+  },
+  {
+   "repo": "thedotmack/claude-mem",
+   "n": "claude-mem",
+   "t": "plugin",
+   "c": "bellek",
+   "pid": "claude-mem@thedotmack",
+   "pre": [
+    "claude plugin marketplace add thedotmack/claude-mem"
+   ],
+   "cmd": [
+    "claude plugin install claude-mem@thedotmack"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Oturumlar arası kalıcı bellek: Claude'un yaptıklarını kaydeder, sıkıştırır ve bir sonraki oturumda ilgili bağlamı otomatik getirir.",
+   "ne": "Her oturumda projeyi baştan anlatmaktan sıkıldıysanız.",
+   "uyari": "Arka planda bir çalışan servis ve yerel veritabanı kullanır.",
+   "o": 37,
+   "ne_en": "If you're tired of re-explaining your project every session.",
+   "uyari_en": "Uses a background worker service and a local database."
+  },
+  {
+   "repo": "pbakaus/impeccable",
+   "n": "Impeccable",
+   "t": "plugin",
+   "c": "tasarim",
+   "pid": "impeccable@impeccable",
+   "pre": [
+    "claude plugin marketplace add pbakaus/impeccable"
+   ],
+   "cmd": [
+    "claude plugin install impeccable@impeccable"
+   ],
+   "tr": "Kodlama ajanı için tasarım sözlüğü: 'polish', 'bolder', 'critique' gibi komutlarla arayüzü cilalar, eleştirir ve yönlendirir.",
+   "ne": "Frontend çıktısını bir tasarımcı gözüyle iyileştirmek için.",
+   "o": 31,
+   "ne_en": "To improve frontend output with a designer's eye."
+  },
+  {
+   "repo": "Panniantong/Agent-Reach",
+   "n": "Agent-Reach",
+   "t": "arac",
+   "c": "dokuman",
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Ajanınıza internete 'göz' verir: X/Twitter, Reddit, YouTube, GitHub gibi platformlarda okuma ve arama.",
+   "uyari": "Kurulumu README'deki adımlarla yapılır.",
+   "uyari_en": "Install it by following the steps in its README."
+  },
+  {
+   "repo": "tt-a1i/archify",
+   "n": "Archify",
+   "t": "skill",
+   "c": "dokuman",
+   "cmd": [
+    "npx -y skills@latest add https://archify.si --skill archify --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Bir fikri, planı veya kod tabanını etkileşimli bir diyagrama ya da tek sayfalık açıklamaya dönüştürür (10 diyagram türü)."
+  },
+  {
+   "repo": "Egonex-AI/Understand-Anything",
+   "n": "Understand-Anything",
+   "t": "plugin",
+   "c": "dokuman",
+   "pid": "understand-anything@understand-anything",
+   "pre": [
+    "claude plugin marketplace add Egonex-AI/Understand-Anything"
+   ],
+   "cmd": [
+    "claude plugin install understand-anything@understand-anything"
+   ],
+   "tr": "Herhangi bir kodu gezinilebilir, öğretici bir bilgi grafiğine dönüştürür; yeni bir projeyi hızla kavramak için."
+  },
+  {
+   "repo": "rtk-ai/rtk",
+   "n": "RTK (token azaltıcı)",
+   "t": "arac",
+   "c": "bellek",
+   "cmd": [
+    "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh"
+   ],
+   "tr": "Yaygın geliştirici komutlarının çıktısını süzüp sıkıştıran tek dosyalık Rust CLI proxy'si; token tüketimini %60–90 azalttığını belirtiyor."
+  },
+  {
+   "repo": "headroomlabs-ai/headroom",
+   "n": "Headroom",
+   "t": "plugin",
+   "c": "bellek",
+   "pid": "headroom@headroom-marketplace",
+   "pre": [
+    "claude plugin marketplace add headroomlabs-ai/headroom"
+   ],
+   "cmd": [
+    "claude plugin install headroom@headroom-marketplace"
+   ],
+   "tr": "Araç çıktılarını, logları ve dosyaları modele ulaşmadan önce sıkıştırarak daha az token harcatır; Claude Code için başlangıç hook'ları sunar."
+  },
+  {
+   "repo": "mvanhorn/last30days-skill",
+   "n": "last30days",
+   "t": "plugin",
+   "c": "dokuman",
+   "pid": "last30days@last30days-skill",
+   "pre": [
+    "claude plugin marketplace add mvanhorn/last30days-skill"
+   ],
+   "cmd": [
+    "claude plugin install last30days@last30days-skill"
+   ],
+   "tr": "Bir konuyu son 30 gün içinde Reddit, X, YouTube ve web üzerinde araştırıp özetleyen sosyal arama skill'i.",
+   "ne": "Bir konuda güncel gündemi ve topluluk görüşünü hızla öğrenmek için.",
+   "ne_en": "To quickly catch up on the latest news and community views on a topic."
+  },
+  {
+   "repo": "colbymchenry/codegraph",
+   "n": "CodeGraph",
+   "t": "mcp",
+   "c": "bellek",
+   "cmd": [
+    "curl -fsSL https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | sh",
+    "claude mcp add codegraph -- codegraph serve --mcp"
+   ],
+   "tr": "Kod tabanını önceden indeksleyen, değişikliklerde otomatik güncellenen kod bilgi grafiği; MCP ile Claude'a hızlı ve isabetli kod arama sağlar."
+  },
+  {
+   "repo": "cathrynlavery/diagram-design",
+   "n": "Diagram Design",
+   "t": "plugin",
+   "c": "tasarim",
+   "pid": "diagram-design@diagram-design",
+   "pre": [
+    "claude plugin marketplace add cathrynlavery/diagram-design"
+   ],
+   "cmd": [
+    "claude plugin install diagram-design@diagram-design"
+   ],
+   "tr": "Editoryal kalitede diyagramlar çizen tasarım skill'i: mimari, akış ve kavram şemaları."
+  },
+  {
+   "repo": "Nutlope/hallmark",
+   "n": "Hallmark",
+   "t": "plugin",
+   "c": "tasarim",
+   "pid": "hallmark@hallmark",
+   "pre": [
+    "claude plugin marketplace add Nutlope/hallmark"
+   ],
+   "cmd": [
+    "claude plugin install hallmark@hallmark"
+   ],
+   "tr": "'Yapay zekâ yaptı' belli olan jenerik tasarımı engelleyen anti-slop tasarım skill'i."
+  },
+  {
+   "repo": "coreyhaines31/marketingskills",
+   "n": "Marketing Skills",
+   "t": "plugin",
+   "c": "pazarlama",
+   "pid": "marketing-skills@marketingskills",
+   "pre": [
+    "claude plugin marketplace add coreyhaines31/marketingskills"
+   ],
+   "cmd": [
+    "claude plugin install marketing-skills@marketingskills"
+   ],
+   "tr": "Pazarlama skill paketi: dönüşüm optimizasyonu (CRO), metin yazarlığı, SEO, analitik ve büyüme."
+  },
+  {
+   "repo": "ayghri/i-have-adhd",
+   "n": "I Have ADHD",
+   "t": "plugin",
+   "c": "egitim",
+   "pid": "i-have-adhd@i-have-adhd",
+   "pre": [
+    "claude plugin marketplace add ayghri/i-have-adhd"
+   ],
+   "cmd": [
+    "claude plugin install i-have-adhd@i-have-adhd"
+   ],
+   "tr": "Claude'un asıl cevabı uzun metnin içine gömmesini engeller: önce sonuç, kısa ve taranabilir çıktı.",
+   "ne": "Uzun ve dağınık yanıtlardan yoruluyorsanız.",
+   "ne_en": "If long, rambling answers wear you out."
+  },
+  {
+   "repo": "emilkowalski/skills",
+   "n": "Emil Kowalski · Skills",
+   "t": "plugin",
+   "c": "tasarim",
+   "pid": "emil@emilkowalski",
+   "pre": [
+    "claude plugin marketplace add emilkowalski/skills"
+   ],
+   "cmd": [
+    "claude plugin install emil@emilkowalski"
+   ],
+   "tr": "Emil Kowalski'nin tasarımcı ve mühendisler için skill'leri: animasyon, etkileşim ve arayüz detaylarında incelik.",
+   "o": 33
+  },
+  {
+   "repo": "Imbad0202/academic-research-skills",
+   "n": "Academic Research Skills",
+   "t": "plugin",
+   "c": "bilim",
+   "pid": "academic-research-skills@academic-research-skills",
+   "pre": [
+    "claude plugin marketplace add Imbad0202/academic-research-skills"
+   ],
+   "cmd": [
+    "claude plugin install academic-research-skills@academic-research-skills"
+   ],
+   "tr": "Akademik çalışma döngüsü için skill'ler: araştır → yaz → değerlendir → düzelt → sonlandır."
+  },
+  {
+   "repo": "K-Dense-AI/scientific-agent-skills",
+   "n": "Scientific Agent Skills",
+   "t": "skill",
+   "c": "bilim",
+   "cmd": [
+    "git clone --depth 1 https://github.com/K-Dense-AI/scientific-agent-skills  # skill klasörleri ~/.claude/skills altına kopyalanır"
+   ],
+   "tr": "Ajanı bir 'yapay zekâ bilim insanına' dönüştüren geniş bilimsel skill kütüphanesi: biyoinformatik, kimya, veri analizi ve daha fazlası."
+  },
+  {
+   "repo": "alibaba/open-code-review",
+   "n": "Open Code Review",
+   "t": "plugin",
+   "c": "inceleme",
+   "pid": "open-code-review@open-code-review",
+   "pre": [
+    "claude plugin marketplace add alibaba/open-code-review"
+   ],
+   "cmd": [
+    "claude plugin install open-code-review@open-code-review"
+   ],
+   "tr": "Alibaba ölçeğinde denenmiş hibrit kod inceleme aracı; hızlı ve güvenli PR incelemesi."
+  },
+  {
+   "repo": "DeusData/codebase-memory-mcp",
+   "n": "Codebase Memory",
+   "t": "plugin",
+   "c": "bellek",
+   "pid": "codebase-memory@codebase-memory",
+   "pre": [
+    "claude plugin marketplace add DeusData/codebase-memory-mcp"
+   ],
+   "cmd": [
+    "claude plugin install codebase-memory@codebase-memory"
+   ],
+   "tr": "Yerel kod zekâsı: kodu, dokümanları ve altyapıyı bir bilgi grafiğinde birleştirip MCP ile sorgulatır; her şey makinenizde kalır.",
+   "ne": "Büyük kod tabanlarında token harcamadan hızlı gezinmek için.",
+   "o": 34,
+   "ne_en": "To navigate large codebases quickly without burning tokens."
+  },
+  {
+   "repo": "wshobson/agents",
+   "n": "wshobson/agents (93 eklentilik pazar)",
+   "t": "marketplace",
+   "c": "koleksiyon",
+   "pre": [
+    "claude plugin marketplace add wshobson/agents"
+   ],
+   "tr": "93 eklentilik dev bir pazar: backend, frontend, DevOps, güvenlik, dokümantasyon, hata ayıklama gibi alanlarda alt ajanlar, skill'ler ve komutlar.",
+   "ne": "Pazarı ekleyip içinden yalnızca ihtiyacınız olan alanları kurmak için.",
+   "uyari": "Yalnızca pazar eklenir; içinden istediğiniz eklentileri ayrıca kurarsınız.",
+   "o": 44,
+   "ne_en": "Add the marketplace, then install only the areas you need.",
+   "uyari_en": "Only the marketplace is added; you then install the plugins you want from it."
+  },
+  {
+   "repo": "Yeachan-Heo/oh-my-claudecode",
+   "n": "oh-my-claudecode",
+   "t": "plugin",
+   "c": "ajan",
+   "pid": "oh-my-claudecode@omc",
+   "pre": [
+    "claude plugin marketplace add Yeachan-Heo/oh-my-claudecode"
+   ],
+   "cmd": [
+    "claude plugin install oh-my-claudecode@omc"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Takım odaklı çoklu ajan orkestrasyonu: ajanlar ve skill'ler arasında akıllı model yönlendirmesiyle birden çok uzmanı koordineli çalıştırır."
+  },
+  {
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "n": "Claude Code Game Studios",
+   "t": "arac",
+   "c": "mobil",
+   "cmd": [
+    "git clone https://github.com/Donchitos/Claude-Code-Game-Studios  # şablon proje olarak"
+   ],
+   "tr": "Claude Code'u bir oyun stüdyosuna çeviren şablon proje: 49 ajan, 75 iş akışı skill'i ve stüdyo düzeni."
+  },
+  {
+   "repo": "musistudio/claude-code-router",
+   "n": "Claude Code Router",
+   "t": "arac",
+   "c": "arac",
+   "cmd": [
+    "npm install -g @musistudio/claude-code-router@latest"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Claude Code isteklerini farklı model sağlayıcılarına yönlendiren yerel kontrol katmanı (OpenRouter, DeepSeek, yerel modeller vb.).",
+   "uyari": "Claude dışı modellere yönlendirme yapar; Claude aboneliğinizle çalışmayı değiştirir.",
+   "uyari_en": "Routes requests to non-Claude models; it changes how Claude Code works with your Claude subscription."
+  },
+  {
+   "repo": "DayuanJiang/next-ai-draw-io",
+   "n": "Next AI Draw.io",
+   "t": "mcp",
+   "c": "tasarim",
+   "cmd": [
+    "claude mcp add --scope user drawio -- npx @next-ai-drawio/mcp-server@latest"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Sohbet ederek draw.io diyagramları çizme ve düzenleme; MCP sunucusuyla Claude doğrudan diyagram üretir."
+  },
+  {
+   "repo": "ahujasid/mcp-for-blender",
+   "n": "Blender MCP",
+   "t": "plugin",
+   "c": "mobil",
+   "pid": "mcp-for-blender@mcp-for-blender",
+   "pre": [
+    "claude plugin marketplace add ahujasid/mcp-for-blender"
+   ],
+   "cmd": [
+    "claude plugin install mcp-for-blender@mcp-for-blender"
+   ],
+   "req": [
+    "uv"
+   ],
+   "tr": "Çalışan Blender'ınızı Claude ile kontrol edin: 3B sahne kurma, modelleme, malzeme ve düzenleme.",
+   "uyari": "Blender ve Blender eklentisinin ayrıca kurulması gerekir.",
+   "uyari_en": "Blender and its add-on must be installed separately."
+  },
+  {
+   "repo": "openai/codex-plugin-cc",
+   "n": "Codex (OpenAI)",
+   "t": "plugin",
+   "c": "inceleme",
+   "pid": "codex@openai-codex",
+   "pre": [
+    "claude plugin marketplace add openai/codex-plugin-cc"
+   ],
+   "cmd": [
+    "claude plugin install codex@openai-codex"
+   ],
+   "req": [
+    "bin:codex"
+   ],
+   "tr": "OpenAI Codex'i Claude Code içinden kullanın: ikinci bir göz olarak kod incelemesi yaptırın veya görev devredin.",
+   "ne": "Codex aboneliğiniz varsa çapraz inceleme için.",
+   "uyari": "Codex CLI ve OpenAI hesabı gerektirir.",
+   "o": 45,
+   "ne_en": "For cross-review if you have a Codex subscription.",
+   "uyari_en": "Requires the Codex CLI and an OpenAI account."
+  },
+  {
+   "repo": "davila7/claude-code-templates",
+   "n": "Claude Code Templates",
+   "t": "arac",
+   "c": "arac",
+   "cmd": [
+    "npx claude-code-templates@latest"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Claude Code bileşenleri (ajan, komut, skill, hook, MCP) için açık kaynak katalog ve CLI; parça parça kurulum yapar."
+  },
+  {
+   "repo": "mksglu/context-mode",
+   "n": "Context Mode",
+   "t": "plugin",
+   "c": "bellek",
+   "pid": "context-mode@context-mode",
+   "pre": [
+    "claude plugin marketplace add mksglu/context-mode"
+   ],
+   "cmd": [
+    "claude plugin install context-mode@context-mode"
+   ],
+   "tr": "Araç çıktılarını bağlam penceresinin dışında tutar: çıktılar yerel bir alanda işlenir, Claude yalnızca gerekeni görür.",
+   "ne": "Uzun oturumlarda bağlamın çabuk dolmasını önlemek için.",
+   "o": 39,
+   "ne_en": "To keep the context from filling up quickly in long sessions."
+  },
+  {
+   "repo": "AgriciDaniel/claude-seo",
+   "n": "Claude SEO",
+   "t": "plugin",
+   "c": "pazarlama",
+   "pid": "claude-seo@agricidaniel-claude-seo",
+   "pre": [
+    "claude plugin marketplace add AgriciDaniel/claude-seo"
+   ],
+   "cmd": [
+    "claude plugin install claude-seo@agricidaniel-claude-seo"
+   ],
+   "tr": "Kapsamlı SEO skill'i: 29 alt skill ve 20 alt ajanla teknik SEO, E-E-A-T, şema, site haritası, hreflang, GEO (yapay zekâ araması) denetimleri.",
+   "ne": "Web sitelerinin SEO denetimi ve içerik planlaması için.",
+   "o": 32,
+   "ne_en": "For website SEO audits and content planning."
+  },
+  {
+   "repo": "zarazhangrui/frontend-slides",
+   "n": "Frontend Slides",
+   "t": "plugin",
+   "c": "icerik",
+   "pid": "frontend-slides@frontend-slides",
+   "pre": [
+    "claude plugin marketplace add zarazhangrui/frontend-slides"
+   ],
+   "cmd": [
+    "claude plugin install frontend-slides@frontend-slides"
+   ],
+   "tr": "Kodlama ajanının frontend becerileriyle web tabanlı, şık sunum slaytları oluşturur."
+  },
+  {
+   "repo": "tirth8205/code-review-graph",
+   "n": "Code Review Graph",
+   "t": "arac",
+   "c": "inceleme",
+   "cmd": [
+    "pip install code-review-graph"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Kod tabanının kalıcı bir haritasını çıkaran yerel kod zekâsı; MCP ve CLI ile incelemelerde etki analizi yapar."
+  },
+  {
+   "repo": "alirezarezvani/claude-skills",
+   "n": "alirezarezvani/claude-skills (121 eklentilik pazar)",
+   "t": "marketplace",
+   "c": "koleksiyon",
+   "pre": [
+    "claude plugin marketplace add alirezarezvani/claude-skills"
+   ],
+   "tr": "410+ skill ve 120+ ajandan oluşan dev koleksiyon: pazarlama, C-seviye danışmanlar, mühendislik, ürün ve daha fazlası.",
+   "uyari": "Yalnızca pazar eklenir; içinden istediğiniz eklentileri ayrıca kurarsınız.",
+   "uyari_en": "Only the marketplace is added; you then install the plugins you want from it."
+  },
+  {
+   "repo": "op7418/guizang-ppt-skill",
+   "n": "Guizang PPT",
+   "t": "skill",
+   "c": "icerik",
+   "cmd": [
+    "git clone --depth 1 https://github.com/op7418/guizang-ppt-skill ~/.claude/skills/guizang-ppt"
+   ],
+   "tr": "Dergi ve İsviçre stili düzenlerle şık HTML slayt desteleri üreten skill."
+  },
+  {
+   "repo": "rohitg00/agentmemory",
+   "n": "agentmemory",
+   "t": "plugin",
+   "c": "bellek",
+   "pid": "agentmemory@agentmemory",
+   "pre": [
+    "claude plugin marketplace add rohitg00/agentmemory"
+   ],
+   "cmd": [
+    "claude plugin install agentmemory@agentmemory"
+   ],
+   "tr": "Kodlama ajanları için kalıcı bellek: araç kullanımını yakalar, LLM ile sıkıştırır ve sonraki oturumlara bağlam olarak ekler."
+  },
+  {
+   "repo": "yamadashy/repomix",
+   "n": "Repomix",
+   "t": "plugin",
+   "c": "dokuman",
+   "pid": "repomix-mcp@repomix",
+   "pre": [
+    "claude plugin marketplace add yamadashy/repomix"
+   ],
+   "cmd": [
+    "claude plugin install repomix-mcp@repomix"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Tüm depoyu yapay zekâ dostu tek bir dosyada paketler; Claude'a büyük bir projeyi bütün olarak vermek veya başka depoları incelemek için."
+  },
+  {
+   "repo": "jarrodwatts/claude-hud",
+   "n": "Claude HUD",
+   "t": "plugin",
+   "c": "arac",
+   "pid": "claude-hud@claude-hud",
+   "pre": [
+    "claude plugin marketplace add jarrodwatts/claude-hud"
+   ],
+   "cmd": [
+    "claude plugin install claude-hud@claude-hud"
+   ],
+   "tr": "Giriş kutusunun altında sürekli görünen durum paneli: bağlam doluluğu, çalışan araçlar, ajanlar ve yapılacaklar ilerlemesi.",
+   "ne": "Claude'un o an ne yaptığını ve bağlamın ne kadar dolduğunu görmek için.",
+   "o": 42,
+   "ne_en": "To see what Claude is doing right now and how full the context is."
+  },
+  {
+   "repo": "gastownhall/beads",
+   "n": "Beads",
+   "t": "plugin",
+   "c": "ajan",
+   "pid": "beads@beads-marketplace",
+   "pre": [
+    "claude plugin marketplace add gastownhall/beads"
+   ],
+   "cmd": [
+    "claude plugin install beads@beads-marketplace"
+   ],
+   "req": [
+    "bin:bd"
+   ],
+   "tr": "Kodlama iş akışları için yapay zekâ denetimli iş takibi: görevleri ve bağımlılıklarını git içinde tutulan bir görev grafiğinde izler.",
+   "uyari": "bd komut satırı aracının ayrıca kurulması gerekir.",
+   "uyari_en": "The bd command-line tool must be installed separately."
+  },
+  {
+   "repo": "BloopAI/vibe-kanban",
+   "n": "Vibe Kanban",
+   "t": "arac",
+   "c": "ajan",
+   "cmd": [
+    "npx vibe-kanban"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Claude Code ve diğer ajanları bir kanban panosundan yönetin: görevleri paralel çalıştırın, sonuçları inceleyin."
+  },
+  {
+   "repo": "phuryn/pm-skills",
+   "n": "PM Skills (ürün yönetimi pazarı)",
+   "t": "marketplace",
+   "c": "is",
+   "pre": [
+    "claude plugin marketplace add phuryn/pm-skills"
+   ],
+   "tr": "Ürün yöneticileri için 100+ skill, komut ve eklenti: keşif, strateji, yürütme, pazar araştırması, analitik ve pazara çıkış.",
+   "uyari": "Yalnızca pazar eklenir; içinden istediğiniz eklentileri ayrıca kurarsınız.",
+   "uyari_en": "Only the marketplace is added; you then install the plugins you want from it."
+  },
+  {
+   "repo": "OthmanAdi/planning-with-files",
+   "n": "Planning with Files",
+   "t": "plugin",
+   "c": "ajan",
+   "pid": "planning-with-files@planning-with-files",
+   "pre": [
+    "claude plugin marketplace add OthmanAdi/planning-with-files"
+   ],
+   "cmd": [
+    "claude plugin install planning-with-files@planning-with-files"
+   ],
+   "tr": "Dosya tabanlı kalıcı planlama: uzun görevlerde plan ve ilerlemeyi markdown dosyalarında tutar, oturum kopsa da kaldığı yerden devam eder.",
+   "ne": "Saatler süren büyük işlerde.",
+   "o": 43,
+   "ne_en": "For big jobs that take hours."
+  },
+  {
+   "repo": "VoltAgent/awesome-claude-code-subagents",
+   "n": "VoltAgent Alt Ajanlar (pazar)",
+   "t": "marketplace",
+   "c": "koleksiyon",
+   "pre": [
+    "claude plugin marketplace add VoltAgent/awesome-claude-code-subagents"
+   ],
+   "tr": "100+ uzman alt ajan; dil uzmanları, altyapı, QA/güvenlik, veri/AI gibi gruplar halinde kurulabilir.",
+   "uyari": "Yalnızca pazar eklenir; içinden istediğiniz eklentileri ayrıca kurarsınız.",
+   "uyari_en": "Only the marketplace is added; you then install the plugins you want from it."
+  },
+  {
+   "repo": "EveryInc/compound-engineering-plugin",
+   "n": "Compound Engineering",
+   "t": "plugin",
+   "c": "gelistirme",
+   "pid": "compound-engineering@compound-engineering-plugin",
+   "pre": [
+    "claude plugin marketplace add EveryInc/compound-engineering-plugin"
+   ],
+   "cmd": [
+    "claude plugin install compound-engineering@compound-engineering-plugin"
+   ],
+   "tr": "Every'nin 'bileşik mühendislik' yaklaşımı: planla → uygula → incele → öğren döngüsüyle her işin bir sonrakini kolaylaştırması."
+  },
+  {
+   "repo": "heydamir/unslop",
+   "n": "Unslop",
+   "t": "plugin",
+   "c": "tasarim",
+   "pid": "unslop@heydamir",
+   "pre": [
+    "claude plugin marketplace add heydamir/unslop"
+   ],
+   "cmd": [
+    "claude plugin install unslop@heydamir"
+   ],
+   "tr": "Vibe-coding ile üretilmiş, yapay zekâ işi olduğu belli olan arayüzleri tasarlanmış görünen bir arayüze dönüştürür."
+  },
+  {
+   "repo": "SuperClaude-Org/SuperClaude_Framework",
+   "n": "SuperClaude",
+   "t": "plugin",
+   "c": "gelistirme",
+   "pre": [
+    "claude plugin marketplace add SuperClaude-Org/superclaude-plugin-marketplace"
+   ],
+   "cmd": [
+    "claude plugin install superclaude"
+   ],
+   "tr": "Özel komutlar, bilişsel personalar ve geliştirme metodolojileriyle Claude Code'u yapılandıran çerçeve."
+  },
+  {
+   "repo": "steipete/CodexBar",
+   "n": "CodexBar",
+   "t": "arac",
+   "c": "arac",
+   "cmd": [
+    "brew install --cask codexbar"
+   ],
+   "req": [
+    "bin:brew"
+   ],
+   "tr": "macOS menü çubuğunda Claude Code ve Codex kullanım limitlerinizi ve sıfırlanma zamanlarını gösterir."
+  },
+  {
+   "repo": "czlonkowski/n8n-mcp",
+   "n": "n8n MCP",
+   "t": "mcp",
+   "c": "ajan",
+   "cmd": [
+    "claude mcp add --transport http n8n-mcp https://<n8n-alanınız>/mcp-server/http"
+   ],
+   "req": [
+    "remote",
+    "key"
+   ],
+   "tr": "Claude'un n8n iş akışlarını kurup düzenlemesini sağlayan MCP sunucusu; n8n düğümleri hakkında ayrıntılı bilgi içerir.",
+   "uyari": "Kendi n8n kurulumunuz gerekir.",
+   "uyari_en": "Requires your own n8n instance."
+  },
+  {
+   "repo": "winfunc/opcode",
+   "n": "opcode",
+   "t": "arac",
+   "c": "arac",
+   "tr": "Claude Code için masaüstü arayüz: özel ajanlar oluşturma, oturumları yönetme ve kullanım takibi.",
+   "uyari": "GitHub sürüm sayfasından uygulama olarak indirilir.",
+   "uyari_en": "Downloaded as an app from its GitHub releases page."
+  },
+  {
+   "repo": "browser-use/browser-harness",
+   "n": "Browser Harness",
+   "t": "plugin",
+   "c": "test",
+   "pid": "browser-harness@browser-harness",
+   "pre": [
+    "claude plugin marketplace add browser-use/browser-harness"
+   ],
+   "cmd": [
+    "claude plugin install browser-harness@browser-harness"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Ajanların gerçek, oturum açılmış Chrome'unuzu CDP ile doğrudan kontrol etmesi: tıklama, ekran görüntüsü, kalıcı Python oturumu.",
+   "uyari": "Hesaplarınıza açık bir tarayıcıyı ajana açar; dikkatli kullanın.",
+   "uyari_en": "Hands the agent a browser that is signed in to your accounts; use with care."
+  },
+  {
+   "repo": "apify/apify-mcp-server",
+   "n": "Apify MCP",
+   "t": "mcp",
+   "c": "veri",
+   "cmd": [
+    "claude mcp add --transport http apify https://mcp.apify.com"
+   ],
+   "req": [
+    "remote",
+    "key"
+   ],
+   "tr": "Apify'ın binlerce hazır kazıyıcısıyla sosyal medya, arama motorları, haritalar ve e-ticaret sitelerinden veri çeker."
+  },
+  {
+   "repo": "AgriciDaniel/claude-obsidian",
+   "n": "Claude Obsidian",
+   "t": "plugin",
+   "c": "dokuman",
+   "pid": "claude-obsidian@agricidaniel-claude-obsidian",
+   "pre": [
+    "claude plugin marketplace add AgriciDaniel/claude-obsidian"
+   ],
+   "cmd": [
+    "claude plugin install claude-obsidian@agricidaniel-claude-obsidian"
+   ],
+   "tr": "Obsidian + Claude Code ile kendini düzenleyen 'ikinci beyin': kaynak bırakın, notlara dönüştürüp birbirine bağlasın."
+  },
+  {
+   "repo": "nidhinjs/prompt-master",
+   "n": "Prompt Master",
+   "t": "skill",
+   "c": "icerik",
+   "cmd": [
+    "git clone --depth 1 https://github.com/nidhinjs/prompt-master ~/.claude/skills/prompt-master"
+   ],
+   "tr": "Herhangi bir yapay zekâ aracı için isabetli prompt'lar yazan skill."
+  },
+  {
+   "repo": "yusufkaraaslan/Skill_Seekers",
+   "n": "Skill Seekers",
+   "t": "arac",
+   "c": "dokuman",
+   "cmd": [
+    "pip install skill-seekers"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Dokümantasyon sitelerini, GitHub depolarını ve PDF'leri Claude skill'lerine dönüştüren araç.",
+   "ne": "Sık kullandığınız bir kütüphanenin dokümanını Claude'a kalıcı olarak öğretmek için.",
+   "ne_en": "To permanently teach Claude the docs of a library you use often."
+  },
+  {
+   "repo": "sirmalloc/ccstatusline",
+   "n": "ccstatusline",
+   "t": "arac",
+   "c": "arac",
+   "cmd": [
+    "npx -y ccstatusline@latest"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Claude Code için özelleştirilebilir, powerline destekli durum satırı: model, bağlam, git dalı, maliyet."
+  },
+  {
+   "repo": "zilliztech/claude-context",
+   "n": "Claude Context",
+   "t": "mcp",
+   "c": "bellek",
+   "cmd": [
+    "claude mcp add claude-context -- npx -y @zilliz/claude-context-mcp@latest"
+   ],
+   "req": [
+    "node",
+    "key"
+   ],
+   "tr": "Tüm kod tabanını anlamsal olarak aranabilir yapan MCP; Claude büyük projede ilgili kodu vektör aramasıyla bulur.",
+   "uyari": "Gömme (embedding) için OpenAI anahtarı ve Zilliz/Milvus veritabanı ister.",
+   "uyari_en": "Needs an OpenAI key for embeddings and a Zilliz/Milvus database."
+  },
+  {
+   "repo": "Jeffallan/claude-skills",
+   "n": "Full-stack Dev Skills",
+   "t": "plugin",
+   "c": "gelistirme",
+   "pid": "fullstack-dev-skills@fullstack-dev-skills",
+   "pre": [
+    "claude plugin marketplace add Jeffallan/claude-skills"
+   ],
+   "cmd": [
+    "claude plugin install fullstack-dev-skills@fullstack-dev-skills"
+   ],
+   "tr": "Full-stack geliştiriciler için 71 uzman skill: framework'ler, diller, test, DevOps ve mimari.",
+   "o": 35
+  },
+  {
+   "repo": "hangwin/mcp-chrome",
+   "n": "Chrome MCP",
+   "t": "mcp",
+   "c": "test",
+   "cmd": [
+    "npm install -g mcp-chrome-bridge  # + Chrome uzantısı"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Chrome uzantısı tabanlı MCP sunucusu: Claude kendi Chrome'unuzu, oturumlarınız açıkken kontrol eder."
+  },
+  {
+   "repo": "BeehiveInnovations/pal-mcp-server",
+   "n": "PAL MCP",
+   "t": "mcp",
+   "c": "ajan",
+   "req": [
+    "uv",
+    "key"
+   ],
+   "tr": "Claude Code'a Gemini, OpenAI, OpenRouter gibi başka modelleri 'ikinci görüş' olarak çağırma yeteneği veren MCP sunucusu.",
+   "uyari": "Kurulumu README'deki adımlarla yapılır; diğer sağlayıcıların API anahtarları gerekir.",
+   "uyari_en": "Install it by following the steps in its README; it needs API keys for the other providers."
+  },
+  {
+   "repo": "mobile-next/mobile-mcp",
+   "n": "Mobile MCP",
+   "t": "plugin",
+   "c": "mobil",
+   "pid": "mobile-mcp@mobile-mcp",
+   "pre": [
+    "claude plugin marketplace add mobile-next/mobile-mcp"
+   ],
+   "cmd": [
+    "claude plugin install mobile-mcp@mobile-mcp"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "iOS ve Android uygulamalarını simülatör, emülatör veya gerçek cihazda kontrol eden MCP; mobil test otomasyonu."
+  },
+  {
+   "repo": "Agents365-ai/drawio-skill",
+   "n": "Draw.io Skill",
+   "t": "skill",
+   "c": "dokuman",
+   "cmd": [
+    "git clone --depth 1 https://github.com/Agents365-ai/drawio-skill ~/.claude/skills/drawio"
+   ],
+   "tr": "Doğal dil, kod, Terraform/K8s, SQL veya OpenAPI tanımlarından draw.io diyagramları üreten skill."
+  },
+  {
+   "repo": "awslabs/mcp",
+   "n": "AWS MCP Sunucuları",
+   "t": "mcp",
+   "c": "devops",
+   "cmd": [
+    "claude mcp add aws-docs -- uvx awslabs.aws-documentation-mcp-server@latest"
+   ],
+   "req": [
+    "uv"
+   ],
+   "tr": "AWS'nin resmî açık kaynak MCP sunucuları: dokümantasyon, AWS API, altyapı-kod (IaC), maliyet ve daha fazlası."
+  },
+  {
+   "repo": "trailofbits/skills",
+   "n": "Trail of Bits Skills (pazar)",
+   "t": "marketplace",
+   "c": "guvenlik",
+   "pre": [
+    "claude plugin marketplace add trailofbits/skills"
+   ],
+   "tr": "Güvenlik firması Trail of Bits'in güvenlik araştırması, zafiyet tespiti ve denetim iş akışları için 47 eklentilik seti.",
+   "uyari": "Yalnızca pazar eklenir; içinden istediğiniz eklentileri ayrıca kurarsınız.",
+   "uyari_en": "Only the marketplace is added; you then install the plugins you want from it."
+  },
+  {
+   "repo": "farion1231/cc-switch",
+   "n": "CC Switch",
+   "t": "arac",
+   "c": "arac",
+   "cmd": [
+    "brew install --cask cc-switch"
+   ],
+   "req": [
+    "bin:brew"
+   ],
+   "tr": "Claude Code, Codex ve diğer CLI ajanlar için masaüstü yönetim uygulaması: sağlayıcı, MCP ve skill ayarlarını tek yerden değiştirin."
+  },
+  {
+   "repo": "pingdotgg/t3code",
+   "n": "T3 Code",
+   "t": "arac",
+   "c": "arac",
+   "cmd": [
+    "brew install --cask t3-code"
+   ],
+   "req": [
+    "bin:brew"
+   ],
+   "tr": "Claude Code ve Codex'i herhangi bir bilgisayardan veya telefondan kontrol etmeye yarayan uygulama."
+  },
+  {
+   "repo": "siteboon/claudecodeui",
+   "n": "CloudCLI (Claude Code UI)",
+   "t": "arac",
+   "c": "arac",
+   "cmd": [
+    "npm install -g @cloudcli-ai/cloudcli"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Claude Code ve diğer CLI ajanları mobil ve web arayüzünden kullanma."
+  },
+  {
+   "repo": "slopus/happy",
+   "n": "Happy",
+   "t": "arac",
+   "c": "arac",
+   "cmd": [
+    "npm install -g happy"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Claude, Codex ve Grok'u tek uygulamadan yönetin; mevcut aboneliklerinizi kullanır, telefondan erişim sağlar."
+  },
+  {
+   "repo": "ykdojo/claude-code-tips",
+   "n": "Claude Code Tips + dx",
+   "t": "plugin",
+   "c": "egitim",
+   "pid": "dx@ykdojo",
+   "pre": [
+    "claude plugin marketplace add ykdojo/claude-code-tips"
+   ],
+   "cmd": [
+    "claude plugin install dx@ykdojo"
+   ],
+   "tr": "Claude Code'dan daha iyi verim almak için 45+ ipucu ve bunları uygulayan 'dx' eklentisi (bağlam devri, araştırma, GitHub Actions hata ayıklama)."
+  },
+  {
+   "repo": "Yusuke710/manim-skill",
+   "n": "Manim Skill",
+   "t": "plugin",
+   "c": "icerik",
+   "pid": "manim-skill@manim-skill",
+   "pre": [
+    "claude plugin marketplace add Yusuke710/manim-skill"
+   ],
+   "cmd": [
+    "claude plugin install manim-skill@manim-skill"
+   ],
+   "req": [
+    "bin:manim"
+   ],
+   "tr": "Manim ile matematiksel/eğitsel animasyon videoları üretmek için skill.",
+   "uyari": "Manim (Python) ve ffmpeg kurulu olmalıdır.",
+   "uyari_en": "Manim (Python) and ffmpeg must be installed."
+  },
+  {
+   "repo": "topviewai/plugins",
+   "n": "TopView Browser",
+   "t": "plugin",
+   "c": "icerik",
+   "pid": "topview-browser@topview",
+   "pre": [
+    "claude plugin marketplace add topviewai/plugins"
+   ],
+   "cmd": [
+    "claude plugin install topview-browser@topview"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "TopView web tuvalinde görsel içerik oluşturma ve düzenleme."
+  },
+  {
+   "repo": "morluto/rea",
+   "n": "REA (Reverse Engineer Anything)",
+   "t": "plugin",
+   "c": "guvenlik",
+   "pid": "rea@rea",
+   "pre": [
+    "claude plugin marketplace add morluto/rea"
+   ],
+   "cmd": [
+    "claude plugin install rea@rea"
+   ],
+   "tr": "Ajanlarla 'her şeyi tersine mühendislik': uygulama davranışından native ikili dosyalara kadar analiz.",
+   "uyari": "Yalnızca analiz etme yetkiniz olan yazılımlar üzerinde kullanın.",
+   "o": 36,
+   "uyari_en": "Use only on software you are authorized to analyze."
+  },
+  {
+   "repo": "hesreallyhim/awesome-claude-code",
+   "n": "Awesome Claude Code",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "Claude Code için en bilinen derleme liste: eklentiler, skill'ler, hook'lar, araçlar ve iş akışları.",
+   "o": 46
+  },
+  {
+   "repo": "punkpeye/awesome-mcp-servers",
+   "n": "Awesome MCP Servers",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "Binlerce MCP sunucusunun kategorilere ayrıldığı en büyük derleme."
+  },
+  {
+   "repo": "modelcontextprotocol/servers",
+   "n": "MCP Referans Sunucuları",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "MCP'nin resmî referans sunucuları (dosya sistemi, git, fetch, bellek, zaman…) ve topluluk sunucularına bağlantılar."
+  },
+  {
+   "repo": "shanraisshan/claude-code-best-practice",
+   "n": "Claude Code Best Practice",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "'Vibe coding'den ajan mühendisliğine: Claude Code en iyi uygulamaları ve örnek yapılandırmalar."
+  },
+  {
+   "repo": "shareAI-lab/learn-claude-code",
+   "n": "Learn Claude Code",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "Claude Code benzeri küçük bir ajan altyapısını sıfırdan kurarak nasıl çalıştığını öğreten eğitim projesi."
+  },
+  {
+   "repo": "ComposioHQ/awesome-claude-skills",
+   "n": "Awesome Claude Skills (Composio)",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "Claude skill'leri, kaynakları ve araçlarının derlendiği popüler liste."
+  },
+  {
+   "repo": "VoltAgent/awesome-agent-skills",
+   "n": "Awesome Agent Skills (VoltAgent)",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "Resmî geliştirici ekiplerinden ve topluluktan 1000+ ajan skill'inin derlendiği liste."
+  },
+  {
+   "repo": "luongnv89/claude-howto",
+   "n": "Claude How-To",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "Görsel ve örnekli Claude Code rehberi: temel kavramlardan gelişmiş ajanlara, kopyala-yapıştır şablonlarla."
+  },
+  {
+   "repo": "FlorianBruniaux/claude-code-ultimate-guide",
+   "n": "Claude Code Ultimate Guide",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "Ajan iş akışları, hook'lar, skill'ler ve MCP'yi kapsayan geniş Claude Code rehberi."
+  },
+  {
+   "repo": "diet103/claude-code-infrastructure-showcase",
+   "n": "Claude Code Altyapı Örneği",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "Skill otomatik etkinleştirme, hook'lar ve ajanlarla kurulmuş gerçek bir Claude Code altyapısı örneği."
+  },
+  {
+   "repo": "anthropics/claude-cookbooks",
+   "n": "Claude Cookbooks",
+   "t": "liste",
+   "c": "kaynak",
+   "tr": "Anthropic'in resmî tarif defteri: API kullanımı, araç kullanımı, RAG ve ajan örnekleri."
+  }
+ ],
+ "upstream": {
+  "context7": "upstash/context7",
+  "playwright": "microsoft/playwright-mcp",
+  "github": "github/github-mcp-server",
+  "serena": "oraios/serena"
+ }
+}

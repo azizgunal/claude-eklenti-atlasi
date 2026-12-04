@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Eklenti Atlası — Claude Code eklentileri, skill'ler ve MCP sunucuları</title>
+<meta name="description" content="Claude Code için binlerce eklenti, skill paketi ve MCP sunucusu: GitHub yıldızları ve resmî kurulum sayılarıyla sıralandı, her gün güncellenir. Seçin, kurulum talimatını kendi Claude'unuza verin.">
+<link rel="canonical" href="https://ai.codesla.com/">
+<link rel="alternate" hreflang="tr" href="https://ai.codesla.com/?lang=tr">
+<link rel="alternate" hreflang="en" href="https://ai.codesla.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ai.codesla.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai.codesla.com/">
+<meta property="og:title" content="Claude Eklenti Atlası · Claude Plugin Atlas">
+<meta property="og:description" content="Claude Code eklentileri, skill'ler ve MCP sunucuları — her gün güncellenir. Plugins, skills and MCP servers for Claude Code, updated daily.">
+<meta name="theme-color" content="#c4552f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f5f2ea; --panel:#fffdf8; --ink:#1f1d1a; --ink2:#5d574e; --ink3:#8c857a;
+  --line:#e3ddd0; --line2:#d3cbbb; --accent:#c4552f; --accent-soft:#f6e3d9;
+  --ok:#2f7a4f; --ok-soft:#e1f0e6; --warn:#9a6a00; --warn-soft:#fbf0d2;
+  --bad:#a63b2f; --bad-soft:#f8e0dc; --info:#2d5f8a; --info-soft:#e1ebf4;
+  --violet:#6a4a9c; --violet-soft:#ece5f6;
+  --shadow:0 1px 2px rgba(40,30,10,.06),0 4px 16px rgba(40,30,10,.05);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181715; --panel:#211f1c; --ink:#ede8df; --ink2:#b5ad9f; --ink3:#857d70;
+  --line:#34302a; --line2:#463f36; --accent:#e27a52; --accent-soft:#3a2519;
+  --ok:#6cc08f; --ok-soft:#1d3226; --warn:#e0b44a; --warn-soft:#352b12;
+  --bad:#ec8a7c; --bad-soft:#3b1e1a; --info:#8db8e0; --info-soft:#1c2a38;
+  --violet:#b9a0e3; --violet-soft:#2b2238;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.92em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+header.top{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow a{color:inherit}
+.lang{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--panel)}
+.lang button{border:0;background:none;color:var(--ink2);font:600 12.5px var(--sans);padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h1{font:600 46px/1.05 var(--serif);margin:6px 0 10px;letter-spacing:-.01em}
+.lede{max-width:840px;color:var(--ink2);font-size:16.5px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:600 26px/1.1 var(--serif)}
+.stat span{color:var(--ink3);font-size:12.5px}
+.sources{color:var(--ink3);font-size:12.5px;margin:12px 0 0}
+
+details.guide{margin:22px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+details.guide>summary{cursor:pointer;padding:16px 20px;font:600 17px var(--serif);list-style:none;display:flex;align-items:center;gap:10px}
+details.guide>summary::-webkit-details-marker{display:none}
+details.guide>summary::before{content:"▸";color:var(--accent);transition:transform .15s}
+details.guide[open]>summary::before{transform:rotate(90deg)}
+details.guide>summary small{font:400 13px var(--sans);color:var(--ink3)}
+.guide-body{padding:0 20px 20px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.type{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.type h4{margin:0 0 4px;font:600 14.5px var(--sans)}
+.type p{margin:0;color:var(--ink2);font-size:13.5px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.step{border-left:3px solid var(--accent);padding:4px 0 4px 12px}
+.step b{display:block;font-size:14px}
+.step span{color:var(--ink2);font-size:13.5px}
+.alerts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.alert{border-radius:10px;padding:12px 14px;font-size:13.5px}
+.alert b{display:block;margin-bottom:2px}
+.alert.warn{background:var(--warn-soft)} .alert.warn b{color:var(--warn)}
+.alert.info{background:var(--info-soft)} .alert.info b{color:var(--info)}
+.alert.bad{background:var(--bad-soft)} .alert.bad b{color:var(--bad)}
+.guide h3{margin:20px 0 10px;color:var(--ink2);text-transform:uppercase;letter-spacing:.08em;font:600 12px var(--sans)}
+
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:22px}
+.tabs{display:flex;gap:4px;padding-top:10px;overflow-x:auto}
+.tab{border:0;background:none;color:var(--ink2);font:600 14px var(--sans);padding:10px 14px;border-radius:9px 9px 0 0;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab .n{font-weight:500;color:var(--ink3);margin-left:6px;font-size:12.5px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);font:14.5px var(--sans)}
+.search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-52%);color:var(--ink3);font-size:18px}
+select{padding:9px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);font:14px var(--sans)}
+.toggle{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2);padding:8px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--accent);margin:0}
+.toggle[hidden]{display:none}
+.tabnote{color:var(--ink3);font-size:13px;padding:0 0 10px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px;padding:18px 0 40px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow);transition:border-color .12s,box-shadow .12s}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow)}
+.card .head{display:flex;gap:12px;align-items:flex-start}
+.pick{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--accent);cursor:pointer}
+.title{flex:1;min-width:0}
+.title h3{margin:0;font:600 17px/1.25 var(--sans);word-break:break-word}
+.title .repo{font:12.5px var(--mono);color:var(--ink3);word-break:break-all}
+.rank{flex:none;font:600 13px var(--serif);color:var(--ink3)}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.b{display:inline-flex;align-items:center;gap:4px;font:600 11.5px/1 var(--sans);padding:4px 7px;border-radius:6px;background:var(--bg);color:var(--ink2);border:1px solid var(--line)}
+.b.anth{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.b.part{background:var(--info-soft);color:var(--info);border-color:transparent}
+.b.none{color:var(--ink3)}
+.b.feat{background:var(--violet-soft);color:var(--violet);border-color:transparent}
+.b.off{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.metrics{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2)}
+.metrics .m b{color:var(--ink);font-weight:650}
+.metrics .m small{color:var(--ink3)}
+.desc{margin:0;font-size:14.2px;color:var(--ink)}
+.desc.alt{color:var(--ink2);font-style:italic}
+.desc .lang-tag{font:600 10.5px var(--sans);font-style:normal;color:var(--ink3);border:1px solid var(--line2);padding:1px 4px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.use{margin:0;font-size:13.3px;color:var(--ink2)}
+.use b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.c{font:12px/1 var(--sans);padding:4px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink2)}
+.c.req-node,.c.req-uv,.c.req-docker,.c.req-bin{background:var(--warn-soft);color:var(--warn);border-color:transparent;font-weight:600}
+.c.req-remote,.c.req-key{background:var(--info-soft);color:var(--info);border-color:transparent}
+.c.req-key{font-weight:600}
+.c.tok{background:transparent}
+.note{font-size:12.8px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:7px 9px}
+.cmd{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.cmd code{flex:1;min-width:0;font:12px/1.4 var(--mono);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd button,.mini{flex:none;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:7px;font:600 11.5px var(--sans);padding:5px 8px;cursor:pointer}
+.cmd button:hover,.mini:hover{color:var(--ink);border-color:var(--ink3)}
+.more{display:flex;justify-content:center;padding:0 0 120px}
+.btn{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:10px;font:600 14px var(--sans);padding:10px 18px;cursor:pointer}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink3);padding:60px 0}
+
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);transition:transform .2s;z-index:40;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.dock.show{transform:translateX(-50%) translateY(0)}
+.dock .cnt{font:600 15px var(--sans);white-space:nowrap}
+.dock .sub{font-size:12.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
+.dock .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.dock .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.modal{position:fixed;inset:0;z-index:60;background:rgba(20,15,10,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.modal.show{display:flex}
+.sheet{background:var(--panel);border-radius:16px;max-width:900px;width:100%;padding:24px 26px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sheet h2{font:600 26px var(--serif);margin:0 0 4px}
+.sheet .lede{font-size:14.5px}
+.sheet h4{margin:20px 0 8px;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--ink3)}
+.sheet pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:12.5px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;margin:0;max-height:380px;overflow:auto}
+.sel-list{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto}
+.sel-row{display:flex;gap:10px;align-items:center;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:9px}
+.sel-row .nm{font-weight:600}
+.sel-row .k{color:var(--ink3);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.sel-row button{border:0;background:none;color:var(--ink3);cursor:pointer;font-size:16px}
+.otabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 10px}
+.otab{border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:999px;font:600 13px var(--sans);padding:7px 13px;cursor:pointer}
+.otab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ohint{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:9px;font-size:13.5px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.loading{grid-column:1/-1;text-align:center;color:var(--ink3);padding:80px 0}
+
+footer.foot{border-top:1px solid var(--line);color:var(--ink3);font-size:13px;padding:22px 0 110px}
+footer.foot p{margin:4px 0;max-width:900px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.types{grid-template-columns:repeat(2,1fr)}.steps,.alerts{grid-template-columns:1fr}h1{font-size:34px}.grid{grid-template-columns:1fr}.wrap{padding:0 16px}.dock .sub{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topline">
+      <div class="eyebrow"><a href="https://codesla.com/" rel="noopener">Codesla</a> · <span data-i18n="eyebrow">Her gün güncellenir</span></div>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <h1 data-i18n="h1">Claude Eklenti Atlası</h1>
+    <p class="lede" data-i18n-html="lede"></p>
+    <div class="stats" id="stats"></div>
+    <p class="sources" id="sources"></p>
+
+    <details class="guide" id="guide">
+      <summary><span data-i18n="guideTitle"></span> <small data-i18n="guideHint"></small></summary>
+      <div class="guide-body" id="guideBody"></div>
+    </details>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="filters">
+      <label class="search"><input id="q" type="search" autocomplete="off" data-i18n-ph="searchPh"></label>
+      <select id="kat" data-i18n-aria="catAria"></select>
+      <select id="sirala" data-i18n-aria="sortAria"></select>
+      <label class="toggle"><input type="checkbox" id="onayli"> <span data-i18n="fReviewed"></span></label>
+      <label class="toggle"><input type="checkbox" id="kolay"> <span data-i18n="fEasy"></span></label>
+      <label class="toggle" id="trOnlyWrap"><input type="checkbox" id="trOnly"> <span data-i18n="fTr"></span></label>
+    </div>
+    <div class="tabnote" id="tabnote"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"><div class="loading" data-i18n="loading"></div></div>
+  <div class="more" id="more"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap" id="foot"></div>
+</footer>
+
+<div class="dock" id="dock">
+  <div style="min-width:0">
+    <div class="cnt" id="dockCnt"></div>
+    <div class="sub" id="dockSub"></div>
+  </div>
+  <button class="btn" id="btnClear" data-i18n="clear"></button>
+  <button class="btn primary" id="btnReview" data-i18n="giveBtn"></button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <h2 id="modalTitle" data-i18n="giveTitle"></h2>
+    <p class="lede" data-i18n-html="giveLede"></p>
+    <div id="planBody"></div>
+    <div class="otabs" role="tablist" id="otabs"></div>
+    <p class="ohint" id="ohint"></p>
+    <pre id="output"></pre>
+    <div class="actions">
+      <button class="btn" id="btnClose" data-i18n="close"></button>
+      <button class="btn" id="btnDownload" data-i18n="download"></button>
+      <button class="btn primary" id="btnCopy" data-i18n="copy"></button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SAYFA = 48;
+const SITE = 'https://ai.codesla.com';
+
+/* ------------------------------------------------------------ metinler */
+const KAT = {
+  gelistirme:['Geliştirme iş akışı','Development workflow'], inceleme:['Kod inceleme & kalite','Code review & quality'],
+  test:['Test & tarayıcı otomasyonu','Testing & browser automation'], tasarim:['Tasarım & arayüz','Design & UI'],
+  devops:['Bulut, dağıtım & DevOps','Cloud, deployment & DevOps'], veri:['Veritabanı & veri','Databases & data'],
+  guvenlik:['Güvenlik','Security'], dokuman:['Dokümantasyon & bilgi erişimi','Docs & knowledge retrieval'],
+  entegrasyon:['İş araçları & iletişim','Business tools & communication'], pazarlama:['Pazarlama, SEO & satış','Marketing, SEO & sales'],
+  icerik:['Yazı, içerik & medya','Writing, content & media'], bellek:['Bellek, bağlam & token tasarrufu','Memory, context & token savings'],
+  ajan:['Ajan orkestrasyonu & otomasyon','Agent orchestration & automation'], dil:['Dil desteği (LSP)','Language support (LSP)'],
+  izleme:['İzleme & hata takibi','Monitoring & error tracking'], finans:['Finans & muhasebe','Finance & accounting'],
+  is:['Ürün, strateji & iş','Product, strategy & business'], hukuk:['Hukuk','Legal'], bilim:['Bilim & akademik','Science & academia'],
+  egitim:['Öğrenme & çıktı stili','Learning & output styles'], mobil:['Mobil, oyun & 3B','Mobile, games & 3D'],
+  arac:['Terminal & masaüstü araçları','Terminal & desktop tools'], koleksiyon:['Büyük skill/ajan koleksiyonları','Large skill & agent collections'],
+  kaynak:['Kaynak listeleri & rehberler','Resource lists & guides'], diger:['Diğer','Other'],
+};
+
+const T = {
+tr: {
+  title: "Claude Eklenti Atlası — Claude Code eklentileri, skill'ler ve MCP sunucuları",
+  eyebrow: 'Her gün güncellenir', h1: 'Claude Eklenti Atlası',
+  lede: "Claude Code için eklentiler, skill paketleri, MCP sunucuları ve yardımcı araçlar tek yerde: GitHub yıldızları ve resmî kurulum sayılarıyla sıralandı, en popülerleri Türkçe açıklandı. İstediklerinizi işaretleyin, <b>Claude'a ver</b> deyin ve hazır kurulum talimatını kendi Claude'unuza yapıştırın.",
+  stDizin: "Claude eklenti dizinindeki eklenti", stResmi: 'Resmî pazar eklentisi (kurulum sayısıyla)', stHarici: 'Dizin dışı popüler proje',
+  stYildiz: 'GitHub yıldızı izlenen öğe', stTr: 'Türkçe açıklamalı öğe',
+  sources: (g, i) => `Son güncelleme: ${g} · Kurulum sayıları: ${i} · Kaynaklar: Anthropic eklenti dizini, Claude Code resmî kurulum istatistikleri, GitHub API`,
+  guideTitle: 'Başlamadan önce: eklenti türleri, kurulum ve dikkat edilecekler', guideHint: '(okumanız önerilir)',
+  guide: `
+    <h3>Eklenti dünyasındaki parçalar</h3>
+    <div class="types">
+      <div class="type"><h4>📦 Plugin (Eklenti)</h4><p>Tek komutla kurulan paket. İçinde aşağıdaki parçalardan bir veya birkaçı bulunur. Pazar yerlerinden (marketplace) kurulur, kapatılıp açılabilir.</p></div>
+      <div class="type"><h4>🧠 Skill (Beceri)</h4><p>Claude'a belirli bir işi nasıl yapacağını öğreten talimat ve betik klasörü. Yalnızca konu açıldığında yüklenir; bağlamda az yer kaplar.</p></div>
+      <div class="type"><h4>🔌 MCP sunucusu</h4><p>Claude'u dış bir hizmete bağlar (GitHub, Figma, Slack, tarayıcı…). Uzak (hesapla giriş yapılır) ya da yerel (Node/Python ile çalışır) olabilir.</p></div>
+      <div class="type"><h4>🤖 Alt ajan (Subagent)</h4><p>Belirli bir uzmanlık için ayrı bağlamda çalışan yardımcı Claude: kod inceleyici, test yazarı, mimar…</p></div>
+      <div class="type"><h4>⚡ Komut</h4><p>Eğik çizgiyle çağrılan hazır iş akışı: <code>/commit</code>, <code>/code-review</code> gibi.</p></div>
+      <div class="type"><h4>🪝 Hook (Kanca)</h4><p>Belirli anlarda otomatik çalışan kural ya da betik: oturum başında, dosya yazmadan önce, komut çalışınca…</p></div>
+      <div class="type"><h4>🔤 LSP (Dil sunucusu)</h4><p>Claude'a tanımlara gitme, tür hatalarını görme gibi IDE zekâsı verir. Dilin sunucu programı ayrıca kurulmalıdır.</p></div>
+      <div class="type"><h4>🎨 Çıktı stili</h4><p>Claude'un yazış biçimini değiştirir: öğretici, açıklamalı, kısa…</p></div>
+    </div>
+    <h3>Nasıl kullanılır?</h3>
+    <div class="steps">
+      <div class="step"><b>1 · Seçin</b><span>Kartlardaki kutucukları işaretleyin. Seçiminiz bu tarayıcıda saklanır; sayfayı kapatsanız da kaybolmaz.</span></div>
+      <div class="step"><b>2 · Claude'a verin</b><span>Alttaki panelde <b>Claude'a ver</b>'e basın. Kurulum talimatı, terminal komutları ve paylaşım bağlantısı hazırlanır.</span></div>
+      <div class="step"><b>3 · Kurulsun</b><span>Talimatı Claude Code'a yapıştırın; Claude ön koşulları kontrol edip eklentileri kurar. Bittiğinde Claude Code'u yeniden başlatın.</span></div>
+    </div>
+    <div class="alerts">
+      <div class="alert warn"><b>Sarı etiketler ek program ister</b>“Node.js / uv gerekli” gibi etiketleri olan eklentiler, bu programlar bilgisayarınızda kurulu değilse çalışmaz.</div>
+      <div class="alert info"><b>Bağlam maliyeti önemlidir</b>“Sürekli bağlam”, her oturumda harcanan token miktarıdır. Çok sayıda eklenti Claude'u yavaşlatır ve pahalılaştırır; az ama işe yarar olanları seçin.</div>
+      <div class="alert bad"><b>Eklentiler kod çalıştırır</b>“İncelenmemiş” etiketli topluluk eklentileri Anthropic tarafından denetlenmemiştir. Yıldız sayısı tek başına güvenlik garantisi değildir.</div>
+    </div>`,
+  tabs: {
+    one: ['Öne çıkanlar', 'Popülerlik ve işlevselliğe göre elle seçilmiş kısa liste. Hepsinde Türkçe açıklama var.'],
+    resmi: ['Resmî pazar · kurulum sayısı', "Anthropic'in resmî eklenti pazarı (claude-plugins-official). Sıralama gerçek tekil kurulum sayısına göre; popülerliğin en güvenilir ölçüsü."],
+    dizin: ['Tüm dizin · GitHub ★', "Claude'un eklenti dizininin tamamı, kaynak deponun GitHub yıldızına göre. Bir depoda birden çok eklenti varsa yıldızlar hepsince paylaşılır."],
+    harici: ['Dizin dışı · MCP & araçlar', "Claude dizininde olmayan ama GitHub'da çok yıldız almış projeler: bağımsız MCP sunucuları, terminal araçları, skill koleksiyonları ve kaynak listeleri."],
+    secili: ['Seçtiklerim', 'İşaretlediğiniz öğeler.'],
+  },
+  results: n => `${n} sonuç`, empty: 'Bu filtrelerle sonuç yok.', more: n => `Daha fazla göster (${n} kaldı)`, loading: 'Veriler yükleniyor…',
+  loadErr: 'Veriler yüklenemedi. Sayfayı yenilemeyi deneyin.',
+  searchPh: 'Ara: isim, açıklama, depo… (ör. github, test, figma, seo)', catAria: 'Kategori', sortAria: 'Sıralama', allCats: 'Tüm kategoriler',
+  sorts: {auto:'Sekmenin varsayılanı', stars:'GitHub yıldızı', installs:'Kurulum sayısı', updated:'En son güncellenen', tok:'En az bağlam maliyeti', name:'İsim (A→Z)'},
+  fReviewed: 'Yalnız incelenmiş', fEasy: 'Ek kurulum gerektirmeyen', fTr: 'Türkçe açıklamalı',
+  types: {plugin:'Eklenti', mcp:'MCP sunucusu', arac:'Terminal aracı', liste:'Kaynak listesi', skill:'Skill paketi', marketplace:'Eklenti pazarı'},
+  comp: {skill:'skill', agent:'alt ajan', cmd:'komut', hook:'hook', mcp:'MCP', lsp:'LSP'},
+  bOfficial: 'Resmî pazar', bOfficialT: "Anthropic'in resmî eklenti pazarında", bAnth: 'Anthropic incelemesi', bAnthT: 'Anthropic tarafından incelendi',
+  bPartner: 'Partner incelemesi', bPartnerT: 'Onaylı iş ortağı incelemesi', bNone: 'İncelenmemiş', bNoneT: 'Dizinde ama incelenmemiş topluluk eklentisi',
+  bFeat: 'Öne çıkan', bArch: 'Arşivlenmiş depo',
+  starsT: (n, sh) => `${n} GitHub yıldızı${sh > 1 ? ` — bu depodaki ${sh} eklentiyle paylaşılıyor` : ''}`, shared: n => `(${n} eklenti paylaşıyor)`,
+  upstream: r => `kaynak proje (${r})`, upstreamT: r => `Bu eklentinin sarmaladığı asıl proje: ${r}`,
+  installs: 'kurulum', installsT: n => `${n} tekil kurulum (resmî pazar)`, updatedT: 'Son güncelleme',
+  tok: n => `Sürekli bağlam ≈ ${n} token`, tokT: 'Her oturumda bağlama eklenen yaklaşık token (Opus); kullanıldıkça daha fazlası yüklenir',
+  req: {node:'Node.js gerekli', uv:'uv (Python) gerekli', docker:'Docker gerekli', remote:'Uzak sunucu · hesapla giriş', key:'API anahtarı / jeton gerekli'},
+  reqBin: b => `Gerekli program: ${b}`, reqBinT: 'Bu program ayrıca kurulmalı',
+  noDesc: 'Açıklama yok.', when: 'Ne zaman işe yarar:', copyCmd: 'Kopyala', listT: 'Kaynak listesi — kurulmaz, yalnızca okunur',
+  pick: n => `${n} seç`,
+  selected: n => `${n} seçildi`, clear: 'Temizle', clearQ: 'Tüm seçimler temizlensin mi?', giveBtn: "Claude'a ver →",
+  giveTitle: "Claude'a ver",
+  giveLede: "Seçtiklerinizi kendi Claude'unuza kurdurmanın birkaç yolu var. En kolayı: <b>talimatı kopyalayıp Claude Code'a yapıştırmak</b>; gerisini Claude halleder.",
+  hSel: n => `Seçilenler (${n})`, remove: 'Çıkar', tokTotal: n => `Toplam sürekli bağlam maliyeti (bilinenler): <b>≈ ${n} token</b> / oturum.`,
+  otabs: {prompt:"Claude'a yapıştır", terminal:'Terminal komutları', slash:'Claude Code içinde', share:'Paylaş'},
+  ohints: {
+    prompt: "Bu metni Claude Code'a (terminal, masaüstü veya IDE) yapıştırın. Claude ön koşulları kontrol eder, eklentileri kurar ve sonucu raporlar.",
+    terminal: 'Komutları kendiniz çalıştırmak isterseniz: bir terminale yapıştırın. Bittiğinde Claude Code\'u yeniden başlatın.',
+    slash: "Claude Code içinde satır satır yazın. “!” ile başlayan satırlar Claude Code'un kabuk komutu modunda çalışır.",
+    share: 'Bu bağlantıyı açan kişi aynı seçimi kendi tarayıcısında görür; oradan kendi Claude\'una verebilir.',
+  },
+  close: 'Kapat', copy: 'Kopyala', download: 'İndir (.md)', copied: 'Kopyalandı', cmdCopied: 'Komut kopyalandı',
+  sharedQ: n => `Bağlantıdaki ${n} öğelik seçim yüklensin mi? Mevcut seçiminizin yerini alır.`, sharedLoaded: n => `${n} öğelik seçim yüklendi`,
+  foot: (g) => `<p>Veriler her gün otomatik olarak güncellenir; son güncelleme ${g}. Kaynaklar: Anthropic'in herkese açık eklenti dizini, Claude Code resmî kurulum istatistikleri ve GitHub API.</p>
+    <p>Bu site Anthropic ile bağlantılı değildir. Claude, Anthropic PBC'nin ticari markasıdır. Eklentiler üçüncü taraflarca geliştirilir; kurmadan önce kaynağını inceleyin.</p>
+    <p>Hazırlayan: <a href="https://codesla.com/" rel="noopener">Codesla</a>.</p>`,
+  prompt: {
+    head: "Aşağıdaki Claude Code eklentilerini ve araçlarını benim için kur. (Liste: Claude Eklenti Atlası, ai.codesla.com)",
+    rules: [
+      "Kurulumları `claude` komut satırı aracıyla yap. `claude` PATH'te yoksa (ör. masaüstü uygulamasında) uygulamanın içindeki `claude` dosyasını bul; bulamazsan komutları terminalde çalıştırmam için bana ver.",
+      "Önce ön koşulları kontrol et. Eksik bir program varsa kurmadan önce bana sor.",
+      "API anahtarı veya jeton gerekenlerde bana sor; anahtarları dosyalara açık metin olarak yazma, sohbette tekrarlama.",
+      "Bir kurulum başarısız olursa varsa “alternatif” komutu dene; yine olmazsa eklentinin GitHub sayfasındaki kurulum adımlarına bak.",
+      "Sonunda neyin kurulduğunu, neyin kurulamadığını ve nedenini kısaca raporla; eklentilerin yüklenmesi için Claude Code'un yeniden başlatılması gerektiğini hatırlat.",
+    ],
+    hRules: 'Kurallar:', hPre: 'Ön koşullar:', hMkt: 'Önce eklenecek pazarlar:', hItems: 'Kurulacaklar:', hRead: 'Okuma / referans (kurulmaz):',
+    alt: 'alternatif', note: 'not', why: 'ne işe yarar',
+  },
+  preNotes: {
+    node: 'Node.js (npx) — bazı MCP sunucuları için gerekli.', uv: 'uv (Python paket aracı) — bazı MCP sunucuları için gerekli.',
+    docker: 'Docker — bazı sunucular için gerekli.', key: 'Bazı sunucular API anahtarı veya jeton ister.',
+    remote: 'Uzak sunucular ilk kullanımda tarayıcıda hesapla giriş ister.', bin: b => `${b} programı ayrıca kurulmalı.`,
+  },
+  termHead: '# Claude Eklenti Atlası — ai.codesla.com\n# Bittiğinde Claude Code\'u yeniden başlatın.',
+  nf: (n, kisa) => {
+    if (n == null) return '—';
+    if (!kisa) return n.toLocaleString('tr-TR');
+    if (n >= 1e6) return (n/1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',') + ' milyon';
+    if (n >= 1e3) return (n/1e3).toFixed(n >= 1e4 ? 0 : 1).replace('.', ',') + ' bin';
+    return String(n);
+  },
+  loc: 'tr-TR',
+},
+en: {
+  title: 'Claude Plugin Atlas — plugins, skills and MCP servers for Claude Code',
+  eyebrow: 'Updated daily', h1: 'Claude Plugin Atlas',
+  lede: "Plugins, skill packs, MCP servers and companion tools for Claude Code in one place, ranked by GitHub stars and official install counts. Tick the ones you want, press <b>Give to Claude</b>, and paste the ready-made install instructions into your own Claude.",
+  stDizin: "Plugins in Claude's plugin directory", stResmi: 'Official marketplace plugins (with install counts)', stHarici: 'Popular projects outside the directory',
+  stYildiz: 'Items with tracked GitHub stars', stTr: 'Hand-picked highlights',
+  sources: (g, i) => `Last updated: ${g} · Install counts as of: ${i} · Sources: Anthropic plugin directory, Claude Code official install statistics, GitHub API`,
+  guideTitle: 'Before you start: kinds of plugins, installing, and what to watch for', guideHint: '(worth a read)',
+  guide: `
+    <h3>The pieces of the plugin world</h3>
+    <div class="types">
+      <div class="type"><h4>📦 Plugin</h4><p>A package you install with one command. It bundles one or more of the pieces below, comes from a marketplace, and can be switched on and off.</p></div>
+      <div class="type"><h4>🧠 Skill</h4><p>A folder of instructions and scripts that teaches Claude how to do a specific job. It loads only when the topic comes up, so it takes little context.</p></div>
+      <div class="type"><h4>🔌 MCP server</h4><p>Connects Claude to an outside service (GitHub, Figma, Slack, a browser…). Either remote (you sign in) or local (runs with Node/Python).</p></div>
+      <div class="type"><h4>🤖 Subagent</h4><p>A helper Claude with its own context for one specialty: code reviewer, test writer, architect…</p></div>
+      <div class="type"><h4>⚡ Command</h4><p>A ready-made workflow you call with a slash, such as <code>/commit</code> or <code>/code-review</code>.</p></div>
+      <div class="type"><h4>🪝 Hook</h4><p>A rule or script that runs automatically at set moments: when a session starts, before a file is written, after a command runs…</p></div>
+      <div class="type"><h4>🔤 LSP (language server)</h4><p>Gives Claude IDE smarts such as go-to-definition and type errors. The language's server program must be installed separately.</p></div>
+      <div class="type"><h4>🎨 Output style</h4><p>Changes how Claude writes: explanatory, teaching, concise…</p></div>
+    </div>
+    <h3>How it works</h3>
+    <div class="steps">
+      <div class="step"><b>1 · Pick</b><span>Tick the boxes on the cards. Your picks are saved in this browser and survive closing the page.</span></div>
+      <div class="step"><b>2 · Give to Claude</b><span>Press <b>Give to Claude</b> in the bottom bar to get install instructions, terminal commands and a share link.</span></div>
+      <div class="step"><b>3 · Install</b><span>Paste the instructions into Claude Code; Claude checks the prerequisites and installs the plugins. Restart Claude Code when it's done.</span></div>
+    </div>
+    <div class="alerts">
+      <div class="alert warn"><b>Yellow tags need extra software</b>Plugins tagged “Node.js / uv required” and the like won't work unless those programs are installed on your computer.</div>
+      <div class="alert info"><b>Context cost matters</b>“Always-on context” is the tokens spent in every session. Lots of plugins make Claude slower and pricier; pick a few that earn their keep.</div>
+      <div class="alert bad"><b>Plugins run code</b>Community plugins tagged “Not reviewed” have not been vetted by Anthropic. A high star count alone is no guarantee of safety.</div>
+    </div>`,
+  tabs: {
+    one: ['Highlights', 'A short, hand-picked list based on popularity and usefulness.'],
+    resmi: ['Official marketplace · installs', "Anthropic's official plugin marketplace (claude-plugins-official), ranked by real unique installs — the most reliable measure of popularity."],
+    dizin: ['Full directory · GitHub ★', "Every plugin in Claude's plugin directory, ranked by the source repository's GitHub stars. When one repository holds several plugins, they share its stars."],
+    harici: ['Beyond the directory · MCP & tools', 'Highly starred projects that are not in the Claude directory: standalone MCP servers, terminal tools, skill collections and resource lists.'],
+    secili: ['My picks', 'The items you ticked.'],
+  },
+  results: n => `${n} results`, empty: 'No results with these filters.', more: n => `Show more (${n} left)`, loading: 'Loading data…',
+  loadErr: "Couldn't load the data. Try refreshing the page.",
+  searchPh: 'Search: name, description, repo… (e.g. github, test, figma, seo)', catAria: 'Category', sortAria: 'Sort', allCats: 'All categories',
+  sorts: {auto:"Tab's default", stars:'GitHub stars', installs:'Installs', updated:'Recently updated', tok:'Lowest context cost', name:'Name (A→Z)'},
+  fReviewed: 'Reviewed only', fEasy: 'No extra setup', fTr: 'Turkish description',
+  types: {plugin:'Plugin', mcp:'MCP server', arac:'Terminal tool', liste:'Resource list', skill:'Skill pack', marketplace:'Marketplace'},
+  comp: {skill:'skill', agent:'subagent', cmd:'command', hook:'hook', mcp:'MCP', lsp:'LSP'},
+  bOfficial: 'Official marketplace', bOfficialT: "In Anthropic's official plugin marketplace", bAnth: 'Reviewed by Anthropic', bAnthT: 'Reviewed by Anthropic',
+  bPartner: 'Partner reviewed', bPartnerT: 'Reviewed by a verified partner', bNone: 'Not reviewed', bNoneT: 'Listed in the directory but not reviewed',
+  bFeat: 'Highlight', bArch: 'Archived repo',
+  starsT: (n, sh) => `${n} GitHub stars${sh > 1 ? ` — shared with ${sh} plugins in this repo` : ''}`, shared: n => `(shared by ${n} plugins)`,
+  upstream: r => `upstream (${r})`, upstreamT: r => `The project this plugin wraps: ${r}`,
+  installs: 'installs', installsT: n => `${n} unique installs (official marketplace)`, updatedT: 'Last updated',
+  tok: n => `Always-on context ≈ ${n} tokens`, tokT: 'Approximate tokens added to every session (Opus); more loads when it is used',
+  req: {node:'Node.js required', uv:'uv (Python) required', docker:'Docker required', remote:'Remote server · sign-in', key:'API key / token required'},
+  reqBin: b => `Requires: ${b}`, reqBinT: 'This program must be installed separately',
+  noDesc: 'No description.', when: 'Good for:', copyCmd: 'Copy', listT: 'Resource list — read it, nothing to install',
+  pick: n => `Select ${n}`,
+  selected: n => `${n} selected`, clear: 'Clear', clearQ: 'Clear all picks?', giveBtn: 'Give to Claude →',
+  giveTitle: 'Give to Claude',
+  giveLede: "There are a few ways to have your own Claude install your picks. The easiest: <b>copy the instructions and paste them into Claude Code</b>; Claude does the rest.",
+  hSel: n => `Your picks (${n})`, remove: 'Remove', tokTotal: n => `Total always-on context (where known): <b>≈ ${n} tokens</b> per session.`,
+  otabs: {prompt:'Paste into Claude', terminal:'Terminal commands', slash:'Inside Claude Code', share:'Share'},
+  ohints: {
+    prompt: 'Paste this into Claude Code (terminal, desktop or IDE). Claude checks the prerequisites, installs the plugins and reports back.',
+    terminal: "Prefer to run the commands yourself? Paste them into a terminal, then restart Claude Code.",
+    slash: 'Type these inside Claude Code one line at a time. Lines starting with “!” run in Claude Code\'s shell mode.',
+    share: 'Anyone who opens this link sees the same picks in their own browser and can give them to their own Claude.',
+  },
+  close: 'Close', copy: 'Copy', download: 'Download (.md)', copied: 'Copied', cmdCopied: 'Command copied',
+  sharedQ: n => `Load the ${n} picks from this link? They will replace your current picks.`, sharedLoaded: n => `Loaded ${n} picks`,
+  foot: (g) => `<p>The data refreshes automatically every day; last updated ${g}. Sources: Anthropic's public plugin directory, Claude Code official install statistics and the GitHub API.</p>
+    <p>This site is not affiliated with Anthropic. Claude is a trademark of Anthropic PBC. Plugins are built by third parties; review the source before you install.</p>
+    <p>Made by <a href="https://codesla.com/" rel="noopener">Codesla</a>.</p>`,
+  prompt: {
+    head: 'Please install the following Claude Code plugins and tools for me. (List: Claude Plugin Atlas, ai.codesla.com)',
+    rules: [
+      "Install with the `claude` command-line tool. If `claude` is not on PATH (for example in the desktop app), find the `claude` binary inside the app; if you can't, give me the commands to run in a terminal.",
+      'Check the prerequisites first. If a program is missing, ask me before installing it.',
+      "Ask me for any API key or token that's needed; don't write keys to files in plain text or repeat them in the chat.",
+      "If an install fails, try the “alternative” command when there is one; if that fails too, follow the install steps on the plugin's GitHub page.",
+      'At the end, briefly report what was installed, what wasn\'t and why, and remind me to restart Claude Code so the plugins load.',
+    ],
+    hRules: 'Rules:', hPre: 'Prerequisites:', hMkt: 'Marketplaces to add first:', hItems: 'To install:', hRead: 'Reading / reference (nothing to install):',
+    alt: 'alternative', note: 'note', why: 'good for',
+  },
+  preNotes: {
+    node: 'Node.js (npx) — needed by some MCP servers.', uv: 'uv (Python package tool) — needed by some MCP servers.',
+    docker: 'Docker — needed by some servers.', key: 'Some servers need an API key or token.',
+    remote: 'Remote servers ask you to sign in in the browser on first use.', bin: b => `The ${b} program must be installed separately.`,
+  },
+  termHead: '# Claude Plugin Atlas — ai.codesla.com\n# Restart Claude Code when done.',
+  nf: (n, kisa) => {
+    if (n == null) return '—';
+    if (!kisa) return n.toLocaleString('en-US');
+    if (n >= 1e6) return (n/1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M';
+    if (n >= 1e3) return (n/1e3).toFixed(n >= 1e4 ? 0 : 1) + 'k';
+    return String(n);
+  },
+  loc: 'en-US',
+}};
+
+/* ------------------------------------------------------------ dil */
+function ilkDil(){
+  const p = new URLSearchParams(location.search).get('lang');
+  if (p === 'tr' || p === 'en') return p;
+  const s = localStorage.getItem('atlas-dil');
+  if (s === 'tr' || s === 'en') return s;
+  return (navigator.languages || [navigator.language || '']).some(l => /^tr\b/i.test(l)) ? 'tr' : 'en';
+}
+let dil = ilkDil();
+let L = T[dil];
+const kat = k => (KAT[k] || [k, k])[dil === 'tr' ? 0 : 1];
+const sayi = n => L.nf(n, true);
+const tam = n => L.nf(n, false);
+const tarih = s => { if (!s) return '—'; const d = new Date(s); return isNaN(d) ? '—' : d.toLocaleDateString(L.loc, {day:'numeric', month:'short', year:'numeric'}); };
+
+function statikMetinler(){
+  document.documentElement.lang = dil;
+  document.title = L.title;
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = L[e.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(e => { e.innerHTML = L[e.dataset.i18nHtml]; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = L[e.dataset.i18nPh]; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', L[e.dataset.i18nAria]); });
+  $('#guideBody').innerHTML = L.guide;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === dil)));
+  $('#sirala').innerHTML = Object.entries(L.sorts).map(([k, v]) => `<option value="${k}" ${k === st.sirala ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  $('#trOnlyWrap').hidden = dil !== 'tr';
+  if (dil !== 'tr') { st.trOnly = false; $('#trOnly').checked = false; }
+}
+
+/* ------------------------------------------------------------ durum */
+let A = null, byId = new Map();
+const st = {tab:'one', q:'', kat:'', sirala:'auto', onayli:false, kolay:false, trOnly:false, n:SAYFA};
+let secim = new Set(JSON.parse(localStorage.getItem('atlas-secim') || '[]'));
+let cikti = 'prompt';
+
+const TABS = [
+  {k:'one',    f: it => it.o != null, sort:'curated'},
+  {k:'resmi',  f: it => it.src.includes('resmi'), sort:'installs'},
+  {k:'dizin',  f: it => it.src.includes('dizin'), sort:'stars'},
+  {k:'harici', f: it => it.src.length === 1 && it.src[0] === 'harici', sort:'stars'},
+  {k:'secili', f: it => secim.has(it.id), sort:'curated'},
+];
+
+function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove('show'), 1800); }
+function kopyala(metin, mesaj){
+  const bitti = () => toast(mesaj || L.copied);
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(metin).then(bitti);
+  const ta = document.createElement('textarea'); ta.value = metin; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); bitti(); } finally { ta.remove(); }
+}
+
+/* ------------------------------------------------------------ başlık */
+function baslik(){
+  const s = A.meta.sayi;
+  const besinci = dil === 'tr' ? [s.tr, L.stTr] : [A.items.filter(x => x.o != null).length, L.stTr];
+  const kutular = [[s.dizin, L.stDizin], [s.resmi, L.stResmi], [s.harici, L.stHarici], [s.yildiz, L.stYildiz], besinci];
+  $('#stats').innerHTML = kutular.map(([v, k]) => `<div class="stat"><b>${tam(v)}</b><span>${esc(k)}</span></div>`).join('');
+  $('#sources').textContent = L.sources(tarih(A.meta.guncellendi), tarih(A.meta.istatistik_tarihi));
+  $('#foot').innerHTML = L.foot(tarih(A.meta.guncellendi));
+}
+
+/* ------------------------------------------------------------ sekmeler & filtreler */
+function sekmeleriCiz(){
+  $('#tabs').innerHTML = TABS.map(t => {
+    const n = A.items.filter(t.f).length;
+    return `<button class="tab" role="tab" data-k="${t.k}" aria-selected="${t.k === st.tab}">${esc(L.tabs[t.k][0])}<span class="n">${tam(n)}</span></button>`;
+  }).join('');
+}
+function kategoriSecenekleri(){
+  const tab = TABS.find(t => t.k === st.tab);
+  const sayac = new Map();
+  for (const it of A.items) if (tab.f(it)) sayac.set(it.c, (sayac.get(it.c) || 0) + 1);
+  if (st.kat && !sayac.has(st.kat)) st.kat = '';
+  const kats = [...sayac.entries()].sort((a, b) => b[1] - a[1]);
+  $('#kat').innerHTML = `<option value="">${esc(L.allCats)}</option>` + kats.map(([k, n]) => `<option value="${esc(k)}" ${k === st.kat ? 'selected' : ''}>${esc(kat(k))} (${n})</option>`).join('');
+}
+function aciklama(it){ return dil === 'tr' ? (it.tr || '') : (it.en || ''); }
+function liste(){
+  const tab = TABS.find(t => t.k === st.tab);
+  const q = st.q.trim().toLocaleLowerCase(L.loc);
+  const Ls = A.items.filter(it => tab.f(it)
+    && (!st.kat || it.c === st.kat)
+    && (!st.onayli || it.rv || it.src.includes('resmi'))
+    && (!st.kolay || !(it.req || []).some(r => /^(node|uv|docker|bin)/.test(r)))
+    && (!st.trOnly || it.tr)
+    && (!q || it._s.includes(q)));
+  const s = st.sirala === 'auto' ? tab.sort : st.sirala;
+  const cmp = {
+    curated: (a, b) => (a.o ?? 1e9) - (b.o ?? 1e9) || (b.ins || 0) - (a.ins || 0) || (b.s || 0) - (a.s || 0),
+    stars:   (a, b) => (b.s || 0) - (a.s || 0) || (b.ins || 0) - (a.ins || 0),
+    installs:(a, b) => (b.ins || 0) - (a.ins || 0) || (b.s || 0) - (a.s || 0),
+    updated: (a, b) => String(b.u || '').localeCompare(String(a.u || '')),
+    tok:     (a, b) => (a.tok ?? 1e9) - (b.tok ?? 1e9) || (b.ins || 0) - (a.ins || 0),
+    name:    (a, b) => a.n.localeCompare(b.n, L.loc),
+  }[s];
+  return Ls.sort(cmp);
+}
+
+/* ------------------------------------------------------------ kartlar */
+function reqChip(r){
+  if (L.req[r]) return `<span class="c req-${r}">${esc(L.req[r])}</span>`;
+  if (r.startsWith('bin:')) return `<span class="c req-bin" title="${esc(L.reqBinT)}">${esc(L.reqBin(r.slice(4)))}</span>`;
+  return `<span class="c">${esc(r)}</span>`;
+}
+function tumKomutlar(it){ return (it.pre || []).concat(it.cmd || []); }
+function kart(it, sira){
+  const sel = secim.has(it.id);
+  const resmi = it.src.includes('resmi');
+  const rv = resmi && !it.rv ? `<span class="b anth" title="${esc(L.bOfficialT)}">${esc(L.bOfficial)}</span>`
+    : it.rv === 'anthropic' ? `<span class="b anth" title="${esc(L.bAnthT)}">${esc(L.bAnth)}</span>`
+    : it.rv === 'partner' ? `<span class="b part" title="${esc(L.bPartnerT)}">${esc(L.bPartner)}</span>`
+    : it.src.includes('dizin') ? `<span class="b none" title="${esc(L.bNoneT)}">${esc(L.bNone)}</span>` : '';
+  const badges = [
+    `<span class="b">${esc(L.types[it.t] || it.t)}</span>`, rv,
+    resmi && it.rv ? `<span class="b anth">${esc(L.bOfficial)}</span>` : '',
+    `<span class="b">${esc(kat(it.c))}</span>`,
+    it.o != null && st.tab !== 'one' ? `<span class="b feat">${esc(L.bFeat)}</span>` : '',
+    it.arsiv ? `<span class="b off">${esc(L.bArch)}</span>` : '',
+  ].join('');
+  const m = [];
+  if (it.s != null) m.push(`<span class="m" title="${esc(L.starsT(tam(it.s), it.sh))}">★ <b>${sayi(it.s)}</b>${it.sh > 1 ? ` <small>${esc(L.shared(it.sh))}</small>` : ''}</span>`);
+  if (it.uss != null) m.push(`<span class="m" title="${esc(L.upstreamT(it.us))}">★ <b>${sayi(it.uss)}</b> <small>${esc(L.upstream(it.us))}</small></span>`);
+  if (it.ins != null) m.push(`<span class="m" title="${esc(L.installsT(tam(it.ins)))}">⤓ <b>${sayi(it.ins)}</b> ${esc(L.installs)}</span>`);
+  if (it.u) m.push(`<span class="m" title="${esc(L.updatedT)}">↻ ${tarih(it.u)}</span>`);
+  const comp = Object.entries(it.comp || {}).filter(([, v]) => v).map(([k, v]) => `<span class="c">${(k === 'hook' || k === 'mcp' || k === 'lsp') && v === 1 ? '' : v + ' '}${esc(L.comp[k] || k)}</span>`);
+  if (it.tok != null) comp.push(`<span class="c tok" title="${esc(L.tokT)}">${esc(L.tok(sayi(it.tok)))}</span>`);
+  const req = (it.req || []).map(reqChip);
+  const asil = aciklama(it), yedek = dil === 'tr' ? it.en : it.tr;
+  const desc = asil ? `<p class="desc">${esc(asil)}</p>`
+    : `<p class="desc alt"><span class="lang-tag">${dil === 'tr' ? 'EN' : 'TR'}</span>${esc(yedek || L.noDesc)}</p>`;
+  const ne = dil === 'tr' ? it.ne : it.ne_en, uy = dil === 'tr' ? it.uyari : it.uyari_en;
+  const cmd = (it.cmd || [])[0];
+  const repoUrl = it.r ? `https://github.com/${it.r}${it.rp ? '/tree/HEAD/' + it.rp : ''}` : '';
+  return `<article class="card ${sel ? 'sel' : ''}" data-id="${esc(it.id)}">
+    <div class="head">
+      <input type="checkbox" class="pick" ${sel ? 'checked' : ''} ${it.t === 'liste' ? `title="${esc(L.listT)}"` : ''} aria-label="${esc(L.pick(it.n))}">
+      <div class="title"><h3>${esc(it.n)}</h3><div class="repo">${repoUrl ? `<a href="${esc(repoUrl)}" target="_blank" rel="noopener">${esc(it.r)}${it.rp ? '/' + esc(it.rp) : ''}</a>` : ''}</div></div>
+      ${sira != null ? `<div class="rank">#${sira}</div>` : ''}
+    </div>
+    <div class="badges">${badges}</div>
+    ${m.length ? `<div class="metrics">${m.join('')}</div>` : ''}
+    ${desc}
+    ${ne ? `<p class="use"><b>${esc(L.when)}</b> ${esc(ne)}</p>` : ''}
+    ${comp.length || req.length ? `<div class="chips">${comp.join('')}${req.join('')}</div>` : ''}
+    ${uy ? `<div class="note">⚠︎ ${esc(uy)}</div>` : ''}
+    ${cmd ? `<div class="cmd"><code title="${esc(tumKomutlar(it).join('\n'))}">${esc(cmd)}</code><button type="button" data-copy="${esc(tumKomutlar(it).join('\n'))}">${esc(L.copyCmd)}</button></div>` : ''}
+  </article>`;
+}
+function ciz(){
+  const Ls = liste();
+  $('#tabnote').textContent = L.tabs[st.tab][1] + '  —  ' + L.results(tam(Ls.length));
+  const parca = Ls.slice(0, st.n);
+  const sirali = ['resmi', 'dizin', 'harici'].includes(st.tab) && st.sirala === 'auto' && !st.q && !st.kat;
+  $('#grid').innerHTML = parca.length ? parca.map((it, i) => kart(it, sirali ? i + 1 : null)).join('') : `<div class="empty">${esc(L.empty)}</div>`;
+  $('#more').innerHTML = Ls.length > st.n ? `<button class="btn" id="btnMore">${esc(L.more(tam(Ls.length - st.n)))}</button>` : '';
+  dockGuncelle();
+}
+function hepsiniCiz(){ statikMetinler(); baslik(); sekmeleriCiz(); kategoriSecenekleri(); ciz(); if ($('#modal').classList.contains('show')) planCiz(); }
+
+/* ------------------------------------------------------------ seçim */
+function kaydetYerel(){ localStorage.setItem('atlas-secim', JSON.stringify([...secim])); }
+function dockGuncelle(){
+  const n = secim.size;
+  $('#dock').classList.toggle('show', n > 0);
+  $('#dockCnt').textContent = L.selected(n);
+  $('#dockSub').textContent = [...secim].map(id => byId.get(id)?.n).filter(Boolean).join(', ');
+  const tb = document.querySelector('.tab[data-k=secili] .n'); if (tb) tb.textContent = tam(n);
+}
+
+/* ------------------------------------------------------------ Claude'a ver */
+function plan(){
+  const it = [...secim].map(id => byId.get(id)).filter(Boolean);
+  const pre = new Set(), reqs = new Set(), kur = [], okuma = [];
+  for (const x of it){
+    if (x.t === 'liste'){ okuma.push(x); continue; }
+    (x.pre || []).forEach(p => pre.add(p));
+    (x.req || []).forEach(r => reqs.add(r));
+    kur.push(x);
+  }
+  return {it, pre:[...pre], reqs:[...reqs], kur, okuma};
+}
+function onKosulNotlari(reqs){
+  const n = [];
+  for (const k of ['node', 'uv', 'docker']) if (reqs.includes(k)) n.push(L.preNotes[k]);
+  reqs.filter(r => r.startsWith('bin:')).forEach(r => n.push(L.preNotes.bin(r.slice(4))));
+  if (reqs.includes('key')) n.push(L.preNotes.key);
+  if (reqs.includes('remote')) n.push(L.preNotes.remote);
+  return n;
+}
+function repoUrl(x){ return x.r ? `https://github.com/${x.r}${x.rp ? '/tree/HEAD/' + x.rp : ''}` : ''; }
+function promptMetni(p){
+  const P = L.prompt, out = [P.head, '', P.hRules, ...P.rules.map(r => '- ' + r)];
+  const notlar = onKosulNotlari(p.reqs);
+  if (notlar.length) out.push('', P.hPre, ...notlar.map(r => '- ' + r));
+  if (p.pre.length) out.push('', P.hMkt, ...p.pre);
+  if (p.kur.length){
+    out.push('', P.hItems);
+    p.kur.forEach((x, i) => {
+      out.push(`${i + 1}. ${x.n} (${L.types[x.t] || x.t})${repoUrl(x) ? ' — ' + repoUrl(x) : ''}`);
+      const ne = dil === 'tr' ? x.ne : x.ne_en, uy = dil === 'tr' ? x.uyari : x.uyari_en;
+      (x.cmd || []).forEach(c => out.push('   ' + c));
+      (x.alt || []).forEach(c => out.push(`   ${P.alt}: ${c}`));
+      if (!(x.cmd || []).length) out.push('   ' + (dil === 'tr' ? 'Kurulum adımları için GitHub sayfasına bak.' : 'See its GitHub page for install steps.'));
+      if (uy) out.push(`   ${P.note}: ${uy}`);
+    });
+  }
+  if (p.okuma.length) out.push('', P.hRead, ...p.okuma.map(x => '- ' + repoUrl(x)));
+  return out.join('\n');
+}
+function terminalMetni(p){
+  const out = [L.termHead];
+  const notlar = onKosulNotlari(p.reqs);
+  if (notlar.length) out.push(...notlar.map(n => '# ' + n));
+  out.push('');
+  p.pre.forEach(c => out.push(c));
+  p.kur.forEach(x => {
+    if (!(x.cmd || []).length){ out.push(`# ${x.n}: ${repoUrl(x)}`); return; }
+    out.push(`# ${x.n}`);
+    (x.cmd || []).forEach((c, i) => out.push(i === 0 && (x.alt || []).length ? `${c} || ${x.alt[0]}` : c));
+  });
+  if (p.okuma.length) out.push('', ...p.okuma.map(x => '# ' + repoUrl(x)));
+  return out.join('\n');
+}
+function slashMetni(p){
+  const donus = c => c.startsWith('claude plugin ') ? '/plugin ' + c.slice('claude plugin '.length) : '! ' + c;
+  const out = [];
+  p.pre.forEach(c => out.push(donus(c)));
+  p.kur.forEach(x => (x.cmd || []).forEach(c => out.push(donus(c))));
+  out.push('/reload-plugins');
+  return out.join('\n');
+}
+function paylasLinki(){ return `${SITE}/${dil === 'en' ? '?lang=en' : ''}#s=${encodeURIComponent([...secim].join(','))}`; }
+function ciktiMetni(){
+  const p = plan();
+  if (cikti === 'prompt') return promptMetni(p);
+  if (cikti === 'terminal') return terminalMetni(p);
+  if (cikti === 'slash') return slashMetni(p);
+  return paylasLinki();
+}
+function planCiz(){
+  const p = plan();
+  const tokTop = p.it.reduce((a, x) => a + (x.tok || 0), 0);
+  $('#planBody').innerHTML = `
+    <h4>${esc(L.hSel(p.it.length))}</h4>
+    <div class="sel-list">${p.it.map(x => `<div class="sel-row"><span class="nm">${esc(x.n)}</span><span class="k">${esc(L.types[x.t] || x.t)} · ${esc(kat(x.c))}</span><button type="button" data-rm="${esc(x.id)}" title="${esc(L.remove)}" aria-label="${esc(L.remove)}">×</button></div>`).join('')}</div>
+    ${tokTop ? `<p class="use" style="margin-top:10px">${L.tokTotal(esc(sayi(tokTop)))}</p>` : ''}`;
+  $('#otabs').innerHTML = Object.entries(L.otabs).map(([k, v]) => `<button type="button" class="otab" role="tab" data-o="${k}" aria-selected="${k === cikti}">${esc(v)}</button>`).join('');
+  $('#ohint').textContent = L.ohints[cikti];
+  $('#output').textContent = ciktiMetni();
+  $('#btnDownload').hidden = cikti === 'share';
+}
+
+/* ------------------------------------------------------------ olaylar */
+function olaylar(){
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.lang === dil) return;
+    dil = b.dataset.lang; L = T[dil]; localStorage.setItem('atlas-dil', dil);
+    const u = new URL(location.href); u.searchParams.set('lang', dil); history.replaceState(null, '', u);
+    aramaIndeksi(); hepsiniCiz();
+  }));
+  $('#tabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    st.tab = b.dataset.k; st.n = SAYFA; st.kat = '';
+    sekmeleriCiz(); kategoriSecenekleri(); ciz();
+  });
+  $('#more').addEventListener('click', e => { if (e.target.id === 'btnMore'){ st.n += SAYFA * 2; ciz(); } });
+  let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { st.q = e.target.value; st.n = SAYFA; ciz(); }, 120); });
+  $('#kat').addEventListener('change', e => { st.kat = e.target.value; st.n = SAYFA; ciz(); });
+  $('#sirala').addEventListener('change', e => { st.sirala = e.target.value; st.n = SAYFA; ciz(); });
+  for (const k of ['onayli', 'kolay', 'trOnly']) $('#' + k).addEventListener('change', e => { st[k] = e.target.checked; st.n = SAYFA; kategoriSecenekleri(); ciz(); });
+  $('#grid').addEventListener('click', e => {
+    const cp = e.target.closest('[data-copy]');
+    if (cp){ kopyala(cp.dataset.copy, L.cmdCopied); return; }
+    const card = e.target.closest('.card'); if (!card) return;
+    if (e.target.closest('a')) return;
+    const box = card.querySelector('.pick');
+    if (e.target !== box){ if (e.target.closest('.cmd')) return; box.checked = !box.checked; }
+    const id = card.dataset.id;
+    box.checked ? secim.add(id) : secim.delete(id);
+    card.classList.toggle('sel', box.checked);
+    kaydetYerel(); dockGuncelle();
+  });
+  $('#btnClear').addEventListener('click', () => { if (!confirm(L.clearQ)) return; secim.clear(); kaydetYerel(); sekmeleriCiz(); ciz(); });
+  $('#btnReview').addEventListener('click', () => { planCiz(); $('#modal').classList.add('show'); });
+  $('#btnClose').addEventListener('click', () => $('#modal').classList.remove('show'));
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').classList.remove('show'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').classList.remove('show'); });
+  $('#planBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-rm]'); if (!b) return;
+    secim.delete(b.dataset.rm); kaydetYerel();
+    if (!secim.size) $('#modal').classList.remove('show'); else planCiz();
+    sekmeleriCiz(); ciz();
+  });
+  $('#otabs').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; cikti = b.dataset.o; planCiz(); });
+  $('#btnCopy').addEventListener('click', () => kopyala(ciktiMetni()));
+  $('#btnDownload').addEventListener('click', () => {
+    const blob = new Blob([ciktiMetni() + '\n'], {type: 'text/markdown;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = cikti === 'terminal' ? 'claude-eklentileri.sh' : 'claude-eklentileri.md';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+}
+
+/* ------------------------------------------------------------ paylaşılan seçim */
+function paylasilaniAl(){
+  const m = location.hash.match(/(?:^#|&)s=([^&]*)/);
+  if (!m) return;
+  const ids = decodeURIComponent(m[1]).split(',').filter(id => byId.has(id));
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!ids.length) return;
+  const ayni = ids.length === secim.size && ids.every(id => secim.has(id));
+  if (!ayni && secim.size && !confirm(L.sharedQ(ids.length))) return;
+  secim = new Set(ids); kaydetYerel();
+  st.tab = 'secili';
+  toast(L.sharedLoaded(ids.length));
+}
+function aramaIndeksi(){
+  for (const it of A.items) it._s = [it.n, it.tr, it.en, it.ne, it.ne_en, it.r, kat(it.c), it.c].join(' ').toLocaleLowerCase(L.loc);
+}
+
+/* ------------------------------------------------------------ başlat */
+statikMetinler();
+olaylar();
+fetch('veri.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+  A = j; byId = new Map(A.items.map(it => [it.id, it]));
+  secim = new Set([...secim].filter(id => byId.has(id))); kaydetYerel();
+  aramaIndeksi(); paylasilaniAl(); hepsiniCiz();
+}).catch(() => { $('#grid').innerHTML = `<div class="empty">${esc(L.loadErr)}</div>`; });
+})();
+</script>
+</body>
+</html>
