@@ -756,7 +756,11 @@
   "plugin_0173Ly7MjZQqU1sWx4TYEJCn": {
    "ad": "postiz",
    "tr": "Postiz komut satırı aracıyla X, LinkedIn, Reddit, YouTube, TikTok, Instagram dahil 28'den fazla platformda gönderi zamanlama, medya yükleme ve analitik takibi yapar.",
-   "c": "pazarlama"
+   "c": "pazarlama",
+   "ne": "Hazır videoları YouTube'a ve diğer sosyal hesaplara planlı olarak yüklemek, takvimi tek yerden yönetmek için.",
+   "ne_en": "To schedule finished videos to YouTube and your other social accounts and manage the calendar in one place.",
+   "uyari": "Postiz hesabı (bulut ya da kendi sunucunuz) ve postiz komut satırı aracı gerekir (npm install -g postiz).",
+   "uyari_en": "Requires a Postiz account (cloud or self-hosted) and the postiz CLI (npm install -g postiz)."
   },
   "plugin_01UmmfZGiNryziYaVgUXjsru": {
    "ad": "fakechat",
@@ -996,6 +1000,24 @@
    "o": 28,
    "c": "dokuman",
    "ne_en": "If you work with office documents."
+  },
+  "plugin_01PtwsK63bM47WfKM1aqnNao": {
+   "ad": "vidiq",
+   "c": "youtube",
+   "tr": "vidIQ'nun resmî MCP eklentisi: YouTube'da konu ve anahtar kelime araştırması, rakip kanal ve video analizi, vidIQ hesabınıza bağladığınız kanalların performans verileri.",
+   "ne": "Hangi konuda, hangi kelimelerle video yayınlayacağınıza veriyle karar vermek ve rakipleri izlemek için.",
+   "ne_en": "To decide what to publish and which keywords to target with real data, and to keep an eye on competitors.",
+   "uyari": "vidIQ hesabı gerekir; kullanılabilen araçlar hesabınıza ve planınıza göre değişir.",
+   "uyari_en": "Requires a vidIQ account; the tools available depend on your account and plan."
+  },
+  "plugin_01FARLAaKYtxqtzTc6qApAXP": {
+   "ad": "tubealfred-youtube",
+   "c": "youtube",
+   "tr": "TubeAlfred'in salt okuma YouTube API'si üzerinde 15 skill: transkript, yorum, kanal ve oynatma listesi verisi; her bulgunun gözlem mi, hesap mı, tahmin mi olduğunu belirten kanıtlı kanal denetimleri.",
+   "ne": "Kendi kanalınızı ya da rakip kanalları Google API anahtarıyla uğraşmadan incelemek için.",
+   "ne_en": "To review your own channel or competitors without setting up a Google API key.",
+   "uyari": "TubeAlfred hesabı gerekir: ücretsiz planda ayda 50 kredi var, yorum çağrıları en az 5 kredi harcar.",
+   "uyari_en": "Requires a TubeAlfred account: the free plan has 50 credits a month and comment calls cost at least 5 credits."
   }
  },
  "resmi": {
@@ -2226,6 +2248,130 @@
    "t": "liste",
    "c": "kaynak",
    "tr": "Anthropic'in resmî tarif defteri: API kullanımı, araç kullanımı, RAG ve ajan örnekleri."
+  },
+  {
+   "repo": "Jakeschincariol/youtube-agent-skill",
+   "n": "YouTube Agent Skill",
+   "t": "plugin",
+   "c": "youtube",
+   "pid": "youtube-agent@youtube-agent-skill",
+   "pre": [
+    "claude plugin marketplace add Jakeschincariol/youtube-agent-skill"
+   ],
+   "cmd": [
+    "claude plugin install youtube-agent@youtube-agent-skill"
+   ],
+   "tr": "YouTube kanalı için 11 skill: başlık ve küçük resmi birlikte denetler (/yt-package), açıklama ve etiket yazar (/yt-seo), transkriptten bölüm listesi çıkarır (/yt-chapters), Studio'nun izleyici tutma dosyasını okur (/yt-retention), yorumlara yanıt taslağı hazırlar (/yt-comment), kanalı denetler (/yt-audit) ve yayın takvimi kurar (/yt-plan). Senaryo, kurgu ve Shorts araçları da içerir.",
+   "ne": "Hazır bir videonun yükleme paketini (başlık, küçük resim metni, açıklama, bölümler) hazırlamak ve yayından sonra izleyicinin nerede bıraktığını görmek için. Hesap ya da API anahtarı istemez.",
+   "ne_en": "To prepare the upload package for a finished video (title, thumbnail text, description, chapters) and see where viewers drop off after publishing. No account or API key needed.",
+   "uyari": "GitHub'da bu deponun adını taşıyan çok sayıda kopya var; yalnızca Jakeschincariol deposundan kurun.",
+   "uyari_en": "GitHub has many copies that reuse this repo's name; install only from the Jakeschincariol repo."
+  },
+  {
+   "repo": "sergebulaev/youtube-skills",
+   "n": "YouTube Skills (Serge Bulaev)",
+   "t": "plugin",
+   "c": "youtube",
+   "pid": "youtube-skills@youtube-skills",
+   "pre": [
+    "claude plugin marketplace add sergebulaev/youtube-skills"
+   ],
+   "cmd": [
+    "claude plugin install youtube-skills@youtube-skills"
+   ],
+   "tr": "Kanal açma ve yönetme odaklı 9 skill: kanal sayfasını baştan yazar (ad, @kullanıcı adı, banner, profil resmi, Hakkında, anahtar kelimeler, fragman, bölümler ve oynatma listeleri), tıklanma odaklı başlık, bölümlü açıklama, küçük resim brifi, topluluk gönderisi ve anket, haftalık yayın planı ve yorumlardan izleyici analizi.",
+   "ne": "Yeni bir kanalı sıfırdan kurarken ve her yüklemede başlık, açıklama ve topluluk gönderilerini hazırlarken.",
+   "ne_en": "When setting up a new channel from scratch and preparing titles, descriptions and community posts for every upload.",
+   "uyari": "Varsayılan olarak metinleri hazırlar, siz YouTube Studio'ya yapıştırırsınız. Otomatik yükleme ücretli Publora hesabı, yorum analizi ücretsiz bir YouTube Data API anahtarı ister.",
+   "uyari_en": "By default it drafts text for you to paste into YouTube Studio. Auto-upload needs a paid Publora account; comment analysis needs a free YouTube Data API key."
+  },
+  {
+   "repo": "AgriciDaniel/claude-youtube",
+   "n": "Claude YouTube",
+   "t": "skill",
+   "c": "youtube",
+   "cmd": [
+    "git clone --depth 1 https://github.com/AgriciDaniel/claude-youtube ~/claude-youtube",
+    "cp -r ~/claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube"
+   ],
+   "tr": "claude-seo'nun yazarından YouTube danışmanı: /youtube komutuyla kanal denetimi, video SEO'su, yükleme meta veri paketi, küçük resim brifi (3 A/B seçeneği), kanal stratejisi, içerik takvimi, analiz yorumlama, rakip araştırması ve gelir planı. Eğitim, vlog, inceleme gibi 9 kanal türü için hazır şablon içerir.",
+   "ne": "Kanalın yönünü ve stratejisini belirlerken; isteğe bağlı olarak YouTube API ve DataForSEO verisiyle çalışır.",
+   "ne_en": "When setting the channel's direction and strategy; it can optionally use YouTube API and DataForSEO data.",
+   "uyari": "Nisan 2026'dan beri güncellenmiyor. Pazar yerinden değil, depoyu klonlayıp skill klasörünü kopyalayarak kurulur.",
+   "uyari_en": "Not updated since April 2026. Installed by cloning the repo and copying the skill folder, not from a marketplace."
+  },
+  {
+   "repo": "adityaarsharma/youtube-marketing-skills",
+   "n": "YouTube Marketing Skills",
+   "t": "skill",
+   "c": "youtube",
+   "cmd": [
+    "git clone https://github.com/adityaarsharma/youtube-marketing-skills ~/youtube-marketing-skills",
+    "cd ~/youtube-marketing-skills && npm install && node auth.js",
+    "cp -r ~/youtube-marketing-skills/skills/youtube-marketing ~/.claude/skills/",
+    "claude mcp add --scope user youtube-marketing -- node ~/youtube-marketing-skills/server.js"
+   ],
+   "req": [
+    "node",
+    "key"
+   ],
+   "tr": "21 komutluk YouTube büyüme seti ve kendi MCP sunucusu: kanalınızın özel analiz verisini (izlenme süresi, izleyici tutma, trafik kaynakları) okur, başlık, açıklama ve etiketleri doğrudan YouTube'a yazar, eski videoların SEO'sunu toplu günceller, yorumları analiz eder.",
+   "ne": "YouTube Studio'yu açmadan meta verileri Claude'dan güncellemek ve eski videoları toplu iyileştirmek için.",
+   "ne_en": "To update metadata from Claude without opening YouTube Studio and to improve older videos in bulk.",
+   "uyari": "Google Cloud projesi ve OAuth kimlik dosyası gerekir (auth.js'den önce credentials.json klasöre konur). Kanalınızda değişiklik yapabilir; her güncellemeyi onaylayarak kullanın.",
+   "uyari_en": "Needs a Google Cloud project and OAuth credentials (put credentials.json in the folder before auth.js). It can change your channel; approve every update."
+  },
+  {
+   "repo": "pauling-ai/youtube-mcp-server",
+   "n": "YouTube Studio MCP",
+   "t": "mcp",
+   "c": "youtube",
+   "cmd": [
+    "uv tool install youtube-studio-mcp",
+    "claude mcp add --scope user youtube-studio -- youtube-studio-mcp"
+   ],
+   "req": [
+    "uv",
+    "key"
+   ],
+   "tr": "Kendi kanalınızı Claude'a bağlayan 40 araçlı MCP sunucusu: YouTube Analytics (izlenme süresi, izleyici tutma, gelir), video yükleme ve düzenleme, küçük resim ayarlama, oynatma listesi yönetimi, yorum okuma ve yanıtlama, arama önerileri ve günlük kota takibi.",
+   "ne": "Hazır videoları Claude üzerinden yüklemek, oynatma listelerini düzenlemek ve kanal istatistiklerini düzenli raporlamak için.",
+   "ne_en": "To upload finished videos through Claude, organise playlists and report on channel stats regularly.",
+   "uyari": "Google Cloud projesi ve OAuth kimlik dosyası gerekir (~/.youtube-mcp/client_secret.json). Kanalın sahibi olan hesapla giriş yapılmalı. Video yükleyip değiştirebildiği için işlemleri onaylayarak kullanın.",
+   "uyari_en": "Needs a Google Cloud project and an OAuth client file (~/.youtube-mcp/client_secret.json), signed in with the account that owns the channel. It can upload and change videos, so approve each action."
+  },
+  {
+   "repo": "ZubeidHendricks/youtube-mcp-server",
+   "n": "YouTube Data MCP",
+   "t": "mcp",
+   "c": "youtube",
+   "cmd": [
+    "claude mcp add --scope user youtube-data -e YOUTUBE_API_KEY=<anahtarınız> -- npx -y zubeid-youtube-mcp-server"
+   ],
+   "req": [
+    "node",
+    "key"
+   ],
+   "tr": "YouTube Data API ile video ve kanal arama, kanal ve oynatma listesi bilgisi, kanalların son videoları ve transkript. Abone sayısı ve son yükleme tarihine göre kanal filtreleyebilir.",
+   "ne": "Nişinizdeki rakip kanalları ve öne çıkan videoları araştırmak için.",
+   "ne_en": "To research competing channels and standout videos in your niche.",
+   "uyari": "Ücretsiz bir YouTube Data API anahtarı gerekir. Yalnızca herkese açık veriyi okur.",
+   "uyari_en": "Needs a free YouTube Data API key. Reads public data only."
+  },
+  {
+   "repo": "kimtaeyoon83/mcp-server-youtube-transcript",
+   "n": "YouTube Transcript MCP",
+   "t": "mcp",
+   "c": "youtube",
+   "cmd": [
+    "claude mcp add --scope user youtube-transcript -- npx -y @kimtaeyoon83/mcp-server-youtube-transcript"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Bir YouTube videosunun altyazısını (transkriptini) Claude'a getirir; API anahtarı istemez.",
+   "ne": "Yayınlanan videoların altyazısından açıklama ve bölüm listesi çıkarmak ya da rakip videoları özetlemek için.",
+   "ne_en": "To turn published videos' captions into descriptions and chapters, or to summarise competitors' videos."
   }
  ],
  "upstream": {
