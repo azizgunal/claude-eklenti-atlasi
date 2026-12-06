@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: Claude Eklenti Atlası",
+  "extensions": {
+    "colorMeta": {
+      "shell": {
+        "role": "primary",
+        "displayName": "Leaf Shell",
+        "canonical": "oklch(37.1% 0.062 160.8)",
+        "cssVar": "--shell",
+        "dark": "#0e2118",
+        "tonalRamp": [
+          "#060d09",
+          "#152a1f",
+          "#264b39",
+          "#406c56",
+          "#618e76",
+          "#88b09a",
+          "#b7d1c2",
+          "#e6f2eb"
+        ]
+      },
+      "shell-raised": {
+        "role": "primary",
+        "displayName": "Shell Raised",
+        "canonical": "oklch(42.3% 0.072 160.9)",
+        "cssVar": "--shell2",
+        "dark": "#14301f",
+        "tonalRamp": [
+          "#050e09",
+          "#112b1f",
+          "#204c37",
+          "#396e54",
+          "#5a9074",
+          "#83b199",
+          "#b3d2c1",
+          "#e4f3ea"
+        ]
+      },
+      "shell-ink": {
+        "role": "primary",
+        "displayName": "Shell Ink",
+        "canonical": "oklch(96.7% 0.009 150.7)",
+        "cssVar": "--shell-ink",
+        "dark": "#e4efe7",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232624",
+          "#3f4340",
+          "#5e635f",
+          "#7f847f",
+          "#a2a6a2",
+          "#c7cac7",
+          "#edefee"
+        ]
+      },
+      "shell-ink-muted": {
+        "role": "primary",
+        "displayName": "Shell Ink Muted",
+        "canonical": "oklch(84.5% 0.033 155.3)",
+        "cssVar": "--shell-ink2",
+        "dark": "#9fbaa8",
+        "tonalRamp": [
+          "#080c0a",
+          "#1e2821",
+          "#36473c",
+          "#536759",
+          "#73897a",
+          "#98ab9d",
+          "#c0cdc4",
+          "#eaf0ec"
+        ]
+      },
+      "shell-line": {
+        "role": "primary",
+        "displayName": "Shell Line",
+        "canonical": "oklch(45.9% 0.072 160.3)",
+        "cssVar": "--shell-line",
+        "dark": "#22402f",
+        "tonalRamp": [
+          "#050e09",
+          "#122b1e",
+          "#204c37",
+          "#396e53",
+          "#5a9074",
+          "#84b198",
+          "#b4d2c0",
+          "#e4f3ea"
+        ]
+      },
+      "sage-ground": {
+        "role": "neutral",
+        "displayName": "Sage Ground",
+        "canonical": "oklch(96.9% 0.009 128.6)",
+        "cssVar": "--bg",
+        "dark": "#101512",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242523",
+          "#41433f",
+          "#60625d",
+          "#81837e",
+          "#a4a6a1",
+          "#c8cac6",
+          "#eeefed"
+        ]
+      },
+      "rail-sage": {
+        "role": "neutral",
+        "displayName": "Rail Sage",
+        "canonical": "oklch(95.0% 0.011 128.6)",
+        "cssVar": "--rail",
+        "dark": "#131a15",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242622",
+          "#40433e",
+          "#5f635c",
+          "#80847d",
+          "#a3a6a0",
+          "#c8cac6",
+          "#eeefed"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "cssVar": "--panel",
+        "dark": "#18201b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "sunk": {
+        "role": "neutral",
+        "displayName": "Sunk",
+        "canonical": "oklch(97.7% 0.006 128.5)",
+        "cssVar": "--sunk",
+        "dark": "#141b16",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#414240",
+          "#60625e",
+          "#81837f",
+          "#a4a6a2",
+          "#c8c9c7",
+          "#eeefed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(23.0% 0.021 156.5)",
+        "cssVar": "--ink",
+        "dark": "#e5ebe5",
+        "tonalRamp": [
+          "#090c0a",
+          "#212723",
+          "#3b453e",
+          "#58655c",
+          "#79867d",
+          "#9da9a0",
+          "#c3cbc6",
+          "#ecf0ed"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "oklch(42.8% 0.022 155.1)",
+        "cssVar": "--ink2",
+        "dark": "#b3beb5",
+        "tonalRamp": [
+          "#090c0a",
+          "#202722",
+          "#3a453e",
+          "#58655c",
+          "#78867d",
+          "#9ca9a0",
+          "#c3ccc6",
+          "#ecf0ed"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "oklch(51.5% 0.019 156.5)",
+        "cssVar": "--ink3",
+        "dark": "#929e95",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#212723",
+          "#3b453e",
+          "#59655d",
+          "#7a867e",
+          "#9da8a1",
+          "#c4cbc6",
+          "#ecefed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(90.4% 0.017 133.8)",
+        "cssVar": "--line",
+        "dark": "#26312a",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232622",
+          "#3f443c",
+          "#5d635a",
+          "#7e857b",
+          "#a1a79e",
+          "#c7cac4",
+          "#edefec"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "oklch(83.7% 0.022 134.1)",
+        "cssVar": "--line2",
+        "dark": "#36443b",
+        "tonalRamp": [
+          "#0a0c09",
+          "#232621",
+          "#3e443a",
+          "#5c6458",
+          "#7d8578",
+          "#a0a89c",
+          "#c6cbc3",
+          "#edefec"
+        ]
+      },
+      "tomato": {
+        "role": "secondary",
+        "displayName": "Tomato",
+        "canonical": "oklch(55.0% 0.171 32.3)",
+        "cssVar": "--act",
+        "dark": "#e8674e",
+        "tonalRamp": [
+          "#1a0402",
+          "#490902",
+          "#7e0e00",
+          "#ad2a12",
+          "#d55139",
+          "#f27f68",
+          "#ffb2a2",
+          "#ffe4dc"
+        ]
+      },
+      "tomato-deep": {
+        "role": "secondary",
+        "displayName": "Tomato Deep",
+        "canonical": "oklch(49.4% 0.156 32.2)",
+        "cssVar": "--act-h",
+        "dark": "#f07d66",
+        "tonalRamp": [
+          "#190402",
+          "#460e05",
+          "#791908",
+          "#a8331f",
+          "#cf5742",
+          "#ed836e",
+          "#fdb5a6",
+          "#ffe5de"
+        ]
+      },
+      "tomato-ink": {
+        "role": "secondary",
+        "displayName": "Tomato Ink",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "cssVar": "--act-ink",
+        "dark": "#1a0d09",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "tomato-soft": {
+        "role": "secondary",
+        "displayName": "Tomato Soft",
+        "canonical": "oklch(93.8% 0.026 35.7)",
+        "cssVar": "--act-soft",
+        "dark": "#3a1d16",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2c2320",
+          "#4d3e3a",
+          "#6f5c57",
+          "#917d78",
+          "#b2a19c",
+          "#d2c6c3",
+          "#f3edeb"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold",
+        "canonical": "oklch(72.9% 0.150 78.9)",
+        "cssVar": "--sel",
+        "dark": "#e6b545",
+        "tonalRamp": [
+          "#140900",
+          "#3a1e00",
+          "#653500",
+          "#8d5200",
+          "#b17400",
+          "#d09a39",
+          "#e7c38b",
+          "#fdecd2"
+        ]
+      },
+      "marigold-soft": {
+        "role": "secondary",
+        "displayName": "Marigold Soft",
+        "canonical": "oklch(96.8% 0.033 89.8)",
+        "cssVar": "--sel-soft",
+        "dark": "#33290f",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251b",
+          "#484231",
+          "#68614c",
+          "#8a826c",
+          "#aca592",
+          "#cec9bc",
+          "#f1eee8"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Leaf",
+        "canonical": "oklch(48.8% 0.109 151.5)",
+        "cssVar": "--ok",
+        "dark": "#72c48f",
+        "tonalRamp": [
+          "#030e06",
+          "#082d15",
+          "#0c4f27",
+          "#267240",
+          "#4b9560",
+          "#78b688",
+          "#add5b6",
+          "#e1f4e5"
+        ]
+      },
+      "leaf-soft": {
+        "role": "tertiary",
+        "displayName": "Leaf Soft",
+        "canonical": "oklch(94.1% 0.022 154.1)",
+        "cssVar": "--ok-soft",
+        "dark": "#183223",
+        "tonalRamp": [
+          "#090c0a",
+          "#212722",
+          "#3b453e",
+          "#58655c",
+          "#79867d",
+          "#9da9a0",
+          "#c3ccc6",
+          "#ecf0ed"
+        ]
+      },
+      "amber-ink": {
+        "role": "tertiary",
+        "displayName": "Amber Ink",
+        "canonical": "oklch(48.5% 0.102 76.8)",
+        "cssVar": "--warn",
+        "dark": "#e6c25e",
+        "tonalRamp": [
+          "#110901",
+          "#342100",
+          "#5b3a00",
+          "#815804",
+          "#a47a34",
+          "#c49e65",
+          "#dec5a0",
+          "#f9eddb"
+        ]
+      },
+      "amber-soft": {
+        "role": "tertiary",
+        "displayName": "Amber Soft",
+        "canonical": "oklch(95.3% 0.043 91.3)",
+        "cssVar": "--warn-soft",
+        "dark": "#352b11",
+        "tonalRamp": [
+          "#0d0b06",
+          "#292517",
+          "#49412b",
+          "#6a6145",
+          "#8c8265",
+          "#ada58b",
+          "#cfc9b8",
+          "#f1eee6"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Sky",
+        "canonical": "oklch(47.1% 0.123 253.4)",
+        "cssVar": "--info",
+        "dark": "#86b6ea",
+        "tonalRamp": [
+          "#030c18",
+          "#082545",
+          "#0f4278",
+          "#2662a5",
+          "#4985ca",
+          "#75a8e6",
+          "#aaccf6",
+          "#e0f0ff"
+        ]
+      },
+      "sky-soft": {
+        "role": "tertiary",
+        "displayName": "Sky Soft",
+        "canonical": "oklch(93.8% 0.020 250.4)",
+        "cssVar": "--info-soft",
+        "dark": "#18283a",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21262a",
+          "#3b434b",
+          "#59626d",
+          "#7a848e",
+          "#9da6b0",
+          "#c4cad0",
+          "#eceff2"
+        ]
+      },
+      "plum": {
+        "role": "tertiary",
+        "displayName": "Plum",
+        "canonical": "oklch(45.3% 0.133 315.9)",
+        "cssVar": "--plum",
+        "dark": "#cb9fdc",
+        "tonalRamp": [
+          "#110615",
+          "#33183d",
+          "#592b6a",
+          "#7e4693",
+          "#a167b8",
+          "#c18ed5",
+          "#dcbbea",
+          "#f8e8ff"
+        ]
+      },
+      "plum-soft": {
+        "role": "tertiary",
+        "displayName": "Plum Soft",
+        "canonical": "oklch(93.6% 0.025 317.7)",
+        "cssVar": "--plum-soft",
+        "dark": "#2c1f33",
+        "tonalRamp": [
+          "#0c0a0d",
+          "#28232a",
+          "#473f4a",
+          "#675d6b",
+          "#897e8c",
+          "#aba1ae",
+          "#cdc6cf",
+          "#f0edf1"
+        ]
+      },
+      "brick": {
+        "role": "tertiary",
+        "displayName": "Brick",
+        "canonical": "oklch(49.8% 0.153 29.1)",
+        "cssVar": "--bad",
+        "dark": "#f0927f",
+        "tonalRamp": [
+          "#190403",
+          "#460f0a",
+          "#781a13",
+          "#a63329",
+          "#ce584a",
+          "#eb8375",
+          "#fcb5a9",
+          "#ffe5df"
+        ]
+      },
+      "brick-soft": {
+        "role": "tertiary",
+        "displayName": "Brick Soft",
+        "canonical": "oklch(92.7% 0.026 29.4)",
+        "cssVar": "--bad-soft",
+        "dark": "#3a1d18",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2c2321",
+          "#4d3e3b",
+          "#6f5c59",
+          "#917d79",
+          "#b3a09d",
+          "#d2c6c4",
+          "#f3edec"
+        ]
+      },
+      "slate": {
+        "role": "tertiary",
+        "displayName": "Slate",
+        "canonical": "oklch(42.6% 0.034 243.8)",
+        "cssVar": "--slate",
+        "dark": "#a9bccb",
+        "tonalRamp": [
+          "#080c0f",
+          "#1d262e",
+          "#354450",
+          "#516473",
+          "#728595",
+          "#96a8b6",
+          "#bfcbd5",
+          "#eaeff4"
+        ]
+      },
+      "slate-soft": {
+        "role": "tertiary",
+        "displayName": "Slate Soft",
+        "canonical": "oklch(93.4% 0.009 242.8)",
+        "cssVar": "--slate-soft",
+        "dark": "#1f2a33",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#3e4346",
+          "#5d6266",
+          "#7e8388",
+          "#a1a6aa",
+          "#c6cacc",
+          "#edeff0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "View title above results; 23px under 900px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Drawer item name; guide sheet title uses 25px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card item name; 13.5px in list rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Page, drawer and sheet prose at normal width."
+      },
+      "body-card": {
+        "displayName": "Card Body",
+        "purpose": "The single prose size inside cards; descriptions clamp at three lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rail group headings, drawer section heads, table headers (uppercase)."
+      },
+      "strip-key": {
+        "displayName": "Strip Key",
+        "purpose": "Setup strip cell keys: İçerik, Veri, Kurulum, Çalışır."
+      },
+      "strip-value": {
+        "displayName": "Strip Value",
+        "purpose": "Setup strip verdicts, coloured by meaning."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Source and status badges tied to collected data."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Repository slug, commands, component names."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selected-ring",
+        "value": "0 0 0 1px var(--sel)",
+        "purpose": "Doubles the selected card's marigold border; a stroke, not elevation. The system has no other shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-panel",
+        "value": "cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Drawer, mobile rail and selection dock slide-in, 220ms."
+      },
+      {
+        "name": "scrim-fade",
+        "value": "opacity 180ms",
+        "purpose": "Overlay scrim fade."
+      },
+      {
+        "name": "hover-border",
+        "value": "border-color 120ms",
+        "purpose": "Card hover border change."
+      },
+      {
+        "name": "chevron",
+        "value": "transform 150ms",
+        "purpose": "Facet chevron rotation."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition:none; animation:none",
+        "purpose": "All motion removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-shell",
+        "value": "1180px"
+      },
+      {
+        "name": "list-scroll",
+        "value": "1280px"
+      },
+      {
+        "name": "mobile",
+        "value": "900px"
+      }
+    ],
+    "themes": {
+      "dark": "prefers-color-scheme unless data-theme=light; data-theme=dark forces it; applied before first paint from localStorage 'atlas-tema'."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tomato action button; used for 'Claude\\'a ver' and other actions on the selection.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Claude'a ver</button>",
+      "css": ".ds-btn{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;border-radius:8px;font-weight:650;font-size:13px;cursor:pointer;border:1px solid var(--line2,#c4cdbf);background:var(--panel,#fff);color:var(--ink,#152019)} .ds-btn-primary{background:var(--act,#c13e27);border-color:var(--act,#c13e27);color:var(--act-ink,#fff)} .ds-btn-primary:hover{background:var(--act-h,#a8331f);border-color:var(--act-h,#a8331f)} .ds-btn:focus-visible{outline:2px solid var(--focus,#1f5c9e);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White panel button with a 1px strong rule; default for non-primary actions.",
+      "html": "<button class=\"ds-btn2\">Ayrıntı</button>",
+      "css": ".ds-btn2{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:8px;font-weight:650;font-size:13px;cursor:pointer;border:1px solid var(--line2,#c4cdbf);background:var(--panel,#fff);color:var(--ink,#152019)} .ds-btn2:hover{border-color:var(--ink3,#5f6b63)} .ds-btn2:focus-visible{outline:2px solid var(--focus,#1f5c9e);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Borderless quiet action; fills Sunk on hover.",
+      "html": "<button class=\"ds-ghost\">Kapat</button>",
+      "css": ".ds-ghost{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;min-height:34px;padding:0 13px;border-radius:8px;font-weight:650;font-size:13px;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--ink2,#46534a)} .ds-ghost:hover{background:var(--sunk,#f6f8f4);color:var(--ink,#152019)} .ds-ghost:focus-visible{outline:2px solid var(--focus,#1f5c9e);outline-offset:2px}"
+    },
+    {
+      "name": "Shell Search",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Search field living on the leaf-green shell; turns white on focus.",
+      "html": "<div class=\"ds-shellbar\"><label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input placeholder=\"Ara: isim, açıklama, depo...\"></label></div>",
+      "css": ".ds-shellbar{background:var(--shell,#1d4a35);padding:9px 16px} .ds-search{position:relative;display:block;max-width:520px} .ds-search svg{position:absolute;left:12px;top:11px;color:var(--shell-ink2,#bcd3c3)} .ds-search input{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;width:100%;height:38px;border-radius:9px;border:1px solid var(--shell-line,#2f644a);background:var(--shell2,#245a41);color:var(--shell-ink,#f0f6f1);padding:0 12px 0 38px;font-size:14px;outline:none} .ds-search input::placeholder{color:var(--shell-ink2,#bcd3c3)} .ds-search input:focus{background:var(--panel,#fff);color:var(--ink,#152019);border-color:var(--panel,#fff)} .ds-search:focus-within svg{color:var(--ink3,#5f6b63)}"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "rail-view-current",
+      "description": "Left rail views with tabular counts; current view is a white bordered row with a leaf icon.",
+      "html": "<nav class=\"ds-rail\"><h2>Görünüm</h2><a class=\"ds-view\" aria-current=\"page\">Resmî pazar<span>307</span></a><a class=\"ds-view\">Tüm dizin<span>3.858</span></a><a class=\"ds-view\">Seçtiklerim<span>2</span></a></nav>",
+      "css": ".ds-rail{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--rail,#ecf0e8);padding:12px;width:240px} .ds-rail h2{margin:2px 6px 6px;font-size:11.5px;font-weight:700;font-stretch:85%;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3,#5f6b63)} .ds-view{display:flex;align-items:center;min-height:36px;padding:7px 8px;border:1px solid transparent;border-radius:8px;color:var(--ink2,#46534a);font-size:14px;font-weight:550;cursor:pointer} .ds-view span{margin-left:auto;font-size:12px;font-weight:500;color:var(--ink3,#5f6b63);font-variant-numeric:tabular-nums} .ds-view:hover{background:var(--panel,#fff);color:var(--ink,#152019)} .ds-view[aria-current=page]{background:var(--panel,#fff);border-color:var(--line2,#c4cdbf);color:var(--ink,#152019);font-weight:700}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Active filter pill; hovering signals removal in brick.",
+      "html": "<button class=\"ds-chip\"><span>Veri:</span> Bilgisayarında çalışır <svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button>",
+      "css": ".ds-chip{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 6px 4px 10px;border:1px solid var(--line2,#c4cdbf);border-radius:999px;background:var(--panel,#fff);color:var(--ink,#152019);font-size:12.5px;font-weight:600;cursor:pointer} .ds-chip span{color:var(--ink3,#5f6b63);font-weight:500} .ds-chip svg{color:var(--ink3,#5f6b63)} .ds-chip:hover{border-color:var(--bad,#a8352a)} .ds-chip:hover svg{color:var(--bad,#a8352a)} .ds-chip:focus-visible{outline:2px solid var(--focus,#1f5c9e);outline-offset:2px}"
+    },
+    {
+      "name": "Badges",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Uppercase condensed source/status tags, each backed by a data field and tinted by meaning.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-b ds-anth\">Anthropic incelemesi</span><span class=\"ds-b ds-off\">Resmî pazar</span><span class=\"ds-b\">Eklenti</span><span class=\"ds-b ds-feat\">Öne çıkan</span></div>",
+      "css": ".ds-badges{display:flex;flex-wrap:wrap;gap:5px} .ds-b{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;display:inline-flex;align-items:center;padding:4px 6px;border-radius:5px;font-size:10.5px;line-height:1;font-weight:700;font-stretch:88%;text-transform:uppercase;letter-spacing:.05em;background:var(--sunk,#f6f8f4);color:var(--ink2,#46534a);border:1px solid var(--line,#dbe2d7)} .ds-anth{background:var(--shell,#1d4a35);color:var(--shell-ink,#f0f6f1);border-color:var(--shell-line,#2f644a)} .ds-off{background:var(--ok-soft,#e1f0e5);color:var(--ok,#24713f);border-color:transparent} .ds-feat{background:var(--sel-soft,#fdf4dc);color:var(--warn,#7f5600);border-color:transparent}"
+    },
+    {
+      "name": "Catalog Card with Setup Strip",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Signature: flat white card with the 2x2 setup strip (İçerik / Veri / Kurulum / Çalışır) and CC·CW·AI·MS zone boxes; marigold frame when selected.",
+      "html": "<article class=\"ds-card ds-sel\"><div class=\"ds-head\"><input type=\"checkbox\" class=\"ds-pick\" checked aria-label=\"Seç\"><div class=\"ds-av\">S</div><div><b class=\"ds-nm\">superpowers</b><code class=\"ds-repo\">obra/superpowers</code></div></div><p class=\"ds-desc\">Claude Code için en çok kurulan çekirdek skill kütüphanesi.</p><div class=\"ds-strip\"><div class=\"ds-cell\"><span class=\"k\">İçerik</span><span class=\"v\">15 skill · 1 hook</span></div><div class=\"ds-cell loc\"><span class=\"k\">Veri</span><span class=\"v\">Bilgisayarında</span></div><div class=\"ds-cell ok\"><span class=\"k\">Kurulum</span><span class=\"v\">Ek kurulum yok</span></div><div class=\"ds-cell\"><span class=\"k\">Çalışır</span><span class=\"ds-zones\"><span><i class=\"w\"></i><b>CC</b></span><span><i class=\"w\"></i><b>CW</b></span><span><i class=\"p\"></i><b>AI</b></span><span><i class=\"x\"></i><b>MS</b></span></span></div></div></article>",
+      "css": ".ds-card{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;max-width:340px;background:var(--panel,#fff);border:1px solid var(--line,#dbe2d7);border-radius:10px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;color:var(--ink,#152019);transition:border-color .12s} .ds-card:hover{border-color:var(--line2,#c4cdbf)} .ds-card.ds-sel{border-color:var(--sel,#d99a0b);box-shadow:0 0 0 1px var(--sel,#d99a0b)} .ds-head{display:flex;gap:10px;align-items:flex-start} .ds-pick{appearance:none;width:20px;height:20px;margin:8px 0 0;border:1.5px solid var(--line2,#c4cdbf);border-radius:5px;background:var(--panel,#fff);display:grid;place-items:center;flex:none} .ds-pick:checked{background:var(--act,#c13e27);border-color:var(--act,#c13e27)} .ds-pick:checked::after{content:'';width:10px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)} .ds-pick:focus-visible{outline:2px solid var(--focus,#1f5c9e);outline-offset:2px} .ds-av{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-weight:750;font-stretch:85%;font-size:16px;background:var(--plum-soft,#f1e5f5);color:var(--plum,#723a87);flex:none} .ds-nm{display:block;font-size:16px;font-weight:700;font-stretch:84%;line-height:1.2} .ds-repo{display:block;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--ink3,#5f6b63)} .ds-desc{margin:0;font-size:13px;line-height:1.5} .ds-strip{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line,#dbe2d7);border:1px solid var(--line,#dbe2d7);border-radius:8px;overflow:hidden} .ds-card.ds-sel .ds-strip{border-color:color-mix(in srgb,var(--sel,#d99a0b) 55%,var(--line,#dbe2d7))} .ds-cell{background:var(--sunk,#f6f8f4);padding:6px 8px 7px} .ds-cell .k{display:block;font-size:10px;line-height:1.1;font-weight:700;font-stretch:85%;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3,#5f6b63);margin-bottom:3px} .ds-cell .v{font-size:12.5px;font-weight:600;font-stretch:90%} .ds-cell.ok .v{color:var(--ok,#24713f)} .ds-cell.loc .v{color:var(--plum,#723a87)} .ds-zones{display:flex;gap:4px} .ds-zones>span{display:flex;flex-direction:column;align-items:center;gap:2px} .ds-zones b{font-size:8.5px;line-height:1;font-weight:700;font-stretch:80%;color:var(--ink3,#5f6b63)} .ds-zones i{display:block;width:11px;height:13px;border-radius:2px;border:1.5px solid var(--ok,#24713f)} .ds-zones i.w{background:var(--ok,#24713f)} .ds-zones i.p{background:linear-gradient(to top,var(--ok,#24713f) 50%,transparent 50%)} .ds-zones i.x{border-color:var(--line2,#c4cdbf)}"
+    },
+    {
+      "name": "Selection Dock",
+      "kind": "custom",
+      "refersTo": "selection-dock",
+      "description": "Leaf-green floating bar carrying the selection count and the Tomato 'Claude\\'a ver' action.",
+      "html": "<div class=\"ds-dock\"><b>2 seçildi</b><span>figma, superpowers</span><button class=\"ds-dbtn\">Temizle</button><button class=\"ds-dbtn ds-dgo\">Claude'a ver</button></div>",
+      "css": ".ds-dock{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;display:flex;align-items:center;gap:12px;max-width:640px;background:var(--shell,#1d4a35);color:var(--shell-ink,#f0f6f1);border:1px solid var(--shell-line,#2f644a);border-radius:12px;padding:8px 8px 8px 16px} .ds-dock b{font-size:15px;font-weight:700;font-stretch:85%;white-space:nowrap} .ds-dock span{flex:1;font-size:12.5px;color:var(--shell-ink2,#bcd3c3)} .ds-dbtn{font-family:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;min-height:34px;padding:0 13px;border-radius:8px;font-weight:650;font-size:13px;cursor:pointer;background:transparent;color:var(--shell-ink,#f0f6f1);border:1px solid var(--shell-line,#2f644a)} .ds-dbtn:hover{background:var(--shell2,#245a41)} .ds-dgo{background:var(--act,#c13e27);border-color:var(--act,#c13e27);color:var(--act-ink,#fff)} .ds-dgo:hover{background:var(--act-h,#a8331f)} .ds-dbtn:focus-visible{outline:2px solid var(--shell-ink,#f0f6f1);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Seed Packet Rack",
+    "overview": "**Creative North Star: \"The Seed Packet Rack\"**\n\nA working catalog, not a showroom. Every item is a packet on a rack: a name, a short honest description, and on the back the same printed growing-conditions block in the same place on every packet. Here that block is the setup strip, four cells that answer what is inside, where the data goes, what must be installed, and where it runs. The visitor scans the rack by comparing those blocks across rows, so their sameness is the design.\n\nThe world is flat colour on a faint sage ground. A deep leaf-green shell (top bar and selection dock) frames white cards drawn with 1px rules; there are no shadows, no gradients as decoration, no imagery beyond plugin icons fetched at runtime. Colour carries meaning, never mood: tomato red is the act-and-select colour, marigold frames what is selected and flags extra installs, sky blue means data leaves the machine, plum means it runs locally, leaf green means it stays inside or runs here. Density is high and deliberate (three cards per row at desktop, 13px card prose, tabular figures everywhere) and rank is made with width, weight, case and rules rather than size jumps.\n\nOne variable family, Archivo, does all the talking: condensed widths (78–90%) for headings, labels, badges and strip cells; normal width for reading prose. The old cream-and-serif look (Iowan Old Style headings, terracotta accent) is the confirmed anti-reference this world replaced.",
+    "keyCharacteristics": [
+      "Leaf-green shell bar and dock framing a sage ground with flat white cards.",
+      "The 2×2 setup strip (İçerik / Veri / Kurulum / Çalışır) on every card, in the same position, with semantic colour per cell.",
+      "Semantic colour only: each hue maps to one meaning across badges, strip cells, list tags and component access labels.",
+      "Single variable family, width as the hierarchy axis; tabular numerals for every count.",
+      "Full light and dark themes from one token set; dark follows the system unless the visitor picks a theme."
+    ],
+    "rules": [
+      {
+        "name": "The One Meaning Per Hue Rule",
+        "body": "A hue means the same thing on a badge, a strip cell, a list tag and a component access label. Sky is always \"data goes out\", plum always \"runs locally\". Never borrow a semantic hue for decoration or emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Acts Rule",
+        "body": "Tomato marks actions on the selection and the selection marks themselves, nothing else. Selected *state* is shown by marigold framing; the checkbox inside it is red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Soft Pair Rule",
+        "body": "Every status hue ships as a pair: the strong colour for text and icons, its soft tint for the fill behind it. Tinted badges drop their border; neutral badges keep the 1px rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Before Size Rule",
+        "body": "Hierarchy is built with width, weight and case. Card internals use at most two text sizes besides labels; do not introduce new size steps to rank content.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Every number (counts, stars, installs, dates, ranks) uses tabular figures so columns of numbers align across cards and rows.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule Not Shadow Rule",
+        "body": "Separation is a 1px line in Rule or Rule Strong. If something needs to stand out, it changes border colour or fill, it does not lift.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put the four-cell setup strip on every item, in the same position and order (İçerik, Veri, Kurulum, Çalışır), with value colour carrying the verdict.",
+      "Do keep each hue to one meaning: Sky for data leaving (#1f5c9e), Plum for local (#723a87), Leaf for inside/runs (#24713f), Amber for extra install (#7f5600).",
+      "Do reserve Tomato (#c13e27) for actions on the selection and the ticked checkbox; show selected state with a Marigold (#d99a0b) frame.",
+      "Do separate surfaces with 1px rules (#dbe2d7 / #c4cdbf) and tonal steps; keep everything flat.",
+      "Do rank text with Archivo width and weight (condensed 78–90% for headings, labels, badges, strip cells; 100% for prose) and use tabular figures for every number.",
+      "Do write every new string in both Turkish and English, and define every new colour for both themes.",
+      "Do keep touch targets at 40px minimum under 900px."
+    ],
+    "donts": [
+      "Don't add drop shadows, glows or decorative gradients; the only gradient fills allowed are hard-stop ones (half-filled zone box, select caret).",
+      "Don't return to the cream ground, serif headings (Iowan Old Style) or terracotta accent of the replaced design.",
+      "Don't use a semantic hue for decoration, emphasis or branding.",
+      "Don't add a badge that is not backed by a collected data field.",
+      "Don't introduce a second typeface or new body size steps inside cards.",
+      "Don't use Tomato for selected state backgrounds or for anything that does not act."
+    ]
+  }
+}

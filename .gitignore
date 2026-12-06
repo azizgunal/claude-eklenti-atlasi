@@ -7,3 +7,4 @@ toplayici/.onbellek/
 .impeccable/review/
 .impeccable/hook.cache.json
 .impeccable/*.local.json
+.playwright-mcp/
