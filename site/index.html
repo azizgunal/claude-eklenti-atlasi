@@ -86,6 +86,7 @@ a:hover{text-decoration-thickness:2px}
 code,pre{font-family:var(--mono)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.top :focus-visible,.dock :focus-visible{outline-color:var(--shell-ink)}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ico{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 .ico.lg{width:20px;height:20px}
@@ -220,16 +221,17 @@ select{height:34px;border:1px solid var(--line2);border-radius:8px;background-co
 .av{flex:none;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font:750 16px/1 var(--sans);font-stretch:85%;overflow:hidden;background:var(--slate-soft);color:var(--slate)}
 .av img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
 .av.c0{background:var(--ok-soft);color:var(--ok)} .av.c1{background:var(--sel-soft);color:var(--warn)} .av.c2{background:var(--info-soft);color:var(--info)}
-.av.c3{background:var(--plum-soft);color:var(--plum)} .av.c4{background:var(--act-soft);color:var(--act)} .av.c5{background:var(--slate-soft);color:var(--slate)}
+.av.c3{background:var(--plum-soft);color:var(--plum)} .av.c4{background:var(--info-soft);color:var(--slate)} .av.c5{background:var(--slate-soft);color:var(--slate)}
 .ttl{flex:1;min-width:0}
 .nm{display:block;width:100%;text-align:left;border:0;background:none;padding:0;margin:0;font:650 15px/1.25 var(--sans);color:var(--ink);cursor:pointer;word-break:break-word}
+.card .nm{font-weight:700;font-stretch:84%;font-size:16px;line-height:1.2}
 .nm:hover{color:var(--info);text-decoration:underline;text-underline-offset:3px}
 .repo{display:block;font:12px/1.4 var(--mono);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .rank{flex:none;font:700 13px/1 var(--sans);font-stretch:80%;color:var(--ink3);padding-top:3px;font-variant-numeric:tabular-nums}
 .badges{display:flex;flex-wrap:wrap;gap:5px}
 .b{display:inline-flex;align-items:center;gap:4px;font:700 10.5px/1 var(--sans);font-stretch:88%;text-transform:uppercase;letter-spacing:.05em;padding:4px 6px;border-radius:5px;background:var(--sunk);color:var(--ink2);border:1px solid var(--line)}
 .b .ico{width:12px;height:12px}
-.b.anth{background:var(--act-soft);color:var(--act);border-color:transparent}
+.b.anth{background:var(--shell);color:var(--shell-ink);border-color:var(--shell-line)}
 .b.part{background:var(--info-soft);color:var(--info);border-color:transparent}
 .b.off{background:var(--ok-soft);color:var(--ok);border-color:transparent}
 .b.none{color:var(--ink3)}
@@ -252,7 +254,9 @@ select{height:34px;border:1px solid var(--line2);border-radius:8px;background-co
 .cell .v>span{overflow:hidden;text-overflow:ellipsis}
 .cell .v .ico{width:14px;height:14px}
 .cell.ok .v{color:var(--ok)} .cell.out .v{color:var(--info)} .cell.loc .v{color:var(--plum)} .cell.req .v{color:var(--warn)} .cell.unk .v{color:var(--ink3);font-weight:500}
-.zones{display:flex;gap:3px;align-items:center;height:16px}
+.zones{display:flex;gap:4px;align-items:flex-end}
+.zones .z{display:flex;flex-direction:column;align-items:center;gap:2px}
+.zones .z b{font:700 8.5px/1 var(--sans);font-stretch:80%;letter-spacing:.02em;color:var(--ink3)}
 .zones i{display:block;width:11px;height:13px;border-radius:2px;border:1.5px solid var(--ok)}
 .zones i.w{background:var(--ok)}
 .zones i.p{background:linear-gradient(to top,var(--ok) 50%,transparent 50%)}
@@ -426,6 +430,11 @@ table.lst{width:100%;border-collapse:separate;border-spacing:0;background:var(--
   .modal{padding:12px 8px}
   .dock{bottom:10px}
   .dock .sub{display:none}
+  .tbtn,.btn,.btn.sm,.chip,.qbtn,.seg{min-height:40px}
+  .tbtn.icon,.btn.icon,.btn.icon.sm{width:40px}
+  .opt{padding:10px 6px}
+  .view{min-height:42px}
+  .facet>summary{padding:12px 6px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -531,7 +540,7 @@ table.lst{width:100%;border-collapse:separate;border-spacing:0;background:var(--
   <div class="cnt" id="dockCnt"></div>
   <div class="sub" id="dockSub"></div>
   <button type="button" class="btn" id="btnClear" data-i18n="clear"></button>
-  <button type="button" class="btn primary" id="btnReview" data-i18n="giveBtn"></button>
+  <button type="button" class="btn primary" id="btnReview"><span data-i18n="giveBtn"></span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -645,7 +654,7 @@ tr: {
   compN: (k, n) => `${n} ${({skill:'skill', mcp:'MCP', cmd:'komut', agent:'ajan', hook:'hook', lsp:'LSP', cli:'CLI'})[k] || k}`,
   sK: {icerik:'İçerik', veri:'Veri', kurulum:'Kurulum', uyum:'Çalışır'},
   sV: {ic:'Claude içinde', dis:'Dışarı', yerel:'Bilgisayarında', unk:'Bilinmiyor', none:'—', yok:'Ek kurulum yok', remote:'Uzak · giriş', yerelsrv:'Yerel sunucu'},
-  zoneT: (ad, d) => `${ad}: ${d}`, zst: {w:'çalışır', p:'kısmen', x:'çalışmaz', u:'bilinmiyor'},
+  zoneT: (ad, d) => `${ad}: ${d}`, zst: {w:'çalışır', p:'kısmen', x:'çalışmaz', u:'bilinmiyor'}, zKisa: ['CC', 'CW', 'AI', 'MS'],
   bOfficial:'Resmî pazar', bOfficialT:"Anthropic'in resmî eklenti pazarında", bAnth:'Anthropic incelemesi', bAnthT:'Anthropic tarafından incelendi',
   bPartner:'Partner incelemesi', bPartnerT:'Onaylı iş ortağı incelemesi', bNone:'İncelenmemiş', bNoneT:'Dizinde ama incelenmemiş topluluk eklentisi',
   bFeat:'Öne çıkan', bArch:'Arşivlenmiş', bNew:'Yeni',
@@ -665,7 +674,7 @@ tr: {
     gh:'GitHub', hp:'Ana sayfa', pp:'Gizlilik politikası', up: r => `Asıl proje: ${r}`,
     src:"Kaynaklar: bileşenler, veri erişimi, uyumluluk ve inceleme bilgisi Anthropic eklenti dizininden; yıldız ve güncelleme GitHub API'sinden; kurulum sayısı ve bağlam maliyeti Claude Code resmî kurulum istatistiklerinden. Türkçe açıklamalar Codesla tarafından yazılır.",
   },
-  selected: n => `${n} seçildi`, clear: 'Temizle', clearQ: 'Tüm seçimler temizlensin mi?', giveBtn: "Claude'a ver →",
+  selected: n => `${n} seçildi`, clear: 'Temizle', clearQ: 'Tüm seçimler temizlensin mi?', giveBtn: "Claude'a ver",
   giveTitle: "Claude'a ver",
   giveLede: "Seçtiklerinizi kendi Claude'unuza kurdurmanın birkaç yolu var. En kolayı: <b>talimatı kopyalayıp Claude Code'a yapıştırmak</b>; gerisini Claude halleder.",
   hSel: n => `Seçilenler (${n})`, rmv: 'Çıkar', tokTotal: n => `Toplam sürekli bağlam maliyeti (bilinenler): <b>≈ ${n} token</b> / oturum.`,
@@ -772,7 +781,7 @@ en: {
   compN: (k, n) => { const b = ({skill:'skill', mcp:'MCP', cmd:'command', agent:'agent', hook:'hook', lsp:'LSP', cli:'CLI'})[k] || k; return `${n} ${b}${n > 1 && !['MCP', 'LSP', 'CLI'].includes(b) ? 's' : ''}`; },
   sK: {icerik:'Inside', veri:'Data', kurulum:'Setup', uyum:'Works in'},
   sV: {ic:'Inside Claude', dis:'Out', yerel:'Your computer', unk:'Unknown', none:'—', yok:'No extra setup', remote:'Remote · sign-in', yerelsrv:'Local server'},
-  zoneT: (ad, d) => `${ad}: ${d}`, zst: {w:'works', p:'partly', x:"doesn't work", u:'unknown'},
+  zoneT: (ad, d) => `${ad}: ${d}`, zst: {w:'works', p:'partly', x:"doesn't work", u:'unknown'}, zKisa: ['CC', 'CW', 'AI', 'DT'],
   bOfficial:'Official', bOfficialT:"In Anthropic's official plugin marketplace", bAnth:'Anthropic reviewed', bAnthT:'Reviewed by Anthropic',
   bPartner:'Partner reviewed', bPartnerT:'Reviewed by a verified partner', bNone:'Not reviewed', bNoneT:'Listed in the directory but not reviewed',
   bFeat:'Highlight', bArch:'Archived', bNew:'New',
@@ -792,7 +801,7 @@ en: {
     gh:'GitHub', hp:'Homepage', pp:'Privacy policy', up: r => `Upstream: ${r}`,
     src:"Sources: components, data access, compatibility and review status come from Anthropic's plugin directory; stars and update dates from the GitHub API; install counts and context cost from Claude Code's official install statistics. Turkish descriptions are written by Codesla.",
   },
-  selected: n => `${n} selected`, clear: 'Clear', clearQ: 'Clear all picks?', giveBtn: 'Give to Claude →',
+  selected: n => `${n} selected`, clear: 'Clear', clearQ: 'Clear all picks?', giveBtn: 'Give to Claude',
   giveTitle: 'Give to Claude',
   giveLede: "There are a few ways to have your own Claude install your picks. The easiest: <b>copy the instructions and paste them into Claude Code</b>; Claude does the rest.",
   hSel: n => `Your picks (${n})`, rmv: 'Remove', tokTotal: n => `Total always-on context (where known): <b>≈ ${n} tokens</b> per session.`,
@@ -907,6 +916,7 @@ const acikGrup = new Set(TEMEL.concat(['uyum', 'tarih', 'yildiz', 'diger']));
 const genis = new Set();
 const fAra = {};
 let cikti = 'prompt';
+let itme = false; /* bir sonraki adres yazımı geçmişe yeni kayıt eklesin mi */
 
 const VIEWS = [
   {k:'one',    i:'feat',   f: it => it.o != null, sort:'curated'},
@@ -955,7 +965,7 @@ function hazirla(it){
   const reqS = SABIT_SIRA.req.filter(r => req.has(r));
   it._f = {kat:[it.c], tur, veri, guven, req:reqS, uyum, dep: it.dep ? [it.dep] : [], ob: it.ob || [], ind: it.ind ? [it.ind] : [], la: it.la ? [it.la] : [], lic};
   it._kolay = req.has('yok');
-  it._ic = ac.length > 0 && !ac.includes('dis');
+  it._ic = ac.length > 0 && ac.every(a => a === 'ic');
   it._onayli = !!it.rv || it.src.includes('resmi');
   it._gun = it.u ? (Date.now() - new Date(it.u)) / 864e5 : null;
 }
@@ -1004,7 +1014,15 @@ function hesapla(){
       for (const v of it._f[kalan]) sayac[kalan].set(v, (sayac[kalan].get(v) || 0) + 1);
     }
   }
-  return {sonuc: sirala(sonuc), sayac, gorunum};
+  return {sonuc: sirala(sonuc), sayac, gorunum, evren: evrenAl(vw)};
+}
+const evrenler = new Map();
+function evrenAl(vw){
+  if (vw.k !== 'secili' && evrenler.has(vw.k)) return evrenler.get(vw.k);
+  const e = Object.fromEntries(GRUP.map(g => [g, new Set()]));
+  for (const it of A.items) if (vw.f(it)) for (const g of GRUP) for (const v of it._f[g]) e[g].add(v);
+  if (vw.k !== 'secili') evrenler.set(vw.k, e);
+  return e;
 }
 function sirala(Ls){
   const s = st.sirala === 'auto' ? view().sort : st.sirala;
@@ -1039,9 +1057,11 @@ function urlYaz(){
   if (st.yeni) p.set('yeni', '1');
   if (st.arsiv) p.set('arsiv', '1');
   if (st.sirala !== 'auto') p.set('sirala', st.sirala);
+  if (gor === 'liste') p.set('gor', 'liste');
   const qs = p.toString().replace(/%2C/g, ',');
   const yeni = location.pathname + (qs ? '?' + qs : '') + location.hash;
-  if (yeni !== location.pathname + location.search + location.hash) history.replaceState(null, '', yeni);
+  if (yeni !== location.pathname + location.search + location.hash){ itme ? history.pushState(null, '', yeni) : history.replaceState(null, '', yeni); }
+  itme = false;
 }
 function urlOku(){
   const p = new URLSearchParams(location.search);
@@ -1054,6 +1074,7 @@ function urlOku(){
   st.yeni = p.get('yeni') === '1';
   st.arsiv = p.get('arsiv') === '1';
   st.sirala = L.sorts[p.get('sirala')] ? p.get('sirala') : 'auto';
+  const g = p.get('gor'); if (g === 'liste' || g === 'kart') gor = g;
   if ([...GELISMIS].some(g => st.f[g].size) || st.tarih || st.yildiz || st.yeni || st.arsiv) gelismis = true;
 }
 
@@ -1114,7 +1135,7 @@ function bolgeler(it){
   const ad = ['cc', 'cw', 'ai', 'dt'];
   const parca = ad.map((k, i) => zcls(yz[i]));
   const etiket = ad.map((k, i) => L.zoneT(deger('uyum', k), L.zst[parca[i]])).join(', ');
-  return `<span class="zones" role="img" aria-label="${esc(etiket)}" title="${esc(etiket)}">${parca.map(c => `<i class="${c}"></i>`).join('')}</span>`;
+  return `<span class="zones" role="img" aria-label="${esc(etiket)}" title="${esc(etiket)}">${parca.map((c, i) => `<span class="z"><i class="${c}"></i><b aria-hidden="true">${L.zKisa[i]}</b></span>`).join('')}</span>`;
 }
 function serit(it){
   const h = [['icerik', hucreIcerik(it)], ['veri', hucreVeri(it)], ['kurulum', hucreKurulum(it)]];
@@ -1206,7 +1227,7 @@ function railCiz(h){
   const qHtml = Object.keys(D.hz).filter(k => k !== 'tr' || dil === 'tr').map(k => `<button type="button" class="qbtn" data-hz="${k}" aria-pressed="${st.hz.has(k)}" data-key="hz-${k}">${ic('check')}${esc(deger('hz', k))}</button>`).join('');
   const grupHtml = g => {
     const sec = st.f[g], say = h.sayac[g];
-    let vals = [...new Set([...say.keys(), ...sec])];
+    let vals = [...new Set([...(h.evren[g] || []), ...sec])];
     if (SABIT_SIRA[g]) vals = SABIT_SIRA[g].filter(v => vals.includes(v));
     else vals.sort((a, b) => (say.get(b) || 0) - (say.get(a) || 0) || deger(g, a).localeCompare(deger(g, b), L.loc));
     const tumu = vals.length;
@@ -1466,7 +1487,7 @@ function detayCiz(id){
     </div>
     <div class="dfoot">
       <button type="button" class="btn ${sel ? '' : 'primary'}" data-dsel="${esc(id)}">${ic(sel ? 'x' : 'check')}${esc(sel ? L.d.remove : L.d.add)}</button>
-      ${secim.size ? `<button type="button" class="btn" id="dGive">${esc(L.giveBtn)}</button>` : ''}
+      ${secim.size ? `<button type="button" class="btn" id="dGive">${esc(L.giveBtn)}${ic('chev')}</button>` : ''}
     </div>`;
   if (it.src.includes('dizin')) bilesenListesi(id);
 }
@@ -1572,6 +1593,7 @@ function vermeyeAc(){ planCiz(); modalAc('#modal'); }
 /* ------------------------------------------------------------ olaylar */
 function railKapat(){ $('#rail').classList.remove('show'); if (!acikDetay){ $('#scrim').classList.remove('show'); document.body.style.overflow = ''; } }
 function sifirla(){ st.n = SAYFA; }
+function degis(){ itme = true; sifirla(); ciz(); }
 function hepsiniTemizle(){ const v = st.v, s = st.sirala; Object.assign(st, yeniDurum(), {v, sirala: s}); $('#q').value = ''; }
 function olaylar(){
   document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
@@ -1613,22 +1635,22 @@ function olaylar(){
   /* sol menü */
   $('#rail').addEventListener('click', e => {
     const v = e.target.closest('[data-view]');
-    if (v){ st.v = v.dataset.view; sifirla(); ciz(); if (matchMedia('(max-width:900px)').matches) railKapat(); window.scrollTo({top:0}); return; }
+    if (v){ st.v = v.dataset.view; degis(); if (matchMedia('(max-width:900px)').matches) railKapat(); window.scrollTo({top:0}); return; }
     const hz = e.target.closest('[data-hz]');
-    if (hz){ const k = hz.dataset.hz; st.hz.has(k) ? st.hz.delete(k) : st.hz.add(k); sifirla(); ciz(); return; }
+    if (hz){ const k = hz.dataset.hz; st.hz.has(k) ? st.hz.delete(k) : st.hz.add(k); degis(); return; }
     const gn = e.target.closest('[data-genis]');
     if (gn){ const g = gn.dataset.genis; genis.has(g) ? genis.delete(g) : genis.add(g); ciz(); return; }
     const gt = e.target.closest('[data-gtemizle]');
-    if (gt){ st.f[gt.dataset.gtemizle].clear(); sifirla(); ciz(); return; }
+    if (gt){ st.f[gt.dataset.gtemizle].clear(); degis(); return; }
     const tt = e.target.closest('[data-tektemizle]');
-    if (tt){ st[tt.dataset.tektemizle] = ''; sifirla(); ciz(); return; }
+    if (tt){ st[tt.dataset.tektemizle] = ''; degis(); return; }
     if (e.target.closest('#btnAdv')){ gelismis = !gelismis; localStorage.setItem('atlas-gelismis', gelismis ? '1' : '0'); ciz(); }
   });
   $('#rail').addEventListener('change', e => {
     const t = e.target;
-    if (t.dataset.g){ const s = st.f[t.dataset.g]; t.checked ? s.add(t.dataset.v) : s.delete(t.dataset.v); sifirla(); ciz(); return; }
-    if (t.dataset.tek){ st[t.dataset.tek] = t.dataset.v; sifirla(); ciz(); return; }
-    if (t.dataset.bayrak){ st[t.dataset.bayrak] = t.checked; sifirla(); ciz(); }
+    if (t.dataset.g){ const s = st.f[t.dataset.g]; t.checked ? s.add(t.dataset.v) : s.delete(t.dataset.v); degis(); return; }
+    if (t.dataset.tek){ st[t.dataset.tek] = t.dataset.v; degis(); return; }
+    if (t.dataset.bayrak){ st[t.dataset.bayrak] = t.checked; degis(); }
   });
   let fT;
   $('#rail').addEventListener('input', e => {
@@ -1648,7 +1670,7 @@ function olaylar(){
     else if (c.dataset.rtek) st[c.dataset.rtek] = '';
     else if (c.dataset.rb) st[c.dataset.rb] = false;
     else if (c.dataset.rall) hepsiniTemizle();
-    sifirla(); ciz();
+    degis();
   };
   $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) cipTik(c); });
   $('#results').addEventListener('click', e => {
@@ -1658,7 +1680,7 @@ function olaylar(){
     const dt = e.target.closest('[data-detail]');
     if (dt){ detayAc(dt.dataset.detail, dt); return; }
     const srt = e.target.closest('[data-sort]');
-    if (srt){ st.sirala = srt.dataset.sort; sifirla(); ciz(); return; }
+    if (srt){ st.sirala = srt.dataset.sort; degis(); return; }
     const kap = e.target.closest('[data-id]'); if (!kap) return;
     if (e.target.closest('a,button')) return;
     if (window.getSelection && String(window.getSelection()).length > 2) return;
@@ -1673,11 +1695,11 @@ function olaylar(){
   $('#results').addEventListener('error', ikonHatasi, true);
   $('#drawer').addEventListener('error', ikonHatasi, true);
   $('#more').addEventListener('click', e => { if (e.target.id === 'btnMore'){ st.n += SAYFA * 2; ciz(); } });
-  $('#sirala').addEventListener('change', e => { st.sirala = e.target.value; sifirla(); ciz(); });
-  $('#vtog').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; gor = b.dataset.g; localStorage.setItem('atlas-gor', gor); ciz(); });
+  $('#sirala').addEventListener('change', e => { st.sirala = e.target.value; degis(); });
+  $('#vtog').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; gor = b.dataset.g; localStorage.setItem('atlas-gor', gor); itme = true; ciz(); });
   $('#btnFilters').addEventListener('click', () => { $('#rail').classList.add('show'); $('#scrim').classList.add('show'); document.body.style.overflow = 'hidden'; setTimeout(() => $('#rail .view')?.focus(), 40); });
   $('#btnRailShow').addEventListener('click', () => { railKapat(); window.scrollTo({top:0}); $('#btnFilters').focus({preventScroll:true}); });
-  $('#btnRailClear').addEventListener('click', () => { hepsiniTemizle(); sifirla(); ciz(); });
+  $('#btnRailClear').addEventListener('click', () => { hepsiniTemizle(); degis(); });
   $('#scrim').addEventListener('click', () => { if (acikDetay) detayKapat(); else if ($('#rail').classList.contains('show')) railKapat(); });
 
   /* tanıtım, rehber */
@@ -1695,6 +1717,15 @@ function olaylar(){
     const cp = e.target.closest('[data-copy]'); if (cp) return kopyala(cp.dataset.copy, L.cmdCopied);
     const ds = e.target.closest('[data-dsel]'); if (ds){ secimDegis(ds.dataset.dsel, !secim.has(ds.dataset.dsel)); $('#drawer [data-dsel]')?.focus(); return; }
     if (e.target.closest('#dGive')) vermeyeAc();
+  });
+  window.addEventListener('popstate', () => {
+    const v = st.v;
+    Object.assign(st, yeniDurum()); urlOku(); $('#q').value = st.q;
+    if (v !== st.v) window.scrollTo({top:0});
+    ciz();
+    const m = location.hash.match(/^#d=(.+)$/);
+    if (m){ const id = decodeURIComponent(m[1]); if (id !== acikDetay) detayAc(id); }
+    else if (acikDetay) detayKapat();
   });
   window.addEventListener('hashchange', () => {
     const m = location.hash.match(/^#d=(.+)$/);
