@@ -5,7 +5,8 @@ Herkese açık kaynaklardan güncel veriyi toplar, elle yazılmış küratörlü
 (toplayici/kurasyon.json) birleştirir ve site/veri.json dosyasını yazar.
 
 Kaynaklar:
-  * Anthropic eklenti dizini (Claude Code'un kendi kullandığı herkese açık API)
+  * Anthropic eklenti dizini (Claude Code'un kendi kullandığı herkese açık API); her eklentinin
+    ayrıntı uç noktasından bileşenler ve veri erişimi (toplayici/.onbellek/ altında önbelleklenir)
   * Claude Code resmî pazar kurulum istatistikleri
   * GitHub GraphQL API (yıldız, son güncelleme, arşiv durumu) — GITHUB_TOKEN gerekir
   * Resmî pazar eklentilerinin .mcp.json / plugin.json dosyaları (ön koşul tespiti)
@@ -38,6 +39,13 @@ ISTATISTIK = ('https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42a
 DIZIN_PAZAR = 'anthropic-plugin-directory'
 RESMI_PAZAR = 'claude-plugins-official'
 UA = {'User-Agent': 'claude-eklenti-atlasi (+https://ai.codesla.com)'}
+ONBELLEK = os.path.join(KOK, 'toplayici', '.onbellek', 'ayrinti.json')
+DETAY_PARCA = 32  # site/detay/NN.json — ayrıntı paneli için tembel yüklenen bileşen listeleri
+BILESEN = {'skill': 'skill', 'mcp_server': 'mcp', 'command': 'cmd', 'agent': 'agent', 'hook': 'hook',
+           'hook_mod': 'hook', 'language_server': 'lsp', 'cli': 'cli'}
+ERISIM = {'stays_inside_claude': 'ic', 'sends_data_to': 'dis', 'runs_on_your_computer': 'yerel'}
+YUZEY = ('claude_code', 'cowork', 'claude_ai', 'claude_desktop')
+UYUM = {'works': 'w', 'partly': 'p', 'does_not_work': 'x'}
 
 
 def log(*a):
@@ -139,6 +147,88 @@ def kurulum_adlari(listeler):
         g[i] = f'{g[i]}-{n}'
         alinan.add(g[i].lower())
     return {a[i]['id']: g[i] for i in range(len(a))}
+
+
+def ayrintilar(L):
+    """Her dizin eklentisinin ayrıntısını (bileşenler + veri erişimi) çeker.
+
+    Sonuçlar güncelleme zamanıyla önbelleğe yazılır; değişmeyen eklentiler yeniden istenmez.
+    Bir istek başarısız olursa önbellekteki eski kayıt kullanılır.
+    """
+    try:
+        onb = json.load(open(ONBELLEK, encoding='utf-8'))
+    except (OSError, ValueError):
+        onb = {}
+    gerek = [x for x in L if (onb.get(x['id']) or {}).get('u') != x.get('updated_time')]
+    log(f'ayrıntı: {len(L) - len(gerek)} önbellekten, {len(gerek)} çekilecek')
+
+    def is_(x):
+        try:
+            j = al_json(f"{DIZIN_API}/{x['id']}", deneme=4, zaman=60)
+        except Exception:  # noqa: BLE001
+            return x['id'], None
+        if not j:
+            return x['id'], None
+        bil = []
+        for c in j.get('components') or []:
+            a = c.get('access') or {}
+            bil.append([BILESEN.get(c.get('type'), c.get('type') or ''), c.get('name') or '',
+                        ERISIM.get(a.get('type'), ''), (a.get('service') or '').strip(),
+                        re.sub(r'\s+', ' ', c.get('description') or '').strip()[:160]])
+        return x['id'], {'u': x.get('updated_time'), 'b': bil}
+
+    hata = 0
+    with cf.ThreadPoolExecutor(16) as ex:
+        for k, v in ex.map(is_, gerek):
+            if v is None:
+                hata += 1
+            else:
+                onb[k] = v
+    if hata:
+        log(f'UYARI: {hata} eklentinin ayrıntısı alınamadı (varsa önbellek kullanıldı)')
+    canli = {x['id'] for x in L}
+    onb = {k: v for k, v in onb.items() if k in canli}
+    os.makedirs(os.path.dirname(ONBELLEK), exist_ok=True)
+    with open(ONBELLEK + '.yeni', 'w', encoding='utf-8') as f:
+        json.dump(onb, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(ONBELLEK + '.yeni', ONBELLEK)
+    return {k: v['b'] for k, v in onb.items()}
+
+
+def dizin_ek_alanlar(x, bil):
+    """Dizin kaydından ve bileşen listesinden filtre alanlarını üretir."""
+    tx = x.get('taxonomy') or {}
+    uy = {c.get('surface'): UYUM.get(c.get('state'), '?') for c in x.get('compatibility') or []}
+    comp = collections.Counter(b[0] for b in bil if b[0])
+    ac = sorted({b[2] for b in bil if b[2]}, key=['ic', 'dis', 'yerel'].index)
+    sv = []
+    for b in bil:
+        if b[2] == 'dis' and b[3] and b[3] not in sv:
+            sv.append(b[3])
+    ik = next((re.search(r'/plugin-icons/([0-9a-f]{16,64})/', i.get('url') or '') for i in
+               (x.get('media') or {}).get('icons') or []), None)
+    links = x.get('links') or {}
+    repo = (x['source']['repository'].get('url') or '').lower().removesuffix('.git').rstrip('/')
+
+    def baglanti(u):
+        u = (u or '').strip()
+        if not u.startswith('https://') or u.lower().removesuffix('.git').rstrip('/') == repo:
+            return None
+        return u
+
+    return {
+        'comp': dict(comp), 'ac': ac, 'sv': sv[:6],
+        'uy': ''.join(uy.get(y, '?') for y in YUZEY),
+        'dep': tx.get('work_department'), 'ob': tx.get('object_acted_on') or [],
+        'ind': tx.get('industry'), 'la': tx.get('life_area'),
+        'lic': x.get('license'), 'ik': ik.group(1) if ik else None,
+        'v': (x.get('release') or {}).get('version'),
+        'vt': x.get('verified_tier') if x.get('verified_tier') in ('anthropic', 'partner') else None,
+        'pub': (x.get('publisher') or {}).get('name'),
+        'hp': baglanti(links.get('homepage')), 'pp': baglanti(links.get('privacy_policy')),
+        'yeni': any((t or {}).get('type') == 'new' for t in x.get('tags') or []),
+        'ek': (x.get('added_time') or '')[:10],
+    }
 
 
 def kurulabilir(x):
@@ -282,12 +372,40 @@ RESMI_KAT = {'development': 'gelistirme', 'productivity': 'gelistirme', 'testing
              'learning': 'egitim', 'automation': 'ajan'}
 
 
+# Kurallar tutmadığında Anthropic'in sınıflandırması (departman → sektör → üzerinde çalıştığı şey)
+DEP_KAT = {'engineering': 'gelistirme', 'marketing': 'pazarlama', 'sales': 'pazarlama', 'finance': 'finans',
+           'legal': 'hukuk', 'design': 'tasarim', 'data': 'veri', 'it-security': 'guvenlik', 'hr': 'is',
+           'operations': 'is', 'product': 'is', 'customer-support': 'is'}
+IND_KAT = {'legal': 'hukuk', 'financial-services': 'finans', 'health-life-sciences': 'bilim',
+           'research-academia': 'bilim', 'education': 'egitim', 'software-saas': 'gelistirme',
+           'retail-ecommerce': 'pazarlama', 'media-entertainment': 'icerik', 'real-estate': 'is', 'insurance': 'finans'}
+OB_KAT = {'code': 'gelistirme', 'apis': 'gelistirme', 'dependencies-packages': 'gelistirme',
+          'pull-requests': 'inceleme', 'files-documents': 'dokuman', 'reference-docs': 'dokuman',
+          'designs-media': 'icerik', 'music-podcasts': 'icerik', 'books': 'icerik', 'tickets-tasks': 'is',
+          'pipelines-jobs': 'devops', 'servers-cloud': 'devops', 'notes-memory': 'bellek',
+          'claude-history': 'bellek', 'ai-models-agents': 'ajan', 'websites': 'tasarim',
+          'contacts-leads': 'pazarlama', 'databases': 'veri', 'finances': 'finans', 'logs-errors': 'izleme',
+          'email-messages': 'entegrasyon', 'events-tickets': 'entegrasyon', 'claude-settings': 'arac',
+          'papers-articles': 'bilim', 'courses-lessons': 'egitim', 'problems-puzzles': 'egitim'}
+LA_KAT = {'learning': 'egitim', 'research': 'bilim', 'money': 'finans', 'writing': 'icerik',
+          'social-media': 'pazarlama', 'music': 'icerik', 'photos-videos': 'icerik', 'work-career': 'is'}
+
+
 def kategori(it, resmi_kat=None):
     t = ' '.join([it.get('n') or '', it.get('en') or '', it.get('_gdesc') or '']).lower()
     for kod, rx in KAT_KURAL:
         if re.search(rx, t):
             return kod
-    return RESMI_KAT.get(resmi_kat or '', 'diger')
+    if resmi_kat in RESMI_KAT:
+        return RESMI_KAT[resmi_kat]
+    if it.get('dep') in DEP_KAT:
+        return DEP_KAT[it['dep']]
+    if it.get('ind') in IND_KAT:
+        return IND_KAT[it['ind']]
+    for o in it.get('ob') or []:
+        if o in OB_KAT:
+            return OB_KAT[o]
+    return LA_KAT.get(it.get('la') or '', 'diger')
 
 
 # ---------------------------------------------------------------- birleştirme
@@ -303,6 +421,8 @@ def topla(onceki):
     adlar = kurulum_adlari(L)
     L = [x for x in L if kurulabilir(x)]
     log(f'dizin: {len(L)} kurulabilir eklenti')
+    log('dizin ayrıntıları (bileşenler, veri erişimi) alınıyor…')
+    AY = ayrintilar(L)
 
     log('resmî istatistik alınıyor…')
     ST = al_json(ISTATISTIK)
@@ -346,7 +466,8 @@ def topla(onceki):
             'u': (x.get('updated_time') or '')[:10],
             'rv': ((x.get('checks') or {}).get('review') or {}).get('by', {}).get('type') or '',
             'en': x.get('summary') or x.get('description'), 'cmd': [f'claude plugin install {pid}'],
-            'arsiv': bool(g.get('archived')), '_gdesc': g.get('desc')}
+            'arsiv': bool(g.get('archived')), '_gdesc': g.get('desc'), '_det': AY.get(x['id']) or [],
+            **dizin_ek_alanlar(x, AY.get(x['id']) or [])}
 
     # --- resmî pazar
     for pk, v in ST['plugins'].items():
@@ -375,6 +496,8 @@ def topla(onceki):
                     hedef.update(ek)
                 continue
             hedef['src'].append('resmi')
+            if not any(ek['comp'].values()) and hedef.get('comp'):
+                ek['comp'] = hedef['comp']
             hedef.update(ek)
             hedef['alt'] = [resmi_cmd]
             continue
@@ -416,9 +539,12 @@ def topla(onceki):
 
     # --- sadeleştir
     TUT = ['id', 'pid', 'n', 't', 'src', 'r', 'rp', 's', 'sh', 'ins', 'u', 'rv', 'c', 'tr', 'en', 'ne', 'ne_en',
-           'uyari', 'uyari_en', 'comp', 'req', 'tok', 'cmd', 'alt', 'pre', 'o', 'arsiv', 'us', 'uss']
-    son = []
+           'uyari', 'uyari_en', 'comp', 'req', 'tok', 'cmd', 'alt', 'pre', 'o', 'arsiv', 'us', 'uss',
+           'ac', 'sv', 'uy', 'dep', 'ob', 'ind', 'la', 'lic', 'ik', 'v', 'vt', 'pub', 'hp', 'pp', 'yeni', 'ek']
+    son, detay = [], {}
     for it in out:
+        if it.get('_det'):
+            detay[it['id']] = it['_det']
         if it.get('en') and len(it['en']) > 320:
             it['en'] = it['en'][:317].rstrip() + '…'
         if it.get('comp'):
@@ -440,7 +566,24 @@ def topla(onceki):
             'istatistik_tarihi': (ST.get('installs_generated_at') or ST.get('generated_at') or '')[:10] or None,
             'sayi': sayi}
     log('öğe:', len(son), sayi)
-    return {'meta': meta, 'items': son}
+    return {'meta': meta, 'items': son}, detay
+
+
+def parca_no(kimlik):
+    """Sitedeki JavaScript ile aynı: karakter kodları toplamı mod DETAY_PARCA."""
+    return sum(ord(c) for c in kimlik) % DETAY_PARCA
+
+
+def detay_yaz(detay, klasor):
+    parcalar = [{} for _ in range(DETAY_PARCA)]
+    for k, v in detay.items():
+        parcalar[parca_no(k)][k] = v
+    os.makedirs(klasor, exist_ok=True)
+    for i, p in enumerate(parcalar):
+        yol = os.path.join(klasor, f'{i:02d}.json')
+        with open(yol + '.yeni', 'w', encoding='utf-8') as f:
+            json.dump(p, f, ensure_ascii=False, separators=(',', ':'))
+        os.replace(yol + '.yeni', yol)
 
 
 def main():
@@ -453,7 +596,7 @@ def main():
             onceki = json.load(open(a.cikti, encoding='utf-8'))
         except ValueError:
             onceki = None
-    veri = topla(onceki)
+    veri, detay = topla(onceki)
     if onceki and len(veri['items']) < 0.8 * len(onceki.get('items', [])):
         raise SystemExit(f"öğe sayısı çok düştü ({len(onceki['items'])} → {len(veri['items'])}); veri yazılmadı")
     gecici = a.cikti + '.yeni'
@@ -461,6 +604,8 @@ def main():
         json.dump(veri, f, ensure_ascii=False, separators=(',', ':'))
     os.replace(gecici, a.cikti)
     log('yazıldı:', a.cikti, os.path.getsize(a.cikti), 'bayt')
+    detay_yaz(detay, os.path.join(os.path.dirname(a.cikti), 'detay'))
+    log('ayrıntı parçaları yazıldı:', len(detay), 'öğe')
 
 
 if __name__ == '__main__':

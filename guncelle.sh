@@ -10,7 +10,7 @@ if [ "${1:-}" != "--yalnizca-yayinla" ]; then
   GITHUB_TOKEN="$(gh auth token)" python3 -I toplayici/topla.py
 fi
 
-git add -A site toplayici README.md guncelle.sh .gitignore
+git add -A site toplayici docs README.md guncelle.sh .gitignore
 if git diff --cached --quiet; then
   echo "Kaydedilecek değişiklik yok."
 else

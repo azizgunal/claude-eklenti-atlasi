@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Eklenti Atlası — Claude Code eklentileri, skill'ler ve MCP sunucuları</title>
-<meta name="description" content="Claude Code için binlerce eklenti, skill paketi ve MCP sunucusu: GitHub yıldızları ve resmî kurulum sayılarıyla sıralandı, düzenli olarak güncellenir. Seçin, kurulum talimatını kendi Claude'unuza verin.">
+<meta name="description" content="Claude Code için binlerce eklenti, skill paketi ve MCP sunucusu: bileşen, veri erişimi, kurulum gereksinimi ve uyumluluğa göre filtreleyin; GitHub yıldızları ve resmî kurulum sayılarıyla sıralandı, düzenli olarak güncellenir. Seçin, kurulum talimatını Claude'a verin.">
 <link rel="canonical" href="https://ai.codesla.com/">
 <link rel="alternate" hreflang="tr" href="https://ai.codesla.com/?lang=tr">
 <link rel="alternate" hreflang="en" href="https://ai.codesla.com/?lang=en">
@@ -13,216 +13,529 @@
 <meta property="og:url" content="https://ai.codesla.com/">
 <meta property="og:title" content="Claude Eklenti Atlası · Claude Plugin Atlas">
 <meta property="og:description" content="Claude Code eklentileri, skill'ler ve MCP sunucuları — düzenli olarak güncellenir. Plugins, skills and MCP servers for Claude Code, regularly updated.">
-<meta name="theme-color" content="#c4552f">
+<meta name="theme-color" content="#1d4a35">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Tema ilk boyamadan önce uygulanır (yanıp sönmeyi önler) */
+(function(){ try { var t = localStorage.getItem('atlas-tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
 <style>
-:root{
-  --bg:#f5f2ea; --panel:#fffdf8; --ink:#1f1d1a; --ink2:#5d574e; --ink3:#8c857a;
-  --line:#e3ddd0; --line2:#d3cbbb; --accent:#c4552f; --accent-soft:#f6e3d9;
-  --ok:#2f7a4f; --ok-soft:#e1f0e6; --warn:#9a6a00; --warn-soft:#fbf0d2;
-  --bad:#a63b2f; --bad-soft:#f8e0dc; --info:#2d5f8a; --info-soft:#e1ebf4;
-  --violet:#6a4a9c; --violet-soft:#ece5f6;
-  --shadow:0 1px 2px rgba(40,30,10,.06),0 4px 16px rgba(40,30,10,.05);
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root{
-  --bg:#181715; --panel:#211f1c; --ink:#ede8df; --ink2:#b5ad9f; --ink3:#857d70;
-  --line:#34302a; --line2:#463f36; --accent:#e27a52; --accent-soft:#3a2519;
-  --ok:#6cc08f; --ok-soft:#1d3226; --warn:#e0b44a; --warn-soft:#352b12;
-  --bad:#ec8a7c; --bad-soft:#3b1e1a; --info:#8db8e0; --info-soft:#1c2a38;
-  --violet:#b9a0e3; --violet-soft:#2b2238;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
-}}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-code{font-family:var(--mono);font-size:.92em}
-.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
-header.top{padding:26px 0 18px;border-bottom:1px solid var(--line)}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
-.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.eyebrow a{color:inherit}
-.lang{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--panel)}
-.lang button{border:0;background:none;color:var(--ink2);font:600 12.5px var(--sans);padding:6px 11px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-h1{font:600 46px/1.05 var(--serif);margin:6px 0 10px;letter-spacing:-.01em}
-.lede{max-width:840px;color:var(--ink2);font-size:16.5px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px 0 6px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.stat b{display:block;font:600 26px/1.1 var(--serif)}
-.stat span{color:var(--ink3);font-size:12.5px}
-.sources{color:var(--ink3);font-size:12.5px;margin:12px 0 0}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-details.guide{margin:22px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-details.guide>summary{cursor:pointer;padding:16px 20px;font:600 17px var(--serif);list-style:none;display:flex;align-items:center;gap:10px}
-details.guide>summary::-webkit-details-marker{display:none}
-details.guide>summary::before{content:"▸";color:var(--accent);transition:transform .15s}
-details.guide[open]>summary::before{transform:rotate(90deg)}
-details.guide>summary small{font:400 13px var(--sans);color:var(--ink3)}
-.guide-body{padding:0 20px 20px}
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.type{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
-.type h4{margin:0 0 4px;font:600 14.5px var(--sans)}
-.type p{margin:0;color:var(--ink2);font-size:13.5px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.step{border-left:3px solid var(--accent);padding:4px 0 4px 12px}
-.step b{display:block;font-size:14px}
-.step span{color:var(--ink2);font-size:13.5px}
-.alerts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.alert{border-radius:10px;padding:12px 14px;font-size:13.5px}
-.alert b{display:block;margin-bottom:2px}
+:root{
+  color-scheme:light;
+  --shell:#1d4a35; --shell2:#245a41; --shell-ink:#f0f6f1; --shell-ink2:#bcd3c3; --shell-line:#2f644a;
+  --bg:#f3f6f0; --rail:#ecf0e8; --panel:#ffffff; --sunk:#f6f8f4;
+  --ink:#152019; --ink2:#46534a; --ink3:#5f6b63;
+  --line:#dbe2d7; --line2:#c4cdbf;
+  --act:#c13e27; --act-h:#a8331f; --act-ink:#ffffff; --act-soft:#fbe5df;
+  --sel:#d99a0b; --sel-soft:#fdf4dc;
+  --ok:#24713f; --ok-soft:#e1f0e5;
+  --warn:#7f5600; --warn-soft:#faefcf;
+  --info:#1f5c9e; --info-soft:#e1ecf8;
+  --plum:#723a87; --plum-soft:#f1e5f5;
+  --bad:#a8352a; --bad-soft:#f8e1dd;
+  --slate:#3f5160; --slate-soft:#e4eaef;
+  --focus:#1f5c9e;
+  --scrim:rgba(14,26,19,.42);
+  --sans:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --shell:#0e2118; --shell2:#14301f; --shell-ink:#e4efe7; --shell-ink2:#9fbaa8; --shell-line:#22402f;
+  --bg:#101512; --rail:#131a15; --panel:#18201b; --sunk:#141b16;
+  --ink:#e5ebe5; --ink2:#b3beb5; --ink3:#929e95;
+  --line:#26312a; --line2:#36443b;
+  --act:#e8674e; --act-h:#f07d66; --act-ink:#1a0d09; --act-soft:#3a1d16;
+  --sel:#e6b545; --sel-soft:#33290f;
+  --ok:#72c48f; --ok-soft:#183223;
+  --warn:#e6c25e; --warn-soft:#352b11;
+  --info:#86b6ea; --info-soft:#18283a;
+  --plum:#cb9fdc; --plum-soft:#2c1f33;
+  --bad:#f0927f; --bad-soft:#3a1d18;
+  --slate:#a9bccb; --slate-soft:#1f2a33;
+  --focus:#86b6ea; --scrim:rgba(0,0,0,.6);
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --shell:#0e2118; --shell2:#14301f; --shell-ink:#e4efe7; --shell-ink2:#9fbaa8; --shell-line:#22402f;
+  --bg:#101512; --rail:#131a15; --panel:#18201b; --sunk:#141b16;
+  --ink:#e5ebe5; --ink2:#b3beb5; --ink3:#929e95;
+  --line:#26312a; --line2:#36443b;
+  --act:#e8674e; --act-h:#f07d66; --act-ink:#1a0d09; --act-soft:#3a1d16;
+  --sel:#e6b545; --sel-soft:#33290f;
+  --ok:#72c48f; --ok-soft:#183223;
+  --warn:#e6c25e; --warn-soft:#352b11;
+  --info:#86b6ea; --info-soft:#18283a;
+  --plum:#cb9fdc; --plum-soft:#2c1f33;
+  --bad:#f0927f; --bad-soft:#3a1d18;
+  --slate:#a9bccb; --slate-soft:#1f2a33;
+  --focus:#86b6ea; --scrim:rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--sans);font-stretch:100%;-webkit-font-smoothing:antialiased}
+::selection{background:var(--sel-soft);color:var(--ink)}
+a{color:var(--info);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+code,pre{font-family:var(--mono)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.ico.lg{width:20px;height:20px}
+.num{font-variant-numeric:tabular-nums}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+
+/* ---------------------------------------------------------- üst çubuk */
+.top{position:sticky;top:0;z-index:50;height:56px;background:var(--shell);color:var(--shell-ink);border-bottom:1px solid var(--shell-line)}
+.top-in{height:100%;max-width:1600px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:none;width:244px}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--shell2);display:grid;place-items:center;color:#bfe3c9;flex:none}
+.brand h1{margin:0;font:700 17px/1.05 var(--sans);font-stretch:78%;letter-spacing:.005em;white-space:nowrap}
+.brand small{display:block;font:500 11.5px/1.2 var(--sans);color:var(--shell-ink2);font-stretch:100%}
+.brand small a{color:inherit;text-decoration:none}
+.brand small a:hover{text-decoration:underline}
+.search{flex:1;min-width:0;max-width:720px;position:relative}
+.search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--shell-ink2);pointer-events:none}
+.search input{width:100%;height:38px;border-radius:9px;border:1px solid var(--shell-line);background:var(--shell2);color:var(--shell-ink);padding:0 44px 0 38px;outline:none}
+.search input::placeholder{color:var(--shell-ink2);opacity:1}
+.search input:focus{background:var(--panel);color:var(--ink);border-color:var(--panel)}
+.search input:focus::placeholder{color:var(--ink3)}
+.search input:focus + kbd,.search:focus-within .ico{color:var(--ink3)}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:600 11px/1 var(--mono);color:var(--shell-ink2);border:1px solid var(--shell-line);border-radius:5px;padding:3px 6px;pointer-events:none}
+.search input:focus ~ kbd{display:none}
+.top-r{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.tbtn{height:34px;display:inline-flex;align-items:center;gap:7px;padding:0 11px;border-radius:8px;border:1px solid var(--shell-line);background:transparent;color:var(--shell-ink);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
+.tbtn:hover{background:var(--shell2)}
+.tbtn.icon{width:34px;padding:0;justify-content:center}
+.datechip{font:500 12px/1.2 var(--sans);color:var(--shell-ink2);white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--shell-line);border-radius:8px;overflow:hidden;height:34px}
+.seg button{border:0;background:none;color:var(--shell-ink2);font-weight:650;font-size:12.5px;padding:0 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--shell-ink);color:var(--shell)}
+.tbtn.picks{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+.tbtn.picks:hover{background:var(--act-h)}
+.tbtn.picks .n{background:rgba(0,0,0,.2);border-radius:6px;padding:1px 6px;font-variant-numeric:tabular-nums}
+
+/* ---------------------------------------------------------- yerleşim */
+.layout{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:264px minmax(0,1fr)}
+.rail{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;background:var(--rail);border-right:1px solid var(--line);padding:14px 12px 120px}
+.main{min-width:0;padding:20px 26px 150px}
+
+/* ---------------------------------------------------------- sol menü */
+.rail h2{margin:16px 6px 6px;font:700 11.5px/1.2 var(--sans);font-stretch:85%;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)}
+.rail h2:first-child{margin-top:2px}
+.views{display:flex;flex-direction:column;gap:2px}
+.view{display:flex;align-items:center;gap:9px;width:100%;border:1px solid transparent;background:none;border-radius:8px;padding:7px 8px;cursor:pointer;color:var(--ink2);font-weight:550;text-align:left;min-height:36px}
+.view:hover{background:var(--panel);color:var(--ink)}
+.view[aria-current=page]{background:var(--panel);border-color:var(--line2);color:var(--ink);font-weight:700}
+.view .ico{color:var(--ink3)}
+.view[aria-current=page] .ico{color:var(--ok)}
+.view .c{margin-left:auto;font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;font-weight:500}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px}
+.qbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;min-height:32px}
+.qbtn:hover{border-color:var(--ink3);color:var(--ink)}
+.qbtn[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.qbtn .ico{display:none;width:14px;height:14px}
+.qbtn[aria-pressed=true] .ico{display:inline}
+.facet{border-top:1px solid var(--line);padding:2px 0}
+.facet>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 6px;font:700 13.5px/1.2 var(--sans);font-stretch:88%;letter-spacing:.01em;border-radius:6px}
+.facet>summary::-webkit-details-marker{display:none}
+.facet>summary .chev{color:var(--ink3);transition:transform .15s}
+.facet[open]>summary .chev{transform:rotate(90deg)}
+.facet>summary .on{margin-left:auto;font:700 11px/1 var(--sans);background:var(--ok);color:var(--panel);border-radius:999px;padding:3px 7px}
+.facet>summary:hover{background:var(--panel)}
+.fbody{padding:0 2px 10px}
+.fhint{margin:0 6px 6px;font-size:12px;color:var(--ink3)}
+.fsearch{width:calc(100% - 8px);margin:0 4px 6px;height:32px;border:1px solid var(--line2);border-radius:7px;background:var(--panel);padding:0 9px;font-size:13px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--ink)}
+.opt:hover{background:var(--panel)}
+.opt input{margin:2px 0 0;width:16px;height:16px;accent-color:var(--ok);flex:none;cursor:pointer}
+.opt .t{flex:1;min-width:0}
+.opt .t small{display:block;color:var(--ink3);font-size:11.5px;line-height:1.35;margin-top:1px}
+.opt .n{color:var(--ink3);font-size:12px;font-variant-numeric:tabular-nums}
+.opt.zero{color:var(--ink3)}
+.fmore,.flink{border:0;background:none;color:var(--info);font-weight:600;font-size:12.5px;cursor:pointer;padding:5px 6px;border-radius:5px}
+.fmore:hover,.flink:hover{text-decoration:underline}
+.adv{width:100%;display:flex;align-items:center;gap:8px;margin:14px 0 4px;border:1px dashed var(--line2);background:transparent;border-radius:8px;padding:9px 10px;cursor:pointer;font-weight:650;font-size:13px;color:var(--ink2)}
+.adv:hover{border-color:var(--ink3);color:var(--ink)}
+.rail-foot{display:none}
+
+/* ---------------------------------------------------------- sonuç başlığı */
+.rhead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.rhead h2{margin:0;font:750 27px/1.1 var(--sans);font-stretch:80%;letter-spacing:-.005em}
+.rhead .cnt{font:600 14px/1.2 var(--sans);color:var(--ink2);padding-bottom:3px;font-variant-numeric:tabular-nums}
+.rnote{margin:6px 0 0;color:var(--ink2);max-width:78ch;font-size:13.5px}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:4px 6px 4px 10px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;min-height:30px}
+.chip span{color:var(--ink3);font-weight:500}
+.chip .ico{width:14px;height:14px;color:var(--ink3)}
+.chip:hover{border-color:var(--bad)}
+.chip:hover .ico{color:var(--bad)}
+.chip.clear{border-style:dashed;padding:4px 10px;color:var(--ink2)}
+.sortbox{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);margin-left:auto}
+select{height:34px;border:1px solid var(--line2);border-radius:8px;background-color:var(--panel);padding:0 30px 0 10px;font-size:13px;font-weight:600;color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink3) 50%),linear-gradient(135deg,var(--ink3) 50%,transparent 50%);background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.vtog{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;height:34px;background:var(--panel)}
+.vtog button{border:0;background:none;padding:0 10px;display:inline-flex;align-items:center;gap:6px;color:var(--ink3);cursor:pointer;font-weight:600;font-size:12.5px}
+.vtog button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.btn.fbtn{display:none}
+
+/* ---------------------------------------------------------- tanıtım şeridi */
+.intro{display:flex;gap:14px;align-items:flex-start;margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.intro>.ico{color:var(--ok);margin-top:2px}
+.intro p{margin:0;max-width:92ch;font-size:13.5px;color:var(--ink2)}
+.intro p b{color:var(--ink)}
+.intro .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.intro .x{margin-left:auto;flex:none}
+
+/* ---------------------------------------------------------- düğmeler */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:8px;font-weight:650;font-size:13px;padding:0 13px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink3);text-decoration:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+.btn.primary:hover{background:var(--act-h);border-color:var(--act-h)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.ghost:hover{background:var(--sunk);color:var(--ink)}
+.btn.icon{width:34px;padding:0}
+.btn.sm{min-height:30px;font-size:12.5px;padding:0 10px}
+.btn.icon.sm{width:30px;padding:0}
+
+/* ---------------------------------------------------------- kartlar */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(318px,100%),1fr));gap:12px;padding:16px 0 10px}
+.card{min-width:0;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .12s}
+.card:hover{border-color:var(--line2)}
+.card.sel{border-color:var(--sel);box-shadow:0 0 0 1px var(--sel);background:var(--panel)}
+.card.sel .strip{border-color:color-mix(in srgb,var(--sel) 55%,var(--line))}
+.chead{display:flex;gap:10px;align-items:flex-start}
+.pick{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:8px 0 0;border:1.5px solid var(--line2);border-radius:5px;background:var(--panel);display:grid;place-items:center;cursor:pointer}
+.pick:hover{border-color:var(--act)}
+.pick:checked{background:var(--act);border-color:var(--act)}
+.pick:checked::after{content:"";width:10px;height:5px;border:2px solid var(--act-ink);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.av{flex:none;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font:750 16px/1 var(--sans);font-stretch:85%;overflow:hidden;background:var(--slate-soft);color:var(--slate)}
+.av img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.av.c0{background:var(--ok-soft);color:var(--ok)} .av.c1{background:var(--sel-soft);color:var(--warn)} .av.c2{background:var(--info-soft);color:var(--info)}
+.av.c3{background:var(--plum-soft);color:var(--plum)} .av.c4{background:var(--act-soft);color:var(--act)} .av.c5{background:var(--slate-soft);color:var(--slate)}
+.ttl{flex:1;min-width:0}
+.nm{display:block;width:100%;text-align:left;border:0;background:none;padding:0;margin:0;font:650 15px/1.25 var(--sans);color:var(--ink);cursor:pointer;word-break:break-word}
+.nm:hover{color:var(--info);text-decoration:underline;text-underline-offset:3px}
+.repo{display:block;font:12px/1.4 var(--mono);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.rank{flex:none;font:700 13px/1 var(--sans);font-stretch:80%;color:var(--ink3);padding-top:3px;font-variant-numeric:tabular-nums}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.b{display:inline-flex;align-items:center;gap:4px;font:700 10.5px/1 var(--sans);font-stretch:88%;text-transform:uppercase;letter-spacing:.05em;padding:4px 6px;border-radius:5px;background:var(--sunk);color:var(--ink2);border:1px solid var(--line)}
+.b .ico{width:12px;height:12px}
+.b.anth{background:var(--act-soft);color:var(--act);border-color:transparent}
+.b.part{background:var(--info-soft);color:var(--info);border-color:transparent}
+.b.off{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.b.none{color:var(--ink3)}
+.b.feat{background:var(--sel-soft);color:var(--warn);border-color:transparent}
+.b.new{background:var(--plum-soft);color:var(--plum);border-color:transparent}
+.b.arch{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.desc{margin:0;font-size:13px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.desc.alt{color:var(--ink2)}
+.lt{font:700 10px/1 var(--sans);color:var(--ink3);border:1px solid var(--line2);padding:2px 4px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.use{margin:0;font-size:13px;color:var(--ink2)}
+.use b{color:var(--ink);font-weight:650}
+.warnline{display:flex;gap:7px;align-items:flex-start;font-size:13px;color:var(--warn);background:var(--warn-soft);border-radius:7px;padding:7px 9px}
+.warnline .ico{margin-top:2px}
+
+/* imza: kurulum şeridi */
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:auto}
+.cell{background:var(--sunk);padding:6px 8px 7px;min-width:0}
+.cell .k{display:block;font:700 10px/1.1 var(--sans);font-stretch:85%;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:3px}
+.cell .v{display:flex;align-items:center;gap:5px;font:600 12.5px/1.25 var(--sans);font-stretch:90%;color:var(--ink);white-space:nowrap;overflow:hidden}
+.cell .v>span{overflow:hidden;text-overflow:ellipsis}
+.cell .v .ico{width:14px;height:14px}
+.cell.ok .v{color:var(--ok)} .cell.out .v{color:var(--info)} .cell.loc .v{color:var(--plum)} .cell.req .v{color:var(--warn)} .cell.unk .v{color:var(--ink3);font-weight:500}
+.zones{display:flex;gap:3px;align-items:center;height:16px}
+.zones i{display:block;width:11px;height:13px;border-radius:2px;border:1.5px solid var(--ok)}
+.zones i.w{background:var(--ok)}
+.zones i.p{background:linear-gradient(to top,var(--ok) 50%,transparent 50%)}
+.zones i.x{border-color:var(--line2)}
+.zones i.u{border-color:var(--line2);border-style:dashed}
+.cfoot{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--ink2);padding-top:2px}
+.cfoot .m{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cfoot .m b{color:var(--ink);font-weight:650}
+.cfoot .m .ico{width:14px;height:14px;color:var(--ink3)}
+.cfoot .sp{margin-left:auto;display:flex;gap:4px}
+
+/* liste görünümü */
+.tablewrap{padding:16px 0 10px}
+@media (max-width:1280px){.tablewrap{overflow-x:auto}.lst th{position:static}}
+table.lst{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.lst th{position:sticky;top:56px;z-index:2;background:var(--sunk);text-align:left;font:700 11px/1.2 var(--sans);font-stretch:85%;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.lst th:first-child{border-top-left-radius:10px} .lst th:last-child{border-top-right-radius:10px}
+.lst th button{border:0;background:none;padding:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.lst th button:hover{color:var(--ink)}
+.lst th[aria-sort] button{color:var(--ink)}
+.lst th[aria-sort] .ico{transform:rotate(90deg);width:12px;height:12px}
+.lst td{padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.lst tr:last-child td{border-bottom:0}
+.lst tbody tr{cursor:pointer}
+.lst tbody tr:hover td{background:var(--sunk)}
+.lst tr.sel td{background:var(--sel-soft)}
+.lst .pick{margin:0}
+.lst .nm{font-size:13.5px}
+.lst .repo{max-width:210px}
+.lst .b{white-space:nowrap}
+.lst td:nth-child(2){max-width:230px}
+.lst .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lst th.r button{margin-left:auto}
+.lst .tag{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.lst .tag .ico{width:14px;height:14px}
+.lst .tag.ok{color:var(--ok)} .lst .tag.out{color:var(--info)} .lst .tag.loc{color:var(--plum)} .lst .tag.req{color:var(--warn)} .lst .tag.unk{color:var(--ink3);font-weight:500}
+
+.more{display:flex;justify-content:center;padding:14px 0}
+.empty{grid-column:1/-1;text-align:center;padding:56px 16px;border:1px dashed var(--line2);border-radius:12px;margin-top:16px;background:var(--panel)}
+.empty h3{margin:0 0 6px;font:700 19px/1.2 var(--sans);font-stretch:85%}
+.empty p{margin:0 0 14px;color:var(--ink2)}
+.empty .chips{justify-content:center}
+.loading{padding:80px 0;text-align:center;color:var(--ink3)}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px}
+.foot p{margin:4px 0;max-width:110ch}
+
+/* ---------------------------------------------------------- alt seçim paneli */
+.dock{position:fixed;left:50%;bottom:16px;z-index:40;transform:translate(-50%,160%);transition:transform .22s cubic-bezier(.2,.8,.2,1);background:var(--shell);color:var(--shell-ink);border:1px solid var(--shell-line);border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;width:min(760px,calc(100vw - 24px))}
+.dock.show{transform:translate(-50%,0)}
+.dock .cnt{font:700 15px/1.2 var(--sans);font-stretch:85%;white-space:nowrap}
+.dock .sub{font-size:12.5px;color:var(--shell-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.dock .btn{background:transparent;color:var(--shell-ink);border-color:var(--shell-line)}
+.dock .btn:hover{background:var(--shell2)}
+.dock .btn.primary{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+.dock .btn.primary:hover{background:var(--act-h)}
+
+/* ---------------------------------------------------------- panel, çekmece, pencere */
+.scrim{position:fixed;inset:0;z-index:60;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .18s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(580px,100vw);background:var(--panel);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s;display:flex;flex-direction:column;visibility:hidden}
+.drawer.show{transform:none;visibility:visible;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.dhead{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 14px;border-bottom:1px solid var(--line)}
+.dhead .av{width:44px;height:44px;font-size:19px}
+.dhead h2{margin:0;font:750 22px/1.15 var(--sans);font-stretch:82%;word-break:break-word}
+.dhead .repo{font-size:12.5px;white-space:normal;word-break:break-all}
+.dbody{flex:1;overflow:auto;padding:16px 18px 40px}
+.dbody section{margin:0 0 22px}
+.dbody h3{margin:0 0 9px;font:700 12px/1.2 var(--sans);font-stretch:85%;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)}
+.dbody p{margin:0 0 8px;font-size:14px;max-width:70ch}
+.dbody .desc.alt{display:block;-webkit-line-clamp:unset;font-size:13.5px}
+.dbody .badges{margin:0 0 14px}
+.dfoot{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:var(--sunk)}
+.bigstrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bigstrip .cell{padding:10px 12px}
+.bigstrip .cell .v{white-space:normal;font-size:14px;align-items:flex-start}
+.bigstrip .cell .v .ico{margin-top:2px}
+.bigstrip .cell small{display:block;color:var(--ink2);font-size:12px;margin-top:4px;font-weight:400}
+.ztable{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.ztable td{padding:6px 0;border-bottom:1px solid var(--line)}
+.ztable td:last-child{text-align:right;font-weight:600}
+.ztable .w{color:var(--ok)} .ztable .p{color:var(--warn)} .ztable .x{color:var(--bad)} .ztable .u{color:var(--ink3);font-weight:500}
+.cmdrow{display:flex;gap:8px;align-items:center;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:5px 5px 5px 10px;margin:0 0 6px}
+.cmdrow code{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:auto}
+.cmdrow .lbl{font:700 10px/1 var(--sans);font-stretch:85%;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);flex:none;min-width:58px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:13.5px;margin:0}
+.kv dt{color:var(--ink3)}
+.kv dd{margin:0;font-variant-numeric:tabular-nums;word-break:break-word}
+.cgrp{margin:0 0 14px}
+.cgrp h4{margin:0 0 4px;font:700 13.5px/1.2 var(--sans);display:flex;gap:6px;align-items:center}
+.cgrp h4 .n{color:var(--ink3);font-weight:500;font-variant-numeric:tabular-nums}
+.citem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.citem b{font-family:var(--mono);font-size:12.5px;font-weight:600;word-break:break-all}
+.citem small{grid-column:1/-1;color:var(--ink2);font-size:12.5px}
+.citem .acc{font-size:12px;font-weight:600;white-space:nowrap}
+.acc.ic{color:var(--ok)} .acc.dis{color:var(--info)} .acc.yerel{color:var(--plum)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.src{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:12px}
+.skel{height:13px;border-radius:4px;background:var(--line);margin:9px 0;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.45}to{opacity:1}}
+
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;background:var(--scrim)}
+.modal.show{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:900px;width:100%;padding:22px 24px}
+.sheet h2{font:750 25px/1.15 var(--sans);font-stretch:82%;margin:0 0 6px}
+.sheet .lede{margin:0;color:var(--ink2);font-size:14px;max-width:80ch}
+.sheet h4{margin:20px 0 8px;font:700 12px/1.2 var(--sans);font-stretch:85%;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)}
+.sheet pre{background:var(--sunk);border:1px solid var(--line);border-radius:9px;padding:12px 14px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin:0;max-height:380px;overflow:auto}
+.sheet pre:empty{display:none}
+.sel-list{display:flex;flex-direction:column;gap:5px;max-height:240px;overflow:auto}
+.sel-row{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:4px 4px 4px 10px;border:1px solid var(--line);border-radius:8px}
+.sel-row .nm2{font-weight:650}
+.sel-row .k{color:var(--ink3);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.otabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 10px}
+.otab{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;font-weight:650;font-size:13px;padding:7px 13px;cursor:pointer}
+.otab[aria-selected=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.ohint{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:8px 14px;border-radius:8px;font-size:13.5px;font-weight:600;z-index:90;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* rehber */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.type{display:flex;gap:10px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:var(--sunk)}
+.type>.ico{color:var(--ok);margin-top:2px}
+.type h5{margin:0 0 3px;font:700 14px/1.2 var(--sans)}
+.type p{margin:0;color:var(--ink2);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step{border:1px solid var(--line);border-radius:9px;padding:11px 12px}
+.step b{display:block;font-size:14px;margin-bottom:3px}
+.step span{color:var(--ink2);font-size:13px}
+.alerts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.alert{border-radius:9px;padding:11px 12px;font-size:13px}
+.alert b{display:block;margin-bottom:3px}
 .alert.warn{background:var(--warn-soft)} .alert.warn b{color:var(--warn)}
 .alert.info{background:var(--info-soft)} .alert.info b{color:var(--info)}
 .alert.bad{background:var(--bad-soft)} .alert.bad b{color:var(--bad)}
-.guide h3{margin:20px 0 10px;color:var(--ink2);text-transform:uppercase;letter-spacing:.08em;font:600 12px var(--sans)}
 
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:22px}
-.tabs{display:flex;gap:4px;padding-top:10px;overflow-x:auto}
-.tab{border:0;background:none;color:var(--ink2);font:600 14px var(--sans);padding:10px 14px;border-radius:9px 9px 0 0;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
-.tab .n{font-weight:500;color:var(--ink3);margin-left:6px;font-size:12.5px}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0}
-.search{flex:1 1 280px;position:relative}
-.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);font:14.5px var(--sans)}
-.search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-52%);color:var(--ink3);font-size:18px}
-select{padding:9px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);font:14px var(--sans)}
-.toggle{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2);padding:8px 10px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);cursor:pointer;user-select:none}
-.toggle input{accent-color:var(--accent);margin:0}
-.toggle[hidden]{display:none}
-.tabnote{color:var(--ink3);font-size:13px;padding:0 0 10px}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px;padding:18px 0 40px}
-.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow);transition:border-color .12s,box-shadow .12s}
-.card.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow)}
-.card .head{display:flex;gap:12px;align-items:flex-start}
-.pick{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--accent);cursor:pointer}
-.title{flex:1;min-width:0}
-.title h3{margin:0;font:600 17px/1.25 var(--sans);word-break:break-word}
-.title .repo{font:12.5px var(--mono);color:var(--ink3);word-break:break-all}
-.rank{flex:none;font:600 13px var(--serif);color:var(--ink3)}
-.badges{display:flex;flex-wrap:wrap;gap:5px}
-.b{display:inline-flex;align-items:center;gap:4px;font:600 11.5px/1 var(--sans);padding:4px 7px;border-radius:6px;background:var(--bg);color:var(--ink2);border:1px solid var(--line)}
-.b.anth{background:var(--accent-soft);color:var(--accent);border-color:transparent}
-.b.part{background:var(--info-soft);color:var(--info);border-color:transparent}
-.b.none{color:var(--ink3)}
-.b.feat{background:var(--violet-soft);color:var(--violet);border-color:transparent}
-.b.off{background:var(--bad-soft);color:var(--bad);border-color:transparent}
-.metrics{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2)}
-.metrics .m b{color:var(--ink);font-weight:650}
-.metrics .m small{color:var(--ink3)}
-.desc{margin:0;font-size:14.2px;color:var(--ink)}
-.desc.alt{color:var(--ink2);font-style:italic}
-.desc .lang-tag{font:600 10.5px var(--sans);font-style:normal;color:var(--ink3);border:1px solid var(--line2);padding:1px 4px;border-radius:4px;margin-right:6px;vertical-align:1px}
-.use{margin:0;font-size:13.3px;color:var(--ink2)}
-.use b{color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.c{font:12px/1 var(--sans);padding:4px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink2)}
-.c.req-node,.c.req-uv,.c.req-docker,.c.req-bin{background:var(--warn-soft);color:var(--warn);border-color:transparent;font-weight:600}
-.c.req-remote,.c.req-key{background:var(--info-soft);color:var(--info);border-color:transparent}
-.c.req-key{font-weight:600}
-.c.tok{background:transparent}
-.note{font-size:12.8px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:7px 9px}
-.cmd{display:flex;gap:6px;align-items:center;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
-.cmd code{flex:1;min-width:0;font:12px/1.4 var(--mono);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmd button,.mini{flex:none;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:7px;font:600 11.5px var(--sans);padding:5px 8px;cursor:pointer}
-.cmd button:hover,.mini:hover{color:var(--ink);border-color:var(--ink3)}
-.more{display:flex;justify-content:center;padding:0 0 120px}
-.btn{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:10px;font:600 14px var(--sans);padding:10px 18px;cursor:pointer}
-.btn:hover{border-color:var(--ink3)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{filter:brightness(1.07)}
-.empty{grid-column:1/-1;text-align:center;color:var(--ink3);padding:60px 0}
-
-.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);transition:transform .2s;z-index:40;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
-.dock.show{transform:translateX(-50%) translateY(0)}
-.dock .cnt{font:600 15px var(--sans);white-space:nowrap}
-.dock .sub{font-size:12.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
-.dock .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
-.dock .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-
-.modal{position:fixed;inset:0;z-index:60;background:rgba(20,15,10,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
-.modal.show{display:flex}
-.sheet{background:var(--panel);border-radius:16px;max-width:900px;width:100%;padding:24px 26px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.sheet h2{font:600 26px var(--serif);margin:0 0 4px}
-.sheet .lede{font-size:14.5px}
-.sheet h4{margin:20px 0 8px;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--ink3)}
-.sheet pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:12.5px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;margin:0;max-height:380px;overflow:auto}
-.sel-list{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto}
-.sel-row{display:flex;gap:10px;align-items:center;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:9px}
-.sel-row .nm{font-weight:600}
-.sel-row .k{color:var(--ink3);font-size:12.5px;margin-left:auto;white-space:nowrap}
-.sel-row button{border:0;background:none;color:var(--ink3);cursor:pointer;font-size:16px}
-.otabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 10px}
-.otab{border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:999px;font:600 13px var(--sans);padding:7px 13px;cursor:pointer}
-.otab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ohint{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
-.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:9px;font-size:13.5px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.show{opacity:1}
-.loading{grid-column:1/-1;text-align:center;color:var(--ink3);padding:80px 0}
-
-footer.foot{border-top:1px solid var(--line);color:var(--ink3);font-size:13px;padding:22px 0 110px}
-footer.foot p{margin:4px 0;max-width:900px}
-@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.types{grid-template-columns:repeat(2,1fr)}.steps,.alerts{grid-template-columns:1fr}h1{font-size:34px}.grid{grid-template-columns:1fr}.wrap{padding:0 16px}.dock .sub{display:none}}
+/* ---------------------------------------------------------- dar ekran */
+@media (max-width:1180px){
+  .brand{width:auto}
+  .datechip{display:none}
+}
+@media (max-width:900px){
+  html{scroll-padding-top:110px}
+  .top{height:auto}
+  .top-in{flex-wrap:wrap;padding:8px 12px;gap:8px}
+  .brand{flex:1}
+  .search{order:3;flex:1 0 100%;max-width:none}
+  .search kbd{display:none}
+  .tbtn .lbl{display:none}
+  .layout{display:block}
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:75;width:min(340px,92vw);height:100%;transform:translateX(-102%);transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s;padding:14px 12px 90px;visibility:hidden}
+  .rail.show{transform:none;visibility:visible;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+  .rail-foot{display:flex;position:fixed;left:0;bottom:0;width:min(340px,92vw);z-index:76;padding:10px 12px;background:var(--rail);border-top:1px solid var(--line);gap:8px;transform:translateX(-102%);transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s;visibility:hidden}
+  .rail.show + .rail-foot{transform:none;visibility:visible;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+  .rail-foot .btn{flex:1}
+  .main{padding:14px 12px 150px}
+  .rhead h2{font-size:23px}
+  .btn.fbtn{display:inline-flex}
+  .sortbox .lbl{display:none}
+  .vtog{display:none}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .brand>div{min-width:0}
+  .brand h1{overflow:hidden;text-overflow:ellipsis;font-size:16px}
+  .brand small{display:none}
+  #btnGuide{display:none}
+  .brand .mark{width:28px;height:28px}
+  .types,.steps,.alerts{grid-template-columns:1fr}
+  .kv{grid-template-columns:120px 1fr}
+  .sheet{padding:18px 16px}
+  .modal{padding:12px 8px}
+  .dock{bottom:10px}
+  .dock .sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.8V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.3"/><rect x="13" y="4" width="7" height="7" rx="1.3"/><rect x="4" y="13" width="7" height="7" rx="1.3"/><rect x="13" y="13" width="7" height="7" rx="1.3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4 6.5h1.5M4 12h1.5M4 17.5h1.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M8.5 20h7M12 16v4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></symbol>
+  <symbol id="i-skill" viewBox="0 0 24 24"><path d="M3.5 5.5H9a3 3 0 0 1 3 3V20a2.4 2.4 0 0 0-2.4-2.4H3.5zM20.5 5.5H15a3 3 0 0 0-3 3V20a2.4 2.4 0 0 1 2.4-2.4h6.1z"/></symbol>
+  <symbol id="i-mcp" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="i-cmd" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m14 8.5-4 7"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M9.5 13v.5M14.5 13v.5M2.8 12.5v2.5M21.2 12.5v2.5"/></symbol>
+  <symbol id="i-hook" viewBox="0 0 24 24"><path d="M13 3 5.5 13H11l-1 8 7.5-10H12z"/></symbol>
+  <symbol id="i-lsp" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-cli" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4"/></symbol>
+  <symbol id="i-pkg" viewBox="0 0 24 24"><path d="M12 3.2 4 7.2v9.6l8 4 8-4V7.2zM4 7.2l8 4 8-4M12 11.2v9.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 6v5.2c0 4.4 3 7.9 7 9.6 4-1.7 7-5.2 7-9.6V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 15V4.5M7.5 9 12 4.5 16.5 9M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.8 19h18.4"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 5.3a4 4 0 0 0-5.2 5L4 15.8 8.2 20l5.5-5.5a4 4 0 0 0 5-5.2l-2.6 2.6-2.9-.6-.6-2.9z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19.5C5 11 10 5 20 4.5c-.5 10-6.5 15-15 15z"/><path d="M5 19.5 14 10.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.5 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.5-3.5-8.5s1.1-6 3.5-8.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2.2"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="17.5" cy="9" r="2.2"/><path d="M6.5 8.2v7.6M17.5 11.2c0 3.5-4 3.2-9.3 5.3"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8h1.7a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><path d="M7.5 11v.2M10.5 7.5v.2M14.5 7.5v.2"/></symbol>
+  <symbol id="i-feat" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 3.5 8 12 12.5 20.5 8zM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
+</svg>
+
 <header class="top">
-  <div class="wrap">
-    <div class="topline">
-      <div class="eyebrow"><a href="https://codesla.com/" rel="noopener">Codesla</a> · <span data-i18n="eyebrow">Düzenli olarak güncellenir</span></div>
-      <div class="lang" role="group" aria-label="Dil / Language">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark"><svg class="ico lg" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+      <div><h1 data-i18n="h1">Claude Eklenti Atlası</h1><small><a href="https://codesla.com/" rel="noopener">Codesla</a> · <span data-i18n="tagline"></span></small></div>
+    </div>
+    <label class="search"><span class="sr" data-i18n="searchLbl"></span>
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh">
+      <kbd>/</kbd>
+    </label>
+    <div class="top-r">
+      <span class="datechip" id="datechip"></span>
+      <button type="button" class="tbtn icon" id="btnGuide" data-i18n-aria="guideTitle" data-i18n-title="guideTitle"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg></button>
+      <div class="seg" role="group" aria-label="Dil / Language">
         <button type="button" data-lang="tr" aria-pressed="true">TR</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button type="button" class="tbtn icon" id="btnTheme"></button>
+      <button type="button" class="tbtn picks" id="btnPicks"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl" data-i18n="myPicks"></span><span class="n" id="pickN">0</span></button>
     </div>
-    <h1 data-i18n="h1">Claude Eklenti Atlası</h1>
-    <p class="lede" data-i18n-html="lede"></p>
-    <div class="stats" id="stats"></div>
-    <p class="sources" id="sources"></p>
-
-    <details class="guide" id="guide">
-      <summary><span data-i18n="guideTitle"></span> <small data-i18n="guideHint"></small></summary>
-      <div class="guide-body" id="guideBody"></div>
-    </details>
   </div>
 </header>
 
-<div class="bar">
-  <div class="wrap">
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="filters">
-      <label class="search"><input id="q" type="search" autocomplete="off" data-i18n-ph="searchPh"></label>
-      <select id="kat" data-i18n-aria="catAria"></select>
-      <select id="sirala" data-i18n-aria="sortAria"></select>
-      <label class="toggle"><input type="checkbox" id="onayli"> <span data-i18n="fReviewed"></span></label>
-      <label class="toggle"><input type="checkbox" id="kolay"> <span data-i18n="fEasy"></span></label>
-      <label class="toggle" id="trOnlyWrap"><input type="checkbox" id="trOnly"> <span data-i18n="fTr"></span></label>
-    </div>
-    <div class="tabnote" id="tabnote"></div>
+<div class="layout">
+  <nav class="rail" id="rail"></nav>
+  <div class="rail-foot" id="railFoot">
+    <button type="button" class="btn" id="btnRailClear" data-i18n="clearAll"></button>
+    <button type="button" class="btn primary" id="btnRailShow"></button>
   </div>
+
+  <main class="main" id="main">
+    <div class="rhead">
+      <h2 id="vTitle"></h2>
+      <span class="cnt" id="vCount" aria-live="polite"></span>
+    </div>
+    <p class="rnote" id="vNote"></p>
+    <div id="intro"></div>
+    <div class="tools">
+      <button type="button" class="btn fbtn" id="btnFilters"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg><span id="fbtnLbl"></span></button>
+      <div class="chips" id="chips"></div>
+      <label class="sortbox"><span class="lbl" data-i18n="sortLbl"></span><select id="sirala"></select></label>
+      <div class="vtog" role="group" id="vtog">
+        <button type="button" data-g="kart" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="gCard"></span></button>
+        <button type="button" data-g="liste" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="gList"></span></button>
+      </div>
+    </div>
+    <div id="results"><div class="loading" data-i18n="loading"></div></div>
+    <div class="more" id="more"></div>
+    <footer class="foot" id="foot"></footer>
+  </main>
 </div>
-
-<main class="wrap">
-  <div class="grid" id="grid"><div class="loading" data-i18n="loading"></div></div>
-  <div class="more" id="more"></div>
-</main>
-
-<footer class="foot">
-  <div class="wrap" id="foot"></div>
-</footer>
 
 <div class="dock" id="dock">
-  <div style="min-width:0">
-    <div class="cnt" id="dockCnt"></div>
-    <div class="sub" id="dockSub"></div>
-  </div>
-  <button class="btn" id="btnClear" data-i18n="clear"></button>
-  <button class="btn primary" id="btnReview" data-i18n="giveBtn"></button>
+  <div class="cnt" id="dockCnt"></div>
+  <div class="sub" id="dockSub"></div>
+  <button type="button" class="btn" id="btnClear" data-i18n="clear"></button>
+  <button type="button" class="btn primary" id="btnReview" data-i18n="giveBtn"></button>
 </div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="sheet">
@@ -233,10 +546,18 @@ footer.foot p{margin:4px 0;max-width:900px}
     <p class="ohint" id="ohint"></p>
     <pre id="output"></pre>
     <div class="actions">
-      <button class="btn" id="btnClose" data-i18n="close"></button>
-      <button class="btn" id="btnDownload" data-i18n="download"></button>
-      <button class="btn primary" id="btnCopy" data-i18n="copy"></button>
+      <button type="button" class="btn" id="btnClose" data-i18n="close"></button>
+      <button type="button" class="btn" id="btnDownload" data-i18n="download"></button>
+      <button type="button" class="btn primary" id="btnCopy"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="copy"></span></button>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideH">
+  <div class="sheet">
+    <h2 id="guideH" data-i18n="guideTitle"></h2>
+    <div id="guideBody"></div>
+    <div class="actions"><button type="button" class="btn primary" id="btnGuideClose" data-i18n="close"></button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -246,8 +567,12 @@ footer.foot p{margin:4px 0;max-width:900px}
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic = (n, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const SAYFA = 48;
 const SITE = 'https://ai.codesla.com';
+const IKON = h => `https://api.anthropic.com/api/directory/plugin-icons/${h}/256.png`;
+const PARCA = 32;
+const COMP_IKON = {skill:'skill', mcp:'mcp', cmd:'cmd', agent:'agent', hook:'hook', lsp:'lsp', cli:'cli'};
 
 /* ------------------------------------------------------------ metinler */
 const KAT = {
@@ -265,80 +590,130 @@ const KAT = {
   arac:['Terminal & masaüstü araçları','Terminal & desktop tools'], koleksiyon:['Büyük skill/ajan koleksiyonları','Large skill & agent collections'],
   kaynak:['Kaynak listeleri & rehberler','Resource lists & guides'], diger:['Diğer','Other'],
 };
+/* İki dilli değer adları: [tr, en] */
+const D = {
+  tur: {skill:['Skill','Skill'], mcp:['MCP sunucusu','MCP server'], cmd:['Komut','Command'], agent:['Alt ajan','Subagent'], hook:['Hook','Hook'], lsp:['Dil sunucusu (LSP)','Language server (LSP)'], cli:['CLI aracı','CLI tool'], pazar:['Eklenti pazarı','Marketplace'], liste:['Kaynak listesi','Resource list']},
+  veri: {ic:['Claude içinde kalır','Stays inside Claude'], dis:['Dışarı veri gönderir','Sends data out'], yerel:['Bilgisayarında çalışır','Runs on your computer'], '?':['Bilinmiyor','Unknown']},
+  guven: {anthropic:['Anthropic incelemesi','Reviewed by Anthropic'], partner:['Partner incelemesi','Partner reviewed'], resmi:['Resmî pazar','Official marketplace'], yok:['İncelenmemiş','Not reviewed'], harici:['Dizin dışı','Outside the directory']},
+  req: {yok:['Ek kurulum yok','No extra setup'], node:['Node.js','Node.js'], uv:['uv (Python)','uv (Python)'], docker:['Docker','Docker'], bin:['Başka program','Other program'], key:['API anahtarı','API key'], remote:['Uzak sunucu · giriş','Remote server · sign-in'], yerelsrv:['Yerel sunucu','Local server']},
+  uyum: {cc:['Claude Code','Claude Code'], cw:['Cowork','Cowork'], ai:['Claude.ai','Claude.ai'], dt:['Masaüstü','Desktop']},
+  dep: {engineering:['Mühendislik','Engineering'], marketing:['Pazarlama','Marketing'], sales:['Satış','Sales'], operations:['Operasyon','Operations'], product:['Ürün','Product'], finance:['Finans','Finance'], data:['Veri','Data'], design:['Tasarım','Design'], legal:['Hukuk','Legal'], 'it-security':['BT güvenliği','IT & security'], hr:['İK','HR'], 'customer-support':['Müşteri desteği','Customer support']},
+  ob: {code:['Kod','Code'], 'files-documents':['Dosya & belgeler','Files & documents'], 'designs-media':['Tasarım & medya','Designs & media'], 'tickets-tasks':['Görev & talepler','Tickets & tasks'], 'pipelines-jobs':['İşlem hatları','Pipelines & jobs'], 'notes-memory':['Not & bellek','Notes & memory'], apis:["API'ler",'APIs'], 'reference-docs':['Başvuru belgeleri','Reference docs'], 'ai-models-agents':['YZ modelleri & ajanlar','AI models & agents'], websites:['Web siteleri','Websites'], 'claude-history':['Claude geçmişi','Claude history'], 'contacts-leads':['Kişiler & müşteri adayları','Contacts & leads'], databases:['Veritabanları','Databases'], 'servers-cloud':['Sunucular & bulut','Servers & cloud'], finances:['Finans verisi','Finances'], 'logs-errors':['Kayıtlar & hatalar','Logs & errors'], 'email-messages':['E-posta & mesajlar','Email & messages'], 'pull-requests':["Pull request'ler",'Pull requests'], 'claude-settings':['Claude ayarları','Claude settings'], 'dependencies-packages':['Bağımlılıklar & paketler','Dependencies & packages'], 'papers-articles':['Makaleler','Papers & articles'], 'courses-lessons':['Dersler','Courses & lessons'], 'events-tickets':['Etkinlik & biletler','Events & tickets'], 'music-podcasts':['Müzik & podcast','Music & podcasts'], 'problems-puzzles':['Problemler & bulmacalar','Problems & puzzles'], trips:['Seyahatler','Trips'], 'workouts-health-records':['Spor & sağlık kayıtları','Workouts & health records'], 'recipes-meals':['Tarifler','Recipes & meals'], books:['Kitaplar','Books']},
+  ind: {'health-life-sciences':['Sağlık & yaşam bilimleri','Health & life sciences'], 'financial-services':['Finansal hizmetler','Financial services'], education:['Eğitim','Education'], nonprofit:['Kâr amacı gütmeyen','Nonprofit'], 'retail-ecommerce':['Perakende & e-ticaret','Retail & e-commerce'], 'travel-hospitality':['Seyahat & konaklama','Travel & hospitality'], 'media-entertainment':['Medya & eğlence','Media & entertainment'], government:['Kamu','Government'], legal:['Hukuk','Legal'], 'real-estate':['Gayrimenkul','Real estate'], energy:['Enerji','Energy'], manufacturing:['Üretim','Manufacturing'], 'transportation-logistics':['Ulaşım & lojistik','Transportation & logistics'], utilities:['Altyapı hizmetleri','Utilities'], agriculture:['Tarım','Agriculture'], mining:['Madencilik','Mining'], construction:['İnşaat','Construction'], telecommunications:['Telekom','Telecommunications'], insurance:['Sigorta','Insurance'], 'research-academia':['Araştırma & akademi','Research & academia'], events:['Etkinlik','Events'], 'fitness-wellness':['Spor & sağlıklı yaşam','Fitness & wellness'], 'agencies-staffing':['Ajans & istihdam','Agencies & staffing'], 'software-saas':['Yazılım & SaaS','Software & SaaS']},
+  la: {travel:['Seyahat','Travel'], research:['Araştırma','Research'], health:['Sağlık','Health'], fitness:['Spor','Fitness'], music:['Müzik','Music'], food:['Yemek','Food'], shopping:['Alışveriş','Shopping'], sports:['Spor müsabakaları','Sports'], 'work-career':['İş & kariyer','Work & career'], home:['Ev','Home'], learning:['Öğrenme','Learning'], money:['Para','Money'], faith:['İnanç','Faith'], 'family-relationships':['Aile & ilişkiler','Family & relationships'], games:['Oyunlar','Games'], writing:['Yazma','Writing'], 'film-tv':['Film & dizi','Film & TV'], news:['Haberler','News'], 'photos-videos':['Fotoğraf & video','Photos & videos'], 'social-media':['Sosyal medya','Social media'], 'books-reading':['Kitap okuma','Books & reading'], 'maps-transit':['Harita & ulaşım','Maps & transit'], 'beauty-grooming':['Bakım & güzellik','Beauty & grooming']},
+  lic: {mit:['MIT','MIT'], apache:['Apache-2.0','Apache-2.0'], acik:['Diğer açık kaynak','Other open source'], tescilli:['Tescilli / lisanssız','Proprietary / unlicensed'], yok:['Belirtilmemiş','Not stated']},
+  tarih: {30:['Son 30 gün','Last 30 days'], 90:['Son 90 gün','Last 90 days'], 365:['Son 1 yıl','Last year'], eski:['1 yıldan eski','Older than a year']},
+  yildiz: {100:['100+ yıldız','100+ stars'], 1000:['1.000+ yıldız','1,000+ stars'], 10000:['10.000+ yıldız','10,000+ stars']},
+  hz: {kolay:['Ek kurulum gerektirmeyen','No extra setup'], onayli:['İncelenmiş','Reviewed'], ic:['Verim dışarı çıkmasın','Keep my data inside'], tr:['Türkçe açıklamalı','Turkish description']},
+};
+const VERI_IPUCU = {
+  ic:['Bileşenleri yalnızca Claude içinde çalışır.','Its components only run inside Claude.'],
+  dis:['En az bir bileşeni dış bir hizmete veri gönderir.','At least one component sends data to an outside service.'],
+  yerel:['Bilgisayarınızda program ya da sunucu çalıştırır.','Runs a program or server on your computer.'],
+  '?':['Dizin dışı ya da bilgi yok.','Outside the directory or no data.'],
+};
 
 const T = {
 tr: {
   title: "Claude Eklenti Atlası — Claude Code eklentileri, skill'ler ve MCP sunucuları",
-  eyebrow: 'Düzenli olarak güncellenir', h1: 'Claude Eklenti Atlası',
-  lede: "Claude Code için eklentiler, skill paketleri, MCP sunucuları ve yardımcı araçlar tek yerde: GitHub yıldızları ve resmî kurulum sayılarıyla sıralandı, en popülerleri Türkçe açıklandı. İstediklerinizi işaretleyin, <b>Claude'a ver</b> deyin ve hazır kurulum talimatını kendi Claude'unuza yapıştırın.",
-  stDizin: "Claude eklenti dizinindeki eklenti", stResmi: 'Resmî pazar eklentisi (kurulum sayısıyla)', stHarici: 'Dizin dışı popüler proje',
-  stYildiz: 'GitHub yıldızı izlenen öğe', stTr: 'Türkçe açıklamalı öğe',
-  sources: (g, i) => `Son güncelleme: ${g} · Kurulum sayıları: ${i} · Kaynaklar: Anthropic eklenti dizini, Claude Code resmî kurulum istatistikleri, GitHub API`,
-  guideTitle: 'Başlamadan önce: eklenti türleri, kurulum ve dikkat edilecekler', guideHint: '(okumanız önerilir)',
+  h1: 'Claude Eklenti Atlası', tagline: 'düzenli olarak güncellenir',
+  searchLbl: 'Ara', searchPh: 'Ara: isim, açıklama, depo, hizmet… (ör. figma, test, seo)',
+  myPicks: 'Seçimim', dataDate: d => `Veri: ${d}`,
+  themeL: {auto:'Tema: sistem', light:'Tema: açık', dark:'Tema: koyu'},
+  views: {
+    one: ['Öne çıkanlar', 'Popülerlik ve işlevselliğe göre elle seçilmiş kısa liste; hepsinde Türkçe açıklama var.'],
+    resmi: ['Resmî pazar', "Anthropic'in resmî eklenti pazarı (claude-plugins-official). Varsayılan sıralama gerçek tekil kurulum sayısına göre."],
+    dizin: ['Tüm dizin', 'Claude eklenti dizininin tamamı. Varsayılan sıralama kaynak deponun GitHub yıldızına göre; bir depoda birden çok eklenti varsa yıldızlar paylaşılır.'],
+    harici: ['Dizin dışı', "Claude dizininde olmayan ama GitHub'da çok yıldız almış projeler: bağımsız MCP sunucuları, terminal araçları, skill koleksiyonları ve kaynak listeleri."],
+    secili: ['Seçtiklerim', "İşaretlediğiniz öğeler. Buradan Claude'a verebilir ya da paylaşabilirsiniz."],
+  },
+  hView: 'Görünüm', hQuick: 'Hızlı seçim', hBasic: 'Filtreler', hAdv: 'Gelişmiş filtreler',
+  advShow: 'Gelişmiş filtreleri göster', advHide: 'Gelişmiş filtreleri gizle',
+  groups: {kat:'Konu', tur:'Bileşen türü', veri:'Veri erişimi', guven:'Güven', req:'Kurulum gereksinimi', uyum:'Çalıştığı yer', dep:'Ekip', ob:'Üzerinde çalıştığı şey', ind:'Sektör', la:'Yaşam alanı', lic:'Lisans', tarih:'Güncellik', yildiz:'Popülerlik', diger:'Diğer'},
+  ghint: {uyum:'Anthropic dizinine göre çalıştığı Claude yüzeyleri.', req:'Dizin eklentilerinde bileşenlerden çıkarılır; resmî pazar ve dizin dışı projelerde yapılandırmadan okunur.'},
+  more: n => `+ ${n} tane daha`, less: 'Daha az göster', fsearch: 'Bu listede ara…', clearGroup: 'Temizle',
+  yeniLbl: 'Yeni eklenenler', arsivLbl: 'Arşivlenmiş depoları da göster',
+  results: n => `${n} sonuç`, clearAll: 'Tümünü temizle', showN: n => `${n} sonucu göster`, filtersBtn: n => n ? `Filtreler (${n})` : 'Filtreler',
+  sortLbl: 'Sırala', gCard: 'Kart', gList: 'Liste',
+  sorts: {auto:'Görünümün varsayılanı', stars:'GitHub yıldızı', installs:'Kurulum sayısı', updated:'En son güncellenen', added:'Yeni eklenen', tok:'En az bağlam maliyeti', name:'İsim (A→Z)'},
+  chipQ: q => `“${q}”`,
+  emptyH: 'Bu filtrelerle sonuç yok', emptyP: 'Aşağıdaki filtrelerden birini kaldırmayı deneyin.',
+  more2: n => `Daha fazla göster (${n} kaldı)`, loading: 'Veriler yükleniyor…', loadErr: 'Veriler yüklenemedi. Sayfayı yenilemeyi deneyin.',
+  introP: n => `<b>Claude Code için ${n} öğe</b> tek katalogda: bileşen, veri erişimi, kurulum gereksinimi ve çalıştığı yere göre filtreleyin; GitHub yıldızı ve resmî kurulum sayısıyla sıralayın. Beğendiklerinizi işaretleyin, <b>Claude'a ver</b> deyin ve hazır kurulum talimatını kendi Claude'unuza yapıştırın.`,
+  introGuide: 'Skill, MCP, hook ne demek?', introClose: 'Kapat',
+  types: {plugin:'Eklenti', mcp:'MCP sunucusu', arac:'Terminal aracı', liste:'Kaynak listesi', skill:'Skill paketi', marketplace:'Eklenti pazarı'},
+  compN: (k, n) => `${n} ${({skill:'skill', mcp:'MCP', cmd:'komut', agent:'ajan', hook:'hook', lsp:'LSP', cli:'CLI'})[k] || k}`,
+  sK: {icerik:'İçerik', veri:'Veri', kurulum:'Kurulum', uyum:'Çalışır'},
+  sV: {ic:'Claude içinde', dis:'Dışarı', yerel:'Bilgisayarında', unk:'Bilinmiyor', none:'—', yok:'Ek kurulum yok', remote:'Uzak · giriş', yerelsrv:'Yerel sunucu'},
+  zoneT: (ad, d) => `${ad}: ${d}`, zst: {w:'çalışır', p:'kısmen', x:'çalışmaz', u:'bilinmiyor'},
+  bOfficial:'Resmî pazar', bOfficialT:"Anthropic'in resmî eklenti pazarında", bAnth:'Anthropic incelemesi', bAnthT:'Anthropic tarafından incelendi',
+  bPartner:'Partner incelemesi', bPartnerT:'Onaylı iş ortağı incelemesi', bNone:'İncelenmemiş', bNoneT:'Dizinde ama incelenmemiş topluluk eklentisi',
+  bFeat:'Öne çıkan', bArch:'Arşivlenmiş', bNew:'Yeni',
+  starsT: (n, sh) => `${n} GitHub yıldızı${sh > 1 ? ` — bu depodaki ${sh} eklentiyle paylaşılıyor` : ''}`,
+  installsT: n => `${n} tekil kurulum (resmî pazar)`, updatedT: 'Son güncelleme',
+  details: 'Ayrıntı', copyCmd: 'Komutu kopyala', when: 'Ne zaman işe yarar:', noDesc: 'Açıklama yok.',
+  pick: n => `${n} seç`, listT: 'Kaynak listesi — kurulmaz, yalnızca okunur',
+  col: {nm:'Ad', guven:'Güven', icerik:'İçerik', veri:'Veri', kurulum:'Gereksinim', s:'Yıldız', ins:'Kurulan', u:'Güncelleme', sec:'Seç'},
+  d: {
+    close:'Kapat', add:'Seçime ekle', remove:'Seçimden çıkar', desc:'Açıklama', cond:'Kurulum koşulları', install:'Kurulum',
+    comps:'Bileşenler', info:'Bilgiler', links:'Bağlantılar', compsNone:'Bu öğe için bileşen listesi yok.', compsErr:'Bileşen listesi yüklenemedi.',
+    services: s => `Veri gönderdiği hizmetler: ${s}`, zones:'Çalıştığı Claude yüzeyleri',
+    pre:'ön koşul', main:'kurulum', alt:'alternatif', slash:'Claude Code',
+    noCmd:'Bu öğe tek komutla kurulmaz; kurulum adımları için GitHub sayfasına bakın.',
+    lic:'Lisans', ver:'Sürüm', added:'Dizine eklenme', upd:'Son güncelleme', stars:'GitHub yıldızı', ins:'Tekil kurulum', tok:'Sürekli bağlam', dep:'Ekip', ind:'Sektör', la:'Yaşam alanı', ob:'Üzerinde çalıştığı', pub:'Yayıncı', cat:'Konu', type:'Tür',
+    shared: n => `${n} eklentiyle paylaşılan depo`, tokV: n => `≈ ${n} token / oturum`,
+    gh:'GitHub', hp:'Ana sayfa', pp:'Gizlilik politikası', up: r => `Asıl proje: ${r}`,
+    src:"Kaynaklar: bileşenler, veri erişimi, uyumluluk ve inceleme bilgisi Anthropic eklenti dizininden; yıldız ve güncelleme GitHub API'sinden; kurulum sayısı ve bağlam maliyeti Claude Code resmî kurulum istatistiklerinden. Türkçe açıklamalar Codesla tarafından yazılır.",
+  },
+  selected: n => `${n} seçildi`, clear: 'Temizle', clearQ: 'Tüm seçimler temizlensin mi?', giveBtn: "Claude'a ver →",
+  giveTitle: "Claude'a ver",
+  giveLede: "Seçtiklerinizi kendi Claude'unuza kurdurmanın birkaç yolu var. En kolayı: <b>talimatı kopyalayıp Claude Code'a yapıştırmak</b>; gerisini Claude halleder.",
+  hSel: n => `Seçilenler (${n})`, rmv: 'Çıkar', tokTotal: n => `Toplam sürekli bağlam maliyeti (bilinenler): <b>≈ ${n} token</b> / oturum.`,
+  noPicks: 'Henüz bir şey seçmediniz. Kartlardaki kutucuklarla seçim yapın.',
+  otabs: {prompt:"Claude'a yapıştır", terminal:'Terminal komutları', slash:'Claude Code içinde', share:'Paylaş'},
+  ohints: {
+    prompt: "Bu metni Claude Code'a (terminal, masaüstü veya IDE) yapıştırın. Claude ön koşulları kontrol eder, eklentileri kurar ve sonucu raporlar.",
+    terminal: "Komutları kendiniz çalıştırmak isterseniz: bir terminale yapıştırın. Bittiğinde Claude Code'u yeniden başlatın.",
+    slash: "Claude Code içinde satır satır yazın. “!” ile başlayan satırlar Claude Code'un kabuk komutu modunda çalışır.",
+    share: "Bu bağlantıyı açan kişi aynı seçimi kendi tarayıcısında görür; oradan kendi Claude'una verebilir.",
+  },
+  close: 'Kapat', copy: 'Kopyala', download: 'İndir (.md)', copied: 'Kopyalandı', cmdCopied: 'Komut kopyalandı',
+  sharedQ: n => `Bağlantıdaki ${n} öğelik seçim yüklensin mi? Mevcut seçiminizin yerini alır.`, sharedLoaded: n => `${n} öğelik seçim yüklendi`,
+  foot: g => `<p>Veriler düzenli olarak güncellenir; son güncelleme ${g}. Kaynaklar: Anthropic'in herkese açık eklenti dizini, Claude Code resmî kurulum istatistikleri ve GitHub API.</p>
+    <p>Bu site Anthropic ile bağlantılı değildir. Claude, Anthropic PBC'nin ticari markasıdır. Eklentiler üçüncü taraflarca geliştirilir; kurmadan önce kaynağını inceleyin.</p>
+    <p>Hazırlayan: <a href="https://codesla.com/" rel="noopener">Codesla</a>.</p>`,
+  dateTitle: 'Kaynaklar: Anthropic eklenti dizini, Claude Code resmî kurulum istatistikleri, GitHub API',
+  guideTitle: 'Rehber: eklenti türleri, kurulum ve dikkat edilecekler',
   guide: `
-    <h3>Eklenti dünyasındaki parçalar</h3>
+    <h4>Eklenti dünyasındaki parçalar</h4>
     <div class="types">
-      <div class="type"><h4>📦 Plugin (Eklenti)</h4><p>Tek komutla kurulan paket. İçinde aşağıdaki parçalardan bir veya birkaçı bulunur. Pazar yerlerinden (marketplace) kurulur, kapatılıp açılabilir.</p></div>
-      <div class="type"><h4>🧠 Skill (Beceri)</h4><p>Claude'a belirli bir işi nasıl yapacağını öğreten talimat ve betik klasörü. Yalnızca konu açıldığında yüklenir; bağlamda az yer kaplar.</p></div>
-      <div class="type"><h4>🔌 MCP sunucusu</h4><p>Claude'u dış bir hizmete bağlar (GitHub, Figma, Slack, tarayıcı…). Uzak (hesapla giriş yapılır) ya da yerel (Node/Python ile çalışır) olabilir.</p></div>
-      <div class="type"><h4>🤖 Alt ajan (Subagent)</h4><p>Belirli bir uzmanlık için ayrı bağlamda çalışan yardımcı Claude: kod inceleyici, test yazarı, mimar…</p></div>
-      <div class="type"><h4>⚡ Komut</h4><p>Eğik çizgiyle çağrılan hazır iş akışı: <code>/commit</code>, <code>/code-review</code> gibi.</p></div>
-      <div class="type"><h4>🪝 Hook (Kanca)</h4><p>Belirli anlarda otomatik çalışan kural ya da betik: oturum başında, dosya yazmadan önce, komut çalışınca…</p></div>
-      <div class="type"><h4>🔤 LSP (Dil sunucusu)</h4><p>Claude'a tanımlara gitme, tür hatalarını görme gibi IDE zekâsı verir. Dilin sunucu programı ayrıca kurulmalıdır.</p></div>
-      <div class="type"><h4>🎨 Çıktı stili</h4><p>Claude'un yazış biçimini değiştirir: öğretici, açıklamalı, kısa…</p></div>
+      <div class="type">${ic('pkg')}<div><h5>Plugin (Eklenti)</h5><p>Tek komutla kurulan paket. İçinde aşağıdaki parçalardan bir veya birkaçı bulunur. Pazar yerlerinden (marketplace) kurulur, kapatılıp açılabilir.</p></div></div>
+      <div class="type">${ic('skill')}<div><h5>Skill (Beceri)</h5><p>Claude'a belirli bir işi nasıl yapacağını öğreten talimat ve betik klasörü. Yalnızca konu açıldığında yüklenir; bağlamda az yer kaplar.</p></div></div>
+      <div class="type">${ic('mcp')}<div><h5>MCP sunucusu</h5><p>Claude'u dış bir hizmete bağlar (GitHub, Figma, Slack, tarayıcı…). Uzak (hesapla giriş yapılır) ya da yerel (Node/Python ile çalışır) olabilir.</p></div></div>
+      <div class="type">${ic('agent')}<div><h5>Alt ajan (Subagent)</h5><p>Belirli bir uzmanlık için ayrı bağlamda çalışan yardımcı Claude: kod inceleyici, test yazarı, mimar…</p></div></div>
+      <div class="type">${ic('cmd')}<div><h5>Komut</h5><p>Eğik çizgiyle çağrılan hazır iş akışı: <code>/commit</code>, <code>/code-review</code> gibi.</p></div></div>
+      <div class="type">${ic('hook')}<div><h5>Hook (Kanca)</h5><p>Belirli anlarda otomatik çalışan kural ya da betik: oturum başında, dosya yazmadan önce, komut çalışınca…</p></div></div>
+      <div class="type">${ic('lsp')}<div><h5>LSP (Dil sunucusu)</h5><p>Claude'a tanımlara gitme, tür hatalarını görme gibi IDE zekâsı verir. Dilin sunucu programı ayrıca kurulmalıdır.</p></div></div>
+      <div class="type">${ic('palette')}<div><h5>Çıktı stili</h5><p>Claude'un yazış biçimini değiştirir: öğretici, açıklamalı, kısa…</p></div></div>
     </div>
-    <h3>Nasıl kullanılır?</h3>
+    <h4>Kurulum şeridi nasıl okunur?</h4>
+    <div class="types">
+      <div class="type">${ic('layers')}<div><h5>İçerik</h5><p>Eklentinin içinde kaç skill, MCP sunucusu, komut, ajan ya da hook olduğu.</p></div></div>
+      <div class="type">${ic('shield')}<div><h5>Veri</h5><p><b>Claude içinde</b>: veri dışarı çıkmaz. <b>Dışarı</b>: bir hizmete (ör. asana.com) veri gider. <b>Bilgisayarında</b>: yerel program çalıştırır.</p></div></div>
+      <div class="type">${ic('wrench')}<div><h5>Kurulum</h5><p>Node.js, uv, Docker gibi ek program ya da API anahtarı gerekip gerekmediği.</p></div></div>
+      <div class="type">${ic('auto')}<div><h5>Çalışır</h5><p>Dört kutu: Claude Code, Cowork, Claude.ai, Masaüstü. Dolu = çalışır, yarım = kısmen, boş = çalışmaz, kesikli = bilinmiyor.</p></div></div>
+    </div>
+    <h4>Nasıl kullanılır?</h4>
     <div class="steps">
       <div class="step"><b>1 · Seçin</b><span>Kartlardaki kutucukları işaretleyin. Seçiminiz bu tarayıcıda saklanır; sayfayı kapatsanız da kaybolmaz.</span></div>
       <div class="step"><b>2 · Claude'a verin</b><span>Alttaki panelde <b>Claude'a ver</b>'e basın. Kurulum talimatı, terminal komutları ve paylaşım bağlantısı hazırlanır.</span></div>
       <div class="step"><b>3 · Kurulsun</b><span>Talimatı Claude Code'a yapıştırın; Claude ön koşulları kontrol edip eklentileri kurar. Bittiğinde Claude Code'u yeniden başlatın.</span></div>
     </div>
     <div class="alerts">
-      <div class="alert warn"><b>Sarı etiketler ek program ister</b>“Node.js / uv gerekli” gibi etiketleri olan eklentiler, bu programlar bilgisayarınızda kurulu değilse çalışmaz.</div>
+      <div class="alert warn"><b>Hardal renkli etiketler ek program ister</b>“Node.js / uv” gibi etiketleri olan eklentiler, bu programlar bilgisayarınızda kurulu değilse çalışmaz.</div>
       <div class="alert info"><b>Bağlam maliyeti önemlidir</b>“Sürekli bağlam”, her oturumda harcanan token miktarıdır. Çok sayıda eklenti Claude'u yavaşlatır ve pahalılaştırır; az ama işe yarar olanları seçin.</div>
       <div class="alert bad"><b>Eklentiler kod çalıştırır</b>“İncelenmemiş” etiketli topluluk eklentileri Anthropic tarafından denetlenmemiştir. Yıldız sayısı tek başına güvenlik garantisi değildir.</div>
     </div>`,
-  tabs: {
-    one: ['Öne çıkanlar', 'Popülerlik ve işlevselliğe göre elle seçilmiş kısa liste. Hepsinde Türkçe açıklama var.'],
-    resmi: ['Resmî pazar · kurulum sayısı', "Anthropic'in resmî eklenti pazarı (claude-plugins-official). Sıralama gerçek tekil kurulum sayısına göre; popülerliğin en güvenilir ölçüsü."],
-    dizin: ['Tüm dizin · GitHub ★', "Claude'un eklenti dizininin tamamı, kaynak deponun GitHub yıldızına göre. Bir depoda birden çok eklenti varsa yıldızlar hepsince paylaşılır."],
-    harici: ['Dizin dışı · MCP & araçlar', "Claude dizininde olmayan ama GitHub'da çok yıldız almış projeler: bağımsız MCP sunucuları, terminal araçları, skill koleksiyonları ve kaynak listeleri."],
-    secili: ['Seçtiklerim', 'İşaretlediğiniz öğeler.'],
-  },
-  results: n => `${n} sonuç`, empty: 'Bu filtrelerle sonuç yok.', more: n => `Daha fazla göster (${n} kaldı)`, loading: 'Veriler yükleniyor…',
-  loadErr: 'Veriler yüklenemedi. Sayfayı yenilemeyi deneyin.',
-  searchPh: 'Ara: isim, açıklama, depo… (ör. github, test, figma, seo)', catAria: 'Kategori', sortAria: 'Sıralama', allCats: 'Tüm kategoriler',
-  sorts: {auto:'Sekmenin varsayılanı', stars:'GitHub yıldızı', installs:'Kurulum sayısı', updated:'En son güncellenen', tok:'En az bağlam maliyeti', name:'İsim (A→Z)'},
-  fReviewed: 'Yalnız incelenmiş', fEasy: 'Ek kurulum gerektirmeyen', fTr: 'Türkçe açıklamalı',
-  types: {plugin:'Eklenti', mcp:'MCP sunucusu', arac:'Terminal aracı', liste:'Kaynak listesi', skill:'Skill paketi', marketplace:'Eklenti pazarı'},
-  comp: {skill:'skill', agent:'alt ajan', cmd:'komut', hook:'hook', mcp:'MCP', lsp:'LSP'},
-  bOfficial: 'Resmî pazar', bOfficialT: "Anthropic'in resmî eklenti pazarında", bAnth: 'Anthropic incelemesi', bAnthT: 'Anthropic tarafından incelendi',
-  bPartner: 'Partner incelemesi', bPartnerT: 'Onaylı iş ortağı incelemesi', bNone: 'İncelenmemiş', bNoneT: 'Dizinde ama incelenmemiş topluluk eklentisi',
-  bFeat: 'Öne çıkan', bArch: 'Arşivlenmiş depo',
-  starsT: (n, sh) => `${n} GitHub yıldızı${sh > 1 ? ` — bu depodaki ${sh} eklentiyle paylaşılıyor` : ''}`, shared: n => `(${n} eklenti paylaşıyor)`,
-  upstream: r => `kaynak proje (${r})`, upstreamT: r => `Bu eklentinin sarmaladığı asıl proje: ${r}`,
-  installs: 'kurulum', installsT: n => `${n} tekil kurulum (resmî pazar)`, updatedT: 'Son güncelleme',
-  tok: n => `Sürekli bağlam ≈ ${n} token`, tokT: 'Her oturumda bağlama eklenen yaklaşık token (Opus); kullanıldıkça daha fazlası yüklenir',
-  req: {node:'Node.js gerekli', uv:'uv (Python) gerekli', docker:'Docker gerekli', remote:'Uzak sunucu · hesapla giriş', key:'API anahtarı / jeton gerekli'},
-  reqBin: b => `Gerekli program: ${b}`, reqBinT: 'Bu program ayrıca kurulmalı',
-  noDesc: 'Açıklama yok.', when: 'Ne zaman işe yarar:', copyCmd: 'Kopyala', listT: 'Kaynak listesi — kurulmaz, yalnızca okunur',
-  pick: n => `${n} seç`,
-  selected: n => `${n} seçildi`, clear: 'Temizle', clearQ: 'Tüm seçimler temizlensin mi?', giveBtn: "Claude'a ver →",
-  giveTitle: "Claude'a ver",
-  giveLede: "Seçtiklerinizi kendi Claude'unuza kurdurmanın birkaç yolu var. En kolayı: <b>talimatı kopyalayıp Claude Code'a yapıştırmak</b>; gerisini Claude halleder.",
-  hSel: n => `Seçilenler (${n})`, remove: 'Çıkar', tokTotal: n => `Toplam sürekli bağlam maliyeti (bilinenler): <b>≈ ${n} token</b> / oturum.`,
-  otabs: {prompt:"Claude'a yapıştır", terminal:'Terminal komutları', slash:'Claude Code içinde', share:'Paylaş'},
-  ohints: {
-    prompt: "Bu metni Claude Code'a (terminal, masaüstü veya IDE) yapıştırın. Claude ön koşulları kontrol eder, eklentileri kurar ve sonucu raporlar.",
-    terminal: 'Komutları kendiniz çalıştırmak isterseniz: bir terminale yapıştırın. Bittiğinde Claude Code\'u yeniden başlatın.',
-    slash: "Claude Code içinde satır satır yazın. “!” ile başlayan satırlar Claude Code'un kabuk komutu modunda çalışır.",
-    share: 'Bu bağlantıyı açan kişi aynı seçimi kendi tarayıcısında görür; oradan kendi Claude\'una verebilir.',
-  },
-  close: 'Kapat', copy: 'Kopyala', download: 'İndir (.md)', copied: 'Kopyalandı', cmdCopied: 'Komut kopyalandı',
-  sharedQ: n => `Bağlantıdaki ${n} öğelik seçim yüklensin mi? Mevcut seçiminizin yerini alır.`, sharedLoaded: n => `${n} öğelik seçim yüklendi`,
-  foot: (g) => `<p>Veriler düzenli olarak güncellenir; son güncelleme ${g}. Kaynaklar: Anthropic'in herkese açık eklenti dizini, Claude Code resmî kurulum istatistikleri ve GitHub API.</p>
-    <p>Bu site Anthropic ile bağlantılı değildir. Claude, Anthropic PBC'nin ticari markasıdır. Eklentiler üçüncü taraflarca geliştirilir; kurmadan önce kaynağını inceleyin.</p>
-    <p>Hazırlayan: <a href="https://codesla.com/" rel="noopener">Codesla</a>.</p>`,
   prompt: {
     head: "Aşağıdaki Claude Code eklentilerini ve araçlarını benim için kur. (Liste: Claude Eklenti Atlası, ai.codesla.com)",
     rules: [
@@ -349,18 +724,18 @@ tr: {
       "Sonunda neyin kurulduğunu, neyin kurulamadığını ve nedenini kısaca raporla; eklentilerin yüklenmesi için Claude Code'un yeniden başlatılması gerektiğini hatırlat.",
     ],
     hRules: 'Kurallar:', hPre: 'Ön koşullar:', hMkt: 'Önce eklenecek pazarlar:', hItems: 'Kurulacaklar:', hRead: 'Okuma / referans (kurulmaz):',
-    alt: 'alternatif', note: 'not', why: 'ne işe yarar',
+    alt: 'alternatif', note: 'not', noCmd: 'Kurulum adımları için GitHub sayfasına bak.',
   },
   preNotes: {
     node: 'Node.js (npx) — bazı MCP sunucuları için gerekli.', uv: 'uv (Python paket aracı) — bazı MCP sunucuları için gerekli.',
     docker: 'Docker — bazı sunucular için gerekli.', key: 'Bazı sunucular API anahtarı veya jeton ister.',
     remote: 'Uzak sunucular ilk kullanımda tarayıcıda hesapla giriş ister.', bin: b => `${b} programı ayrıca kurulmalı.`,
   },
-  termHead: '# Claude Eklenti Atlası — ai.codesla.com\n# Bittiğinde Claude Code\'u yeniden başlatın.',
+  termHead: "# Claude Eklenti Atlası — ai.codesla.com\n# Bittiğinde Claude Code'u yeniden başlatın.",
   nf: (n, kisa) => {
     if (n == null) return '—';
     if (!kisa) return n.toLocaleString('tr-TR');
-    if (n >= 1e6) return (n/1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',') + ' milyon';
+    if (n >= 1e6) return (n/1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',') + ' mn';
     if (n >= 1e3) return (n/1e3).toFixed(n >= 1e4 ? 0 : 1).replace('.', ',') + ' bin';
     return String(n);
   },
@@ -368,76 +743,104 @@ tr: {
 },
 en: {
   title: 'Claude Plugin Atlas — plugins, skills and MCP servers for Claude Code',
-  eyebrow: 'Regularly updated', h1: 'Claude Plugin Atlas',
-  lede: "Plugins, skill packs, MCP servers and companion tools for Claude Code in one place, ranked by GitHub stars and official install counts. Tick the ones you want, press <b>Give to Claude</b>, and paste the ready-made install instructions into your own Claude.",
-  stDizin: "Plugins in Claude's plugin directory", stResmi: 'Official marketplace plugins (with install counts)', stHarici: 'Popular projects outside the directory',
-  stYildiz: 'Items with tracked GitHub stars', stTr: 'Hand-picked highlights',
-  sources: (g, i) => `Last updated: ${g} · Install counts as of: ${i} · Sources: Anthropic plugin directory, Claude Code official install statistics, GitHub API`,
-  guideTitle: 'Before you start: kinds of plugins, installing, and what to watch for', guideHint: '(worth a read)',
+  h1: 'Claude Plugin Atlas', tagline: 'regularly updated',
+  searchLbl: 'Search', searchPh: 'Search: name, description, repo, service… (e.g. figma, test, seo)',
+  myPicks: 'My picks', dataDate: d => `Data: ${d}`,
+  themeL: {auto:'Theme: system', light:'Theme: light', dark:'Theme: dark'},
+  views: {
+    one: ['Highlights', 'A short, hand-picked list based on popularity and usefulness.'],
+    resmi: ['Official marketplace', "Anthropic's official plugin marketplace (claude-plugins-official). Sorted by real unique installs by default."],
+    dizin: ['Full directory', "Every plugin in Claude's plugin directory, sorted by the source repository's GitHub stars by default. Plugins from the same repository share its stars."],
+    harici: ['Beyond the directory', 'Highly starred projects that are not in the Claude directory: standalone MCP servers, terminal tools, skill collections and resource lists.'],
+    secili: ['My picks', 'The items you ticked. Give them to Claude or share them from here.'],
+  },
+  hView: 'View', hQuick: 'Quick picks', hBasic: 'Filters', hAdv: 'Advanced filters',
+  advShow: 'Show advanced filters', advHide: 'Hide advanced filters',
+  groups: {kat:'Topic', tur:'Component type', veri:'Data access', guven:'Trust', req:'Setup needs', uyum:'Works in', dep:'Team', ob:'Works on', ind:'Industry', la:'Life area', lic:'License', tarih:'Freshness', yildiz:'Popularity', diger:'Other'},
+  ghint: {uyum:'The Claude surfaces it works in, per the Anthropic directory.', req:'Inferred from components for directory plugins; read from the configuration for the official marketplace and outside projects.'},
+  more: n => `+ ${n} more`, less: 'Show less', fsearch: 'Search this list…', clearGroup: 'Clear',
+  yeniLbl: 'Newly added', arsivLbl: 'Include archived repos',
+  results: n => `${n} results`, clearAll: 'Clear all', showN: n => `Show ${n} results`, filtersBtn: n => n ? `Filters (${n})` : 'Filters',
+  sortLbl: 'Sort', gCard: 'Cards', gList: 'List',
+  sorts: {auto:"View's default", stars:'GitHub stars', installs:'Installs', updated:'Recently updated', added:'Newly added', tok:'Lowest context cost', name:'Name (A→Z)'},
+  chipQ: q => `“${q}”`,
+  emptyH: 'No results with these filters', emptyP: 'Try removing one of these filters.',
+  more2: n => `Show more (${n} left)`, loading: 'Loading data…', loadErr: "Couldn't load the data. Try refreshing the page.",
+  introP: n => `<b>${n} items for Claude Code</b> in one catalog: filter by components, data access, setup needs and where they work; sort by GitHub stars and official installs. Tick the ones you want, press <b>Give to Claude</b>, and paste the ready-made install instructions into your own Claude.`,
+  introGuide: 'What are skills, MCP and hooks?', introClose: 'Dismiss',
+  types: {plugin:'Plugin', mcp:'MCP server', arac:'Terminal tool', liste:'Resource list', skill:'Skill pack', marketplace:'Marketplace'},
+  compN: (k, n) => { const b = ({skill:'skill', mcp:'MCP', cmd:'command', agent:'agent', hook:'hook', lsp:'LSP', cli:'CLI'})[k] || k; return `${n} ${b}${n > 1 && !['MCP', 'LSP', 'CLI'].includes(b) ? 's' : ''}`; },
+  sK: {icerik:'Inside', veri:'Data', kurulum:'Setup', uyum:'Works in'},
+  sV: {ic:'Inside Claude', dis:'Out', yerel:'Your computer', unk:'Unknown', none:'—', yok:'No extra setup', remote:'Remote · sign-in', yerelsrv:'Local server'},
+  zoneT: (ad, d) => `${ad}: ${d}`, zst: {w:'works', p:'partly', x:"doesn't work", u:'unknown'},
+  bOfficial:'Official', bOfficialT:"In Anthropic's official plugin marketplace", bAnth:'Anthropic reviewed', bAnthT:'Reviewed by Anthropic',
+  bPartner:'Partner reviewed', bPartnerT:'Reviewed by a verified partner', bNone:'Not reviewed', bNoneT:'Listed in the directory but not reviewed',
+  bFeat:'Highlight', bArch:'Archived', bNew:'New',
+  starsT: (n, sh) => `${n} GitHub stars${sh > 1 ? ` — shared with ${sh} plugins in this repo` : ''}`,
+  installsT: n => `${n} unique installs (official marketplace)`, updatedT: 'Last updated',
+  details: 'Details', copyCmd: 'Copy command', when: 'Good for:', noDesc: 'No description.',
+  pick: n => `Select ${n}`, listT: 'Resource list — read it, nothing to install',
+  col: {nm:'Name', guven:'Trust', icerik:'Inside', veri:'Data', kurulum:'Setup', s:'Stars', ins:'Installs', u:'Updated', sec:'Select'},
+  d: {
+    close:'Close', add:'Add to picks', remove:'Remove from picks', desc:'Description', cond:'Setup conditions', install:'Install',
+    comps:'Components', info:'Details', links:'Links', compsNone:'No component list for this item.', compsErr:"Couldn't load the component list.",
+    services: s => `Sends data to: ${s}`, zones:'Claude surfaces it works in',
+    pre:'prerequisite', main:'install', alt:'alternative', slash:'Claude Code',
+    noCmd:"This item doesn't install with one command; see its GitHub page for the steps.",
+    lic:'License', ver:'Version', added:'Added to directory', upd:'Last updated', stars:'GitHub stars', ins:'Unique installs', tok:'Always-on context', dep:'Team', ind:'Industry', la:'Life area', ob:'Works on', pub:'Publisher', cat:'Topic', type:'Type',
+    shared: n => `repository shared by ${n} plugins`, tokV: n => `≈ ${n} tokens / session`,
+    gh:'GitHub', hp:'Homepage', pp:'Privacy policy', up: r => `Upstream: ${r}`,
+    src:"Sources: components, data access, compatibility and review status come from Anthropic's plugin directory; stars and update dates from the GitHub API; install counts and context cost from Claude Code's official install statistics. Turkish descriptions are written by Codesla.",
+  },
+  selected: n => `${n} selected`, clear: 'Clear', clearQ: 'Clear all picks?', giveBtn: 'Give to Claude →',
+  giveTitle: 'Give to Claude',
+  giveLede: "There are a few ways to have your own Claude install your picks. The easiest: <b>copy the instructions and paste them into Claude Code</b>; Claude does the rest.",
+  hSel: n => `Your picks (${n})`, rmv: 'Remove', tokTotal: n => `Total always-on context (where known): <b>≈ ${n} tokens</b> per session.`,
+  noPicks: "You haven't picked anything yet. Use the boxes on the cards.",
+  otabs: {prompt:'Paste into Claude', terminal:'Terminal commands', slash:'Inside Claude Code', share:'Share'},
+  ohints: {
+    prompt: 'Paste this into Claude Code (terminal, desktop or IDE). Claude checks the prerequisites, installs the plugins and reports back.',
+    terminal: 'Prefer to run the commands yourself? Paste them into a terminal, then restart Claude Code.',
+    slash: "Type these inside Claude Code one line at a time. Lines starting with “!” run in Claude Code's shell mode.",
+    share: 'Anyone who opens this link sees the same picks in their own browser and can give them to their own Claude.',
+  },
+  close: 'Close', copy: 'Copy', download: 'Download (.md)', copied: 'Copied', cmdCopied: 'Command copied',
+  sharedQ: n => `Load the ${n} picks from this link? They will replace your current picks.`, sharedLoaded: n => `Loaded ${n} picks`,
+  foot: g => `<p>The data is refreshed regularly; last updated ${g}. Sources: Anthropic's public plugin directory, Claude Code official install statistics and the GitHub API.</p>
+    <p>This site is not affiliated with Anthropic. Claude is a trademark of Anthropic PBC. Plugins are built by third parties; review the source before you install.</p>
+    <p>Made by <a href="https://codesla.com/" rel="noopener">Codesla</a>.</p>`,
+  dateTitle: 'Sources: Anthropic plugin directory, Claude Code official install statistics, GitHub API',
+  guideTitle: 'Guide: kinds of plugins, installing, and what to watch for',
   guide: `
-    <h3>The pieces of the plugin world</h3>
+    <h4>The pieces of the plugin world</h4>
     <div class="types">
-      <div class="type"><h4>📦 Plugin</h4><p>A package you install with one command. It bundles one or more of the pieces below, comes from a marketplace, and can be switched on and off.</p></div>
-      <div class="type"><h4>🧠 Skill</h4><p>A folder of instructions and scripts that teaches Claude how to do a specific job. It loads only when the topic comes up, so it takes little context.</p></div>
-      <div class="type"><h4>🔌 MCP server</h4><p>Connects Claude to an outside service (GitHub, Figma, Slack, a browser…). Either remote (you sign in) or local (runs with Node/Python).</p></div>
-      <div class="type"><h4>🤖 Subagent</h4><p>A helper Claude with its own context for one specialty: code reviewer, test writer, architect…</p></div>
-      <div class="type"><h4>⚡ Command</h4><p>A ready-made workflow you call with a slash, such as <code>/commit</code> or <code>/code-review</code>.</p></div>
-      <div class="type"><h4>🪝 Hook</h4><p>A rule or script that runs automatically at set moments: when a session starts, before a file is written, after a command runs…</p></div>
-      <div class="type"><h4>🔤 LSP (language server)</h4><p>Gives Claude IDE smarts such as go-to-definition and type errors. The language's server program must be installed separately.</p></div>
-      <div class="type"><h4>🎨 Output style</h4><p>Changes how Claude writes: explanatory, teaching, concise…</p></div>
+      <div class="type">${ic('pkg')}<div><h5>Plugin</h5><p>A package you install with one command. It bundles one or more of the pieces below, comes from a marketplace, and can be switched on and off.</p></div></div>
+      <div class="type">${ic('skill')}<div><h5>Skill</h5><p>A folder of instructions and scripts that teaches Claude how to do a specific job. It loads only when the topic comes up, so it takes little context.</p></div></div>
+      <div class="type">${ic('mcp')}<div><h5>MCP server</h5><p>Connects Claude to an outside service (GitHub, Figma, Slack, a browser…). Either remote (you sign in) or local (runs with Node/Python).</p></div></div>
+      <div class="type">${ic('agent')}<div><h5>Subagent</h5><p>A helper Claude with its own context for one specialty: code reviewer, test writer, architect…</p></div></div>
+      <div class="type">${ic('cmd')}<div><h5>Command</h5><p>A ready-made workflow you call with a slash, such as <code>/commit</code> or <code>/code-review</code>.</p></div></div>
+      <div class="type">${ic('hook')}<div><h5>Hook</h5><p>A rule or script that runs automatically at set moments: when a session starts, before a file is written, after a command runs…</p></div></div>
+      <div class="type">${ic('lsp')}<div><h5>LSP (language server)</h5><p>Gives Claude IDE smarts such as go-to-definition and type errors. The language's server program must be installed separately.</p></div></div>
+      <div class="type">${ic('palette')}<div><h5>Output style</h5><p>Changes how Claude writes: explanatory, teaching, concise…</p></div></div>
     </div>
-    <h3>How it works</h3>
+    <h4>Reading the setup strip</h4>
+    <div class="types">
+      <div class="type">${ic('layers')}<div><h5>Inside</h5><p>How many skills, MCP servers, commands, agents or hooks the plugin contains.</p></div></div>
+      <div class="type">${ic('shield')}<div><h5>Data</h5><p><b>Inside Claude</b>: no data leaves. <b>Out</b>: data goes to a service (e.g. asana.com). <b>Your computer</b>: runs a local program.</p></div></div>
+      <div class="type">${ic('wrench')}<div><h5>Setup</h5><p>Whether it needs extra software such as Node.js, uv or Docker, or an API key.</p></div></div>
+      <div class="type">${ic('auto')}<div><h5>Works in</h5><p>Four boxes: Claude Code, Cowork, Claude.ai, Desktop. Filled = works, half = partly, empty = doesn't work, dashed = unknown.</p></div></div>
+    </div>
+    <h4>How it works</h4>
     <div class="steps">
       <div class="step"><b>1 · Pick</b><span>Tick the boxes on the cards. Your picks are saved in this browser and survive closing the page.</span></div>
       <div class="step"><b>2 · Give to Claude</b><span>Press <b>Give to Claude</b> in the bottom bar to get install instructions, terminal commands and a share link.</span></div>
       <div class="step"><b>3 · Install</b><span>Paste the instructions into Claude Code; Claude checks the prerequisites and installs the plugins. Restart Claude Code when it's done.</span></div>
     </div>
     <div class="alerts">
-      <div class="alert warn"><b>Yellow tags need extra software</b>Plugins tagged “Node.js / uv required” and the like won't work unless those programs are installed on your computer.</div>
+      <div class="alert warn"><b>Mustard tags need extra software</b>Plugins tagged “Node.js / uv” and the like won't work unless those programs are installed on your computer.</div>
       <div class="alert info"><b>Context cost matters</b>“Always-on context” is the tokens spent in every session. Lots of plugins make Claude slower and pricier; pick a few that earn their keep.</div>
       <div class="alert bad"><b>Plugins run code</b>Community plugins tagged “Not reviewed” have not been vetted by Anthropic. A high star count alone is no guarantee of safety.</div>
     </div>`,
-  tabs: {
-    one: ['Highlights', 'A short, hand-picked list based on popularity and usefulness.'],
-    resmi: ['Official marketplace · installs', "Anthropic's official plugin marketplace (claude-plugins-official), ranked by real unique installs — the most reliable measure of popularity."],
-    dizin: ['Full directory · GitHub ★', "Every plugin in Claude's plugin directory, ranked by the source repository's GitHub stars. When one repository holds several plugins, they share its stars."],
-    harici: ['Beyond the directory · MCP & tools', 'Highly starred projects that are not in the Claude directory: standalone MCP servers, terminal tools, skill collections and resource lists.'],
-    secili: ['My picks', 'The items you ticked.'],
-  },
-  results: n => `${n} results`, empty: 'No results with these filters.', more: n => `Show more (${n} left)`, loading: 'Loading data…',
-  loadErr: "Couldn't load the data. Try refreshing the page.",
-  searchPh: 'Search: name, description, repo… (e.g. github, test, figma, seo)', catAria: 'Category', sortAria: 'Sort', allCats: 'All categories',
-  sorts: {auto:"Tab's default", stars:'GitHub stars', installs:'Installs', updated:'Recently updated', tok:'Lowest context cost', name:'Name (A→Z)'},
-  fReviewed: 'Reviewed only', fEasy: 'No extra setup', fTr: 'Turkish description',
-  types: {plugin:'Plugin', mcp:'MCP server', arac:'Terminal tool', liste:'Resource list', skill:'Skill pack', marketplace:'Marketplace'},
-  comp: {skill:'skill', agent:'subagent', cmd:'command', hook:'hook', mcp:'MCP', lsp:'LSP'},
-  bOfficial: 'Official marketplace', bOfficialT: "In Anthropic's official plugin marketplace", bAnth: 'Reviewed by Anthropic', bAnthT: 'Reviewed by Anthropic',
-  bPartner: 'Partner reviewed', bPartnerT: 'Reviewed by a verified partner', bNone: 'Not reviewed', bNoneT: 'Listed in the directory but not reviewed',
-  bFeat: 'Highlight', bArch: 'Archived repo',
-  starsT: (n, sh) => `${n} GitHub stars${sh > 1 ? ` — shared with ${sh} plugins in this repo` : ''}`, shared: n => `(shared by ${n} plugins)`,
-  upstream: r => `upstream (${r})`, upstreamT: r => `The project this plugin wraps: ${r}`,
-  installs: 'installs', installsT: n => `${n} unique installs (official marketplace)`, updatedT: 'Last updated',
-  tok: n => `Always-on context ≈ ${n} tokens`, tokT: 'Approximate tokens added to every session (Opus); more loads when it is used',
-  req: {node:'Node.js required', uv:'uv (Python) required', docker:'Docker required', remote:'Remote server · sign-in', key:'API key / token required'},
-  reqBin: b => `Requires: ${b}`, reqBinT: 'This program must be installed separately',
-  noDesc: 'No description.', when: 'Good for:', copyCmd: 'Copy', listT: 'Resource list — read it, nothing to install',
-  pick: n => `Select ${n}`,
-  selected: n => `${n} selected`, clear: 'Clear', clearQ: 'Clear all picks?', giveBtn: 'Give to Claude →',
-  giveTitle: 'Give to Claude',
-  giveLede: "There are a few ways to have your own Claude install your picks. The easiest: <b>copy the instructions and paste them into Claude Code</b>; Claude does the rest.",
-  hSel: n => `Your picks (${n})`, remove: 'Remove', tokTotal: n => `Total always-on context (where known): <b>≈ ${n} tokens</b> per session.`,
-  otabs: {prompt:'Paste into Claude', terminal:'Terminal commands', slash:'Inside Claude Code', share:'Share'},
-  ohints: {
-    prompt: 'Paste this into Claude Code (terminal, desktop or IDE). Claude checks the prerequisites, installs the plugins and reports back.',
-    terminal: "Prefer to run the commands yourself? Paste them into a terminal, then restart Claude Code.",
-    slash: 'Type these inside Claude Code one line at a time. Lines starting with “!” run in Claude Code\'s shell mode.',
-    share: 'Anyone who opens this link sees the same picks in their own browser and can give them to their own Claude.',
-  },
-  close: 'Close', copy: 'Copy', download: 'Download (.md)', copied: 'Copied', cmdCopied: 'Command copied',
-  sharedQ: n => `Load the ${n} picks from this link? They will replace your current picks.`, sharedLoaded: n => `Loaded ${n} picks`,
-  foot: (g) => `<p>The data is refreshed regularly; last updated ${g}. Sources: Anthropic's public plugin directory, Claude Code official install statistics and the GitHub API.</p>
-    <p>This site is not affiliated with Anthropic. Claude is a trademark of Anthropic PBC. Plugins are built by third parties; review the source before you install.</p>
-    <p>Made by <a href="https://codesla.com/" rel="noopener">Codesla</a>.</p>`,
   prompt: {
     head: 'Please install the following Claude Code plugins and tools for me. (List: Claude Plugin Atlas, ai.codesla.com)',
     rules: [
@@ -445,10 +848,10 @@ en: {
       'Check the prerequisites first. If a program is missing, ask me before installing it.',
       "Ask me for any API key or token that's needed; don't write keys to files in plain text or repeat them in the chat.",
       "If an install fails, try the “alternative” command when there is one; if that fails too, follow the install steps on the plugin's GitHub page.",
-      'At the end, briefly report what was installed, what wasn\'t and why, and remind me to restart Claude Code so the plugins load.',
+      "At the end, briefly report what was installed, what wasn't and why, and remind me to restart Claude Code so the plugins load.",
     ],
     hRules: 'Rules:', hPre: 'Prerequisites:', hMkt: 'Marketplaces to add first:', hItems: 'To install:', hRead: 'Reading / reference (nothing to install):',
-    alt: 'alternative', note: 'note', why: 'good for',
+    alt: 'alternative', note: 'note', noCmd: 'See its GitHub page for install steps.',
   },
   preNotes: {
     node: 'Node.js (npx) — needed by some MCP servers.', uv: 'uv (Python package tool) — needed by some MCP servers.',
@@ -466,7 +869,7 @@ en: {
   loc: 'en-US',
 }};
 
-/* ------------------------------------------------------------ dil */
+/* ------------------------------------------------------------ dil, biçim */
 function ilkDil(){
   const p = new URLSearchParams(location.search).get('lang');
   if (p === 'tr' || p === 'en') return p;
@@ -476,11 +879,427 @@ function ilkDil(){
 }
 let dil = ilkDil();
 let L = T[dil];
-const kat = k => (KAT[k] || [k, k])[dil === 'tr' ? 0 : 1];
+const di = () => dil === 'tr' ? 0 : 1;
+const kat = k => (KAT[k] || [k, k])[di()];
+const insan = s => String(s).replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const deger = (g, v) => g === 'kat' ? kat(v) : (D[g] && D[g][v] ? D[g][v][di()] : insan(v));
+const reqAd = r => r === 'yerelsrv' ? L.sV.yerelsrv : deger('req', r);
 const sayi = n => L.nf(n, true);
 const tam = n => L.nf(n, false);
 const tarih = s => { if (!s) return '—'; const d = new Date(s); return isNaN(d) ? '—' : d.toLocaleDateString(L.loc, {day:'numeric', month:'short', year:'numeric'}); };
 
+/* ------------------------------------------------------------ durum */
+const GRUP = ['kat', 'tur', 'veri', 'guven', 'req', 'uyum', 'dep', 'ob', 'ind', 'la', 'lic'];
+const TEMEL = ['kat', 'tur', 'veri', 'guven', 'req'];
+const GELISMIS = ['uyum', 'dep', 'ob', 'ind', 'la', 'lic'];
+const SABIT_SIRA = {veri:['ic', 'dis', 'yerel', '?'], guven:['anthropic', 'partner', 'resmi', 'yok', 'harici'], req:['yok', 'node', 'uv', 'docker', 'bin', 'key', 'remote', 'yerelsrv'], uyum:['cc', 'cw', 'ai', 'dt'], lic:['mit', 'apache', 'acik', 'tescilli', 'yok']};
+const ARAMALI = new Set(['ob', 'ind', 'la', 'kat']);
+const ILK = 8;
+
+let A = null, byId = new Map();
+function yeniDurum(){ return {v:'one', q:'', f:Object.fromEntries(GRUP.map(g => [g, new Set()])), tarih:'', yildiz:'', hz:new Set(), yeni:false, arsiv:false, sirala:'auto', n:SAYFA}; }
+const st = yeniDurum();
+let gor = localStorage.getItem('atlas-gor') === 'liste' ? 'liste' : 'kart';
+let gelismis = localStorage.getItem('atlas-gelismis') === '1';
+let tema = localStorage.getItem('atlas-tema') || 'auto';
+let secim = new Set(JSON.parse(localStorage.getItem('atlas-secim') || '[]'));
+const acikGrup = new Set(TEMEL.concat(['uyum', 'tarih', 'yildiz', 'diger']));
+const genis = new Set();
+const fAra = {};
+let cikti = 'prompt';
+
+const VIEWS = [
+  {k:'one',    i:'feat',   f: it => it.o != null, sort:'curated'},
+  {k:'resmi',  i:'shield', f: it => it.src.includes('resmi'), sort:'installs'},
+  {k:'dizin',  i:'layers', f: it => it.src.includes('dizin'), sort:'stars'},
+  {k:'harici', i:'globe',  f: it => it.src.length === 1 && it.src[0] === 'harici', sort:'stars'},
+  {k:'secili', i:'check',  f: it => secim.has(it.id), sort:'curated'},
+];
+const view = () => VIEWS.find(v => v.k === st.v) || VIEWS[0];
+
+/* ------------------------------------------------------------ öğe hazırlığı */
+const KURULUM_GEREK = new Set(['node', 'uv', 'docker', 'bin', 'yerelsrv']);
+function hazirla(it){
+  const comp = it.comp || {};
+  const tur = Object.keys(comp).filter(k => comp[k] > 0 && D.tur[k]);
+  if (it.t === 'mcp' && !tur.includes('mcp')) tur.push('mcp');
+  if (it.t === 'skill' && !tur.includes('skill')) tur.push('skill');
+  if (it.t === 'arac') tur.push('cli');
+  if (it.t === 'marketplace') tur.push('pazar');
+  if (it.t === 'liste') tur.push('liste');
+  const ac = it.ac || [];
+  const veri = ac.length ? ac.slice() : ['?'];
+  const guven = [];
+  if (it.rv === 'anthropic') guven.push('anthropic');
+  if (it.rv === 'partner') guven.push('partner');
+  if (it.src.includes('resmi')) guven.push('resmi');
+  if (it.src.includes('dizin') && !it.rv && !it.src.includes('resmi')) guven.push('yok');
+  if (it.src.length === 1 && it.src[0] === 'harici') guven.push('harici');
+  /* Kurulum gereksinimi: bilinen req + dizin bileşenlerinden çıkarım */
+  const req = new Set();
+  for (const r of it.req || []) req.add(r.startsWith('bin:') ? 'bin' : r);
+  if (comp.mcp && ac.includes('yerel') && !['node', 'uv', 'docker', 'bin'].some(r => req.has(r))) req.add('yerelsrv');
+  if (comp.mcp && ac.includes('dis')) req.add('remote');
+  const kurmali = [...req].some(r => KURULUM_GEREK.has(r)) || comp.lsp > 0;
+  const bilinir = it.src.includes('resmi') || it.src.includes('dizin') || it.src[0] === 'harici';
+  if (!kurmali && it.t !== 'liste' && bilinir && (it.t !== 'mcp' || (it.req || []).length)) req.add('yok');
+  const yz = it.uy || '';
+  const uyum = [];
+  ['cc', 'cw', 'ai', 'dt'].forEach((k, i) => { if (yz[i] === 'w' || yz[i] === 'p') uyum.push(k); });
+  if (!yz && it.src.includes('resmi')) uyum.push('cc');
+  let lic = [];
+  if (it.lic){
+    const l = it.lic.toUpperCase();
+    lic = [l === 'MIT' ? 'mit' : /^APACHE/.test(l) ? 'apache' : /PROPRIETARY|UNLICENSED|LICENSEREF/.test(l) ? 'tescilli' : 'acik'];
+  } else if (it.src.includes('dizin')) lic = ['yok'];
+  const reqS = SABIT_SIRA.req.filter(r => req.has(r));
+  it._f = {kat:[it.c], tur, veri, guven, req:reqS, uyum, dep: it.dep ? [it.dep] : [], ob: it.ob || [], ind: it.ind ? [it.ind] : [], la: it.la ? [it.la] : [], lic};
+  it._kolay = req.has('yok');
+  it._ic = ac.length > 0 && !ac.includes('dis');
+  it._onayli = !!it.rv || it.src.includes('resmi');
+  it._gun = it.u ? (Date.now() - new Date(it.u)) / 864e5 : null;
+}
+function aramaIndeksi(){
+  for (const it of A.items) it._s = [it.n, it.tr, it.en, it.ne, it.ne_en, it.r, it.pub, kat(it.c), it.c,
+    ...it._f.tur.map(t => deger('tur', t)), ...(it.sv || []), it.dep, ...(it.ob || [])].join(' ').toLocaleLowerCase(L.loc);
+}
+
+/* ------------------------------------------------------------ filtreleme */
+function tekGecer(it, q){
+  if (q.length && !q.every(p => it._s.includes(p))) return false;
+  if (st.hz.has('kolay') && !it._kolay) return false;
+  if (st.hz.has('onayli') && !it._onayli) return false;
+  if (st.hz.has('ic') && !it._ic) return false;
+  if (st.hz.has('tr') && dil === 'tr' && !it.tr) return false;
+  if (st.yeni && !it.yeni) return false;
+  if (!st.arsiv && it.arsiv && st.v !== 'secili') return false;
+  if (st.tarih){
+    if (it._gun == null) return false;
+    if (st.tarih === 'eski' ? it._gun <= 365 : it._gun > +st.tarih) return false;
+  }
+  if (st.yildiz && !((it.s || 0) >= +st.yildiz)) return false;
+  return true;
+}
+function grupGecer(it, g){
+  const sec = st.f[g];
+  if (!sec.size) return true;
+  return it._f[g].some(v => sec.has(v));
+}
+/* Sonuçlar ve her grubun sayıları tek geçişte: bir grubun sayısı, o grup dışındaki filtrelerle hesaplanır. */
+function hesapla(){
+  const vw = view();
+  const q = st.q.trim().toLocaleLowerCase(L.loc).split(/\s+/).filter(Boolean);
+  const sonuc = [], sayac = Object.fromEntries(GRUP.map(g => [g, new Map()]));
+  const gorunum = new Map(VIEWS.map(v => [v.k, 0]));
+  for (const it of A.items){
+    if (!tekGecer(it, q)) continue;
+    let kalan = null, kalanSay = 0;
+    for (const g of GRUP) if (!grupGecer(it, g)){ kalanSay++; kalan = g; if (kalanSay > 1) break; }
+    if (!kalanSay) for (const v of VIEWS) if (v.f(it)) gorunum.set(v.k, gorunum.get(v.k) + 1);
+    if (!vw.f(it)) continue;
+    if (!kalanSay){
+      sonuc.push(it);
+      for (const g of GRUP) for (const v of it._f[g]) sayac[g].set(v, (sayac[g].get(v) || 0) + 1);
+    } else if (kalanSay === 1){
+      for (const v of it._f[kalan]) sayac[kalan].set(v, (sayac[kalan].get(v) || 0) + 1);
+    }
+  }
+  return {sonuc: sirala(sonuc), sayac, gorunum};
+}
+function sirala(Ls){
+  const s = st.sirala === 'auto' ? view().sort : st.sirala;
+  const cmp = {
+    curated: (a, b) => (a.o ?? 1e9) - (b.o ?? 1e9) || (b.ins || 0) - (a.ins || 0) || (b.s || 0) - (a.s || 0),
+    stars:   (a, b) => (b.s || 0) - (a.s || 0) || (b.ins || 0) - (a.ins || 0),
+    installs:(a, b) => (b.ins || 0) - (a.ins || 0) || (b.s || 0) - (a.s || 0),
+    updated: (a, b) => String(b.u || '').localeCompare(String(a.u || '')),
+    added:   (a, b) => String(b.ek || '').localeCompare(String(a.ek || '')) || (b.s || 0) - (a.s || 0),
+    tok:     (a, b) => (a.tok ?? 1e9) - (b.tok ?? 1e9) || (b.ins || 0) - (a.ins || 0),
+    name:    (a, b) => a.n.localeCompare(b.n, L.loc),
+  }[s] || (() => 0);
+  return Ls.sort(cmp);
+}
+function filtreSayisi(){
+  let n = st.hz.size + (st.tarih ? 1 : 0) + (st.yildiz ? 1 : 0) + (st.yeni ? 1 : 0) + (st.arsiv ? 1 : 0);
+  for (const g of GRUP) n += st.f[g].size;
+  return n;
+}
+const filtresiz = () => !filtreSayisi() && !st.q.trim();
+
+/* ------------------------------------------------------------ adres çubuğu */
+function urlYaz(){
+  const p = new URLSearchParams();
+  if (new URLSearchParams(location.search).get('lang') || dil === 'en') p.set('lang', dil);
+  if (st.v !== 'one') p.set('v', st.v);
+  if (st.q.trim()) p.set('q', st.q.trim());
+  for (const g of GRUP) if (st.f[g].size) p.set(g, [...st.f[g]].join(','));
+  if (st.hz.size) p.set('hz', [...st.hz].join(','));
+  if (st.tarih) p.set('tarih', st.tarih);
+  if (st.yildiz) p.set('yildiz', st.yildiz);
+  if (st.yeni) p.set('yeni', '1');
+  if (st.arsiv) p.set('arsiv', '1');
+  if (st.sirala !== 'auto') p.set('sirala', st.sirala);
+  const qs = p.toString().replace(/%2C/g, ',');
+  const yeni = location.pathname + (qs ? '?' + qs : '') + location.hash;
+  if (yeni !== location.pathname + location.search + location.hash) history.replaceState(null, '', yeni);
+}
+function urlOku(){
+  const p = new URLSearchParams(location.search);
+  const v = p.get('v'); if (VIEWS.some(x => x.k === v)) st.v = v;
+  st.q = p.get('q') || '';
+  for (const g of GRUP) st.f[g] = new Set((p.get(g) || '').split(',').filter(Boolean));
+  st.hz = new Set((p.get('hz') || '').split(',').filter(x => D.hz[x]));
+  st.tarih = D.tarih[p.get('tarih')] ? p.get('tarih') : '';
+  st.yildiz = D.yildiz[p.get('yildiz')] ? p.get('yildiz') : '';
+  st.yeni = p.get('yeni') === '1';
+  st.arsiv = p.get('arsiv') === '1';
+  st.sirala = L.sorts[p.get('sirala')] ? p.get('sirala') : 'auto';
+  if ([...GELISMIS].some(g => st.f[g].size) || st.tarih || st.yildiz || st.yeni || st.arsiv) gelismis = true;
+}
+
+/* ------------------------------------------------------------ yardımcılar */
+function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove('show'), 1800); }
+function eskiKopya(metin, bitti){
+  const ta = document.createElement('textarea'); ta.value = metin; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); bitti(); } finally { ta.remove(); }
+}
+function kopyala(metin, mesaj){
+  const bitti = () => toast(mesaj || L.copied);
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(metin).then(bitti, () => eskiKopya(metin, bitti));
+  eskiKopya(metin, bitti);
+}
+function repoUrl(x){ return x.r ? `https://github.com/${x.r}${x.rp ? '/tree/HEAD/' + x.rp : ''}` : ''; }
+function aciklama(it){ return dil === 'tr' ? (it.tr || '') : (it.en || ''); }
+function renkNo(s){ let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 6; }
+function avatar(it){
+  const harf = (it.n || '?').trim().charAt(0).toLocaleUpperCase(L.loc);
+  if (it.ik) return `<span class="av" data-harf="${esc(harf)}" data-renk="c${renkNo(it.c)}"><img src="${IKON(it.ik)}" alt="" loading="lazy" decoding="async" width="36" height="36"></span>`;
+  return `<span class="av c${renkNo(it.c)}" aria-hidden="true">${esc(harf)}</span>`;
+}
+
+/* ------------------------------------------------------------ kurulum şeridi */
+function hucreIcerik(it){
+  const comp = Object.entries(it.comp || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  if (comp.length){
+    const top = comp.slice(0, 2).map(([k, v]) => L.compN(k, v)).join(' · ') + (comp.length > 2 ? ` +${comp.length - 2}` : '');
+    return {c:'', i: COMP_IKON[comp[0][0]] || 'layers', t:top, full: comp.map(([k, v]) => L.compN(k, v)).join(' · ')};
+  }
+  if (it.t !== 'plugin') return {c:'', i: {mcp:'mcp', arac:'cli', liste:'info', skill:'skill', marketplace:'pkg'}[it.t] || 'pkg', t: L.types[it.t] || it.t};
+  return {c:'unk', i:'layers', t:L.sV.none};
+}
+function hucreVeri(it){
+  const ac = it.ac || [];
+  if (ac.includes('dis')){
+    const s = (it.sv || [])[0];
+    const kisa = s ? s.replace(/^(mcp|api|www)\./, '') : '';
+    return {c:'out', i:'out', t: kisa ? `${L.sV.dis}: ${kisa}` : deger('veri', 'dis'), full: (it.sv || []).length ? L.d.services(it.sv.join(', ')) : deger('veri', 'dis')};
+  }
+  if (ac.includes('yerel')) return {c:'loc', i:'laptop', t:L.sV.yerel, full: deger('veri', 'yerel')};
+  if (ac.includes('ic')) return {c:'ok', i:'shield', t:L.sV.ic, full: deger('veri', 'ic')};
+  return {c:'unk', i:'shield', t:L.sV.unk};
+}
+function hucreKurulum(it){
+  const r = it._f.req;
+  const gerek = r.filter(x => KURULUM_GEREK.has(x));
+  if (gerek.length) return {c:'req', i:'wrench', t: reqAd(gerek[0]) + (gerek.length > 1 ? ` +${gerek.length - 1}` : ''), full: r.map(reqAd).join(', ')};
+  if (r.includes('key')) return {c:'req', i:'key', t:deger('req', 'key'), full: r.map(reqAd).join(', ')};
+  if (r.includes('remote')) return {c:'out', i:'globe', t:L.sV.remote, full: deger('req', 'remote')};
+  if (r.includes('yok')) return {c:'ok', i:'check', t:L.sV.yok};
+  return {c:'unk', i:'wrench', t:L.sV.unk};
+}
+const zcls = ch => ch === 'w' ? 'w' : ch === 'p' ? 'p' : ch === 'x' ? 'x' : 'u';
+const yuzeyler = it => it.uy || (it.src.includes('resmi') ? 'w???' : '????');
+function bolgeler(it){
+  const yz = yuzeyler(it);
+  const ad = ['cc', 'cw', 'ai', 'dt'];
+  const parca = ad.map((k, i) => zcls(yz[i]));
+  const etiket = ad.map((k, i) => L.zoneT(deger('uyum', k), L.zst[parca[i]])).join(', ');
+  return `<span class="zones" role="img" aria-label="${esc(etiket)}" title="${esc(etiket)}">${parca.map(c => `<i class="${c}"></i>`).join('')}</span>`;
+}
+function serit(it){
+  const h = [['icerik', hucreIcerik(it)], ['veri', hucreVeri(it)], ['kurulum', hucreKurulum(it)]];
+  return `<div class="strip">${h.map(([k, x]) => `<div class="cell ${x.c}"><span class="k">${esc(L.sK[k])}</span><span class="v" title="${esc(x.full || x.t)}">${ic(x.i)}<span>${esc(x.t)}</span></span></div>`).join('')}<div class="cell"><span class="k">${esc(L.sK.uyum)}</span><span class="v">${bolgeler(it)}</span></div></div>`;
+}
+
+/* ------------------------------------------------------------ rozetler */
+function guvenRozeti(it){
+  if (it.rv === 'anthropic') return `<span class="b anth" title="${esc(L.bAnthT)}">${ic('shield')}${esc(L.bAnth)}</span>`;
+  if (it.rv === 'partner') return `<span class="b part" title="${esc(L.bPartnerT)}">${ic('shield')}${esc(L.bPartner)}</span>`;
+  if (it.src.includes('resmi')) return `<span class="b off" title="${esc(L.bOfficialT)}">${ic('shield')}${esc(L.bOfficial)}</span>`;
+  if (it.src.includes('dizin')) return `<span class="b none" title="${esc(L.bNoneT)}">${esc(L.bNone)}</span>`;
+  return '';
+}
+function rozetler(it, hep){
+  return [
+    guvenRozeti(it),
+    it.src.includes('resmi') && it.rv ? `<span class="b off" title="${esc(L.bOfficialT)}">${esc(L.bOfficial)}</span>` : '',
+    `<span class="b">${esc(L.types[it.t] || it.t)}</span>`,
+    `<span class="b">${esc(kat(it.c))}</span>`,
+    it.o != null && (hep || st.v !== 'one') ? `<span class="b feat">${ic('feat')}${esc(L.bFeat)}</span>` : '',
+    it.yeni ? `<span class="b new">${esc(L.bNew)}</span>` : '',
+    it.arsiv ? `<span class="b arch">${ic('archive')}${esc(L.bArch)}</span>` : '',
+  ].join('');
+}
+
+/* ------------------------------------------------------------ kart & satır */
+function kart(it, sira){
+  const sel = secim.has(it.id);
+  const asil = aciklama(it), yedek = dil === 'tr' ? it.en : it.tr;
+  const desc = asil ? `<p class="desc">${esc(asil)}</p>`
+    : `<p class="desc alt"><span class="lt">${dil === 'tr' ? 'EN' : 'TR'}</span>${esc(yedek || L.noDesc)}</p>`;
+  const ne = dil === 'tr' ? it.ne : it.ne_en, uy = dil === 'tr' ? it.uyari : it.uyari_en;
+  const cmd = [...(it.pre || []), ...(it.cmd || [])].join('\n');
+  const m = [];
+  if (it.s != null) m.push(`<span class="m" title="${esc(L.starsT(tam(it.s), it.sh))}">${ic('star')}<b>${sayi(it.s)}</b></span>`);
+  if (it.ins != null) m.push(`<span class="m" title="${esc(L.installsT(tam(it.ins)))}">${ic('down')}<b>${sayi(it.ins)}</b></span>`);
+  if (it.u) m.push(`<span class="m" title="${esc(L.updatedT)}">${ic('clock')}${tarih(it.u)}</span>`);
+  return `<article class="card ${sel ? 'sel' : ''}" data-id="${esc(it.id)}">
+    <div class="chead">
+      <input type="checkbox" class="pick" ${sel ? 'checked' : ''} ${it.t === 'liste' ? `title="${esc(L.listT)}"` : ''} aria-label="${esc(L.pick(it.n))}">
+      ${avatar(it)}
+      <div class="ttl"><button type="button" class="nm" data-detail="${esc(it.id)}">${esc(it.n)}</button><span class="repo">${esc(it.r ? it.r + (it.rp ? '/' + it.rp : '') : (it.pub || ''))}</span></div>
+      ${sira != null ? `<span class="rank">#${sira}</span>` : ''}
+    </div>
+    <div class="badges">${rozetler(it)}</div>
+    ${desc}
+    ${ne ? `<p class="use"><b>${esc(L.when)}</b> ${esc(ne)}</p>` : ''}
+    ${uy ? `<div class="warnline">${ic('alert')}<span>${esc(uy)}</span></div>` : ''}
+    ${serit(it)}
+    <div class="cfoot">${m.join('')}<span class="sp">
+      <button type="button" class="btn ghost sm" data-detail="${esc(it.id)}">${esc(L.details)}</button>
+      ${cmd ? `<button type="button" class="btn icon sm" data-copy="${esc(cmd)}" title="${esc(L.copyCmd)}" aria-label="${esc(L.copyCmd)}">${ic('copy')}</button>` : ''}
+    </span></div>
+  </article>`;
+}
+const etiket = x => `<span class="tag ${x.c}" title="${esc(x.full || x.t)}">${ic(x.i)}${esc(x.t)}</span>`;
+function satir(it){
+  const sel = secim.has(it.id);
+  return `<tr class="${sel ? 'sel' : ''}" data-id="${esc(it.id)}">
+    <td><input type="checkbox" class="pick" ${sel ? 'checked' : ''} aria-label="${esc(L.pick(it.n))}"></td>
+    <td><button type="button" class="nm" data-detail="${esc(it.id)}">${esc(it.n)}</button><span class="repo">${esc(it.r || it.pub || '')}</span></td>
+    <td>${guvenRozeti(it) || '<span class="b none">—</span>'}</td>
+    <td>${etiket(hucreIcerik(it))}</td>
+    <td>${etiket(hucreVeri(it))}</td>
+    <td>${etiket(hucreKurulum(it))}</td>
+    <td class="r">${it.s != null ? sayi(it.s) : '—'}</td>
+    <td class="r">${it.ins != null ? sayi(it.ins) : '—'}</td>
+    <td class="r">${it.u ? tarih(it.u) : '—'}</td>
+  </tr>`;
+}
+function tabloBasligi(){
+  const s = st.sirala === 'auto' ? view().sort : st.sirala;
+  const th = (lbl, sortKey, r) => {
+    if (!sortKey) return `<th${r ? ' class="r"' : ''}>${esc(lbl)}</th>`;
+    const on = s === sortKey;
+    return `<th class="${r ? 'r' : ''}" ${on ? `aria-sort="${sortKey === 'name' ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${sortKey}">${esc(lbl)}${on ? ic('chev') : ''}</button></th>`;
+  };
+  return `<thead><tr><th><span class="sr">${esc(L.col.sec)}</span></th>${th(L.col.nm, 'name')}${th(L.col.guven)}${th(L.col.icerik)}${th(L.col.veri)}${th(L.col.kurulum)}${th(L.col.s, 'stars', 1)}${th(L.col.ins, 'installs', 1)}${th(L.col.u, 'updated', 1)}</tr></thead>`;
+}
+
+/* ------------------------------------------------------------ sol menü */
+function railCiz(h){
+  const ae = document.activeElement;
+  const odak = ae && ae.closest && ae.closest('#rail') ? (ae.dataset.key || null) : null;
+  const imlec = odak && ae.selectionStart != null ? ae.selectionStart : null;
+  const ustY = $('#rail').scrollTop;
+  const vHtml = VIEWS.map(v => `<button type="button" class="view" data-view="${v.k}" ${v.k === st.v ? 'aria-current="page"' : ''} data-key="view-${v.k}">${ic(v.i)}<span>${esc(L.views[v.k][0])}</span><span class="c">${tam(v.k === 'secili' ? secim.size : h.gorunum.get(v.k))}</span></button>`).join('');
+  const qHtml = Object.keys(D.hz).filter(k => k !== 'tr' || dil === 'tr').map(k => `<button type="button" class="qbtn" data-hz="${k}" aria-pressed="${st.hz.has(k)}" data-key="hz-${k}">${ic('check')}${esc(deger('hz', k))}</button>`).join('');
+  const grupHtml = g => {
+    const sec = st.f[g], say = h.sayac[g];
+    let vals = [...new Set([...say.keys(), ...sec])];
+    if (SABIT_SIRA[g]) vals = SABIT_SIRA[g].filter(v => vals.includes(v));
+    else vals.sort((a, b) => (say.get(b) || 0) - (say.get(a) || 0) || deger(g, a).localeCompare(deger(g, b), L.loc));
+    const tumu = vals.length;
+    const ara = (fAra[g] || '').trim().toLocaleLowerCase(L.loc);
+    if (ara) vals = vals.filter(v => deger(g, v).toLocaleLowerCase(L.loc).includes(ara));
+    const hepsi = genis.has(g) || ara;
+    const gorunen = hepsi ? vals : vals.slice(0, ILK).concat(vals.slice(ILK).filter(v => sec.has(v)));
+    const kalan = vals.length - gorunen.length;
+    if (!tumu && !sec.size) return '';
+    const opts = gorunen.map(v => {
+      const n = say.get(v) || 0;
+      const ipucu = g === 'veri' ? `<small>${esc(VERI_IPUCU[v][di()])}</small>` : '';
+      return `<label class="opt ${n ? '' : 'zero'}"><input type="checkbox" data-g="${g}" data-v="${esc(v)}" data-key="f-${g}-${esc(v)}" ${sec.has(v) ? 'checked' : ''}><span class="t">${esc(deger(g, v))}${ipucu}</span><span class="n">${tam(n)}</span></label>`;
+    }).join('');
+    return `<details class="facet" data-grup="${g}" ${acikGrup.has(g) ? 'open' : ''}>
+      <summary data-key="s-${g}">${ic('chev', 'chev')}<span>${esc(L.groups[g])}</span>${sec.size ? `<span class="on">${sec.size}</span>` : ''}</summary>
+      <div class="fbody">
+        ${L.ghint[g] ? `<p class="fhint">${esc(L.ghint[g])}</p>` : ''}
+        ${ARAMALI.has(g) && tumu > ILK ? `<input class="fsearch" type="search" data-fara="${g}" data-key="fa-${g}" value="${esc(fAra[g] || '')}" placeholder="${esc(L.fsearch)}" aria-label="${esc(L.groups[g] + ': ' + L.fsearch)}">` : ''}
+        ${opts}
+        ${kalan > 0 ? `<button type="button" class="fmore" data-genis="${g}" data-key="m-${g}">${esc(L.more(kalan))}</button>` : (genis.has(g) && vals.length > ILK && !ara ? `<button type="button" class="fmore" data-genis="${g}" data-key="m-${g}">${esc(L.less)}</button>` : '')}
+        ${sec.size ? `<button type="button" class="flink" data-gtemizle="${g}" data-key="c-${g}">${esc(L.clearGroup)}</button>` : ''}
+      </div></details>`;
+  };
+  const tekli = (anahtar, deg) => `<details class="facet" data-grup="${anahtar}" ${acikGrup.has(anahtar) ? 'open' : ''}>
+      <summary data-key="s-${anahtar}">${ic('chev', 'chev')}<span>${esc(L.groups[anahtar])}</span>${deg ? '<span class="on">1</span>' : ''}</summary>
+      <div class="fbody">${Object.keys(D[anahtar]).map(v => `<label class="opt"><input type="radio" name="r-${anahtar}" data-tek="${anahtar}" data-v="${v}" data-key="t-${anahtar}-${v}" ${String(deg) === v ? 'checked' : ''}><span class="t">${esc(deger(anahtar, v))}</span></label>`).join('')}
+      ${deg ? `<button type="button" class="flink" data-tektemizle="${anahtar}" data-key="tc-${anahtar}">${esc(L.clearGroup)}</button>` : ''}</div></details>`;
+  const dSay = (st.yeni ? 1 : 0) + (st.arsiv ? 1 : 0);
+  const diger = `<details class="facet" data-grup="diger" ${acikGrup.has('diger') ? 'open' : ''}>
+      <summary data-key="s-diger">${ic('chev', 'chev')}<span>${esc(L.groups.diger)}</span>${dSay ? `<span class="on">${dSay}</span>` : ''}</summary>
+      <div class="fbody">
+        <label class="opt"><input type="checkbox" data-bayrak="yeni" data-key="b-yeni" ${st.yeni ? 'checked' : ''}><span class="t">${esc(L.yeniLbl)}</span></label>
+        <label class="opt"><input type="checkbox" data-bayrak="arsiv" data-key="b-arsiv" ${st.arsiv ? 'checked' : ''}><span class="t">${esc(L.arsivLbl)}</span></label>
+      </div></details>`;
+  $('#rail').innerHTML = `
+    <h2>${esc(L.hView)}</h2><div class="views">${vHtml}</div>
+    <h2>${esc(L.hQuick)}</h2><div class="quick">${qHtml}</div>
+    <h2>${esc(L.hBasic)}</h2>
+    ${TEMEL.map(grupHtml).join('')}
+    <button type="button" class="adv" id="btnAdv" aria-expanded="${gelismis}" data-key="adv">${ic('sliders')}${esc(gelismis ? L.advHide : L.advShow)}</button>
+    ${gelismis ? `<h2>${esc(L.hAdv)}</h2>${GELISMIS.map(grupHtml).join('')}${tekli('tarih', st.tarih)}${tekli('yildiz', st.yildiz)}${diger}` : ''}`;
+  $('#rail').scrollTop = ustY;
+  if (odak){
+    const e = $('#rail').querySelector(`[data-key="${CSS.escape(odak)}"]`);
+    if (e){ e.focus({preventScroll:true}); if (imlec != null && e.setSelectionRange) e.setSelectionRange(imlec, imlec); }
+  }
+}
+
+/* ------------------------------------------------------------ çipler */
+function cipler(){
+  const c = [];
+  const cip = (attr, lbl, ad) => `<button type="button" class="chip" ${attr}>${ad ? `<span>${esc(ad)}:</span>` : ''}${esc(lbl)}${ic('x')}</button>`;
+  if (st.q.trim()) c.push(cip('data-rq="1"', L.chipQ(st.q.trim())));
+  for (const k of st.hz) c.push(cip(`data-rhz="${k}"`, deger('hz', k)));
+  for (const g of GRUP) for (const v of st.f[g]) c.push(cip(`data-rg="${g}" data-rv="${esc(v)}"`, deger(g, v), L.groups[g]));
+  if (st.tarih) c.push(cip('data-rtek="tarih"', deger('tarih', st.tarih)));
+  if (st.yildiz) c.push(cip('data-rtek="yildiz"', deger('yildiz', st.yildiz)));
+  if (st.yeni) c.push(cip('data-rb="yeni"', L.yeniLbl));
+  if (st.arsiv) c.push(cip('data-rb="arsiv"', L.arsivLbl));
+  if (c.length > 1) c.push(`<button type="button" class="chip clear" data-rall="1">${esc(L.clearAll)}</button>`);
+  return c.join('');
+}
+
+/* ------------------------------------------------------------ çizim */
+function ciz(){
+  if (!A) return;
+  const h = hesapla();
+  const Ls = h.sonuc, vw = view();
+  $('#vTitle').textContent = L.views[vw.k][0];
+  $('#vNote').textContent = L.views[vw.k][1];
+  $('#vCount').textContent = L.results(tam(Ls.length));
+  const ch = cipler();
+  $('#chips').innerHTML = ch;
+  $('#fbtnLbl').textContent = L.filtersBtn(filtreSayisi());
+  $('#btnRailShow').textContent = L.showN(tam(Ls.length));
+  $('#sirala').innerHTML = Object.entries(L.sorts).map(([k, v]) => `<option value="${k}" ${k === st.sirala ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  document.querySelectorAll('#vtog button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === gor)));
+  railCiz(h);
+  const parca = Ls.slice(0, st.n);
+  const sirali = ['resmi', 'dizin', 'harici'].includes(st.v) && st.sirala === 'auto' && filtresiz();
+  const dar = matchMedia('(max-width:900px)').matches;
+  if (!parca.length){
+    $('#results').innerHTML = `<div class="empty"><h3>${esc(L.emptyH)}</h3>${ch ? `<p>${esc(L.emptyP)}</p><div class="chips">${ch}</div>` : ''}</div>`;
+  } else if (gor === 'liste' && !dar){
+    $('#results').innerHTML = `<div class="tablewrap"><table class="lst">${tabloBasligi()}<tbody>${parca.map(satir).join('')}</tbody></table></div>`;
+  } else {
+    $('#results').innerHTML = `<div class="grid">${parca.map((it, i) => kart(it, sirali ? i + 1 : null)).join('')}</div>`;
+  }
+  $('#more').innerHTML = Ls.length > st.n ? `<button type="button" class="btn" id="btnMore">${esc(L.more2(tam(Ls.length - st.n)))}</button>` : '';
+  dockGuncelle();
+  urlYaz();
+}
 function statikMetinler(){
   document.documentElement.lang = dil;
   document.title = L.title;
@@ -488,151 +1307,178 @@ function statikMetinler(){
   document.querySelectorAll('[data-i18n-html]').forEach(e => { e.innerHTML = L[e.dataset.i18nHtml]; });
   document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = L[e.dataset.i18nPh]; });
   document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', L[e.dataset.i18nAria]); });
+  document.querySelectorAll('[data-i18n-title]').forEach(e => { e.title = L[e.dataset.i18nTitle]; });
   $('#guideBody').innerHTML = L.guide;
-  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === dil)));
-  $('#sirala').innerHTML = Object.entries(L.sorts).map(([k, v]) => `<option value="${k}" ${k === st.sirala ? 'selected' : ''}>${esc(v)}</option>`).join('');
-  $('#trOnlyWrap').hidden = dil !== 'tr';
-  if (dil !== 'tr') { st.trOnly = false; $('#trOnly').checked = false; }
+  $('#rail').setAttribute('aria-label', L.hBasic);
+  $('#vtog').setAttribute('aria-label', L.gCard + ' / ' + L.gList);
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === dil)));
+  temaDugmesi();
 }
-
-/* ------------------------------------------------------------ durum */
-let A = null, byId = new Map();
-const st = {tab:'one', q:'', kat:'', sirala:'auto', onayli:false, kolay:false, trOnly:false, n:SAYFA};
-let secim = new Set(JSON.parse(localStorage.getItem('atlas-secim') || '[]'));
-let cikti = 'prompt';
-
-const TABS = [
-  {k:'one',    f: it => it.o != null, sort:'curated'},
-  {k:'resmi',  f: it => it.src.includes('resmi'), sort:'installs'},
-  {k:'dizin',  f: it => it.src.includes('dizin'), sort:'stars'},
-  {k:'harici', f: it => it.src.length === 1 && it.src[0] === 'harici', sort:'stars'},
-  {k:'secili', f: it => secim.has(it.id), sort:'curated'},
-];
-
-function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove('show'), 1800); }
-function kopyala(metin, mesaj){
-  const bitti = () => toast(mesaj || L.copied);
-  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(metin).then(bitti);
-  const ta = document.createElement('textarea'); ta.value = metin; document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); bitti(); } finally { ta.remove(); }
-}
-
-/* ------------------------------------------------------------ başlık */
 function baslik(){
-  const s = A.meta.sayi;
-  const besinci = dil === 'tr' ? [s.tr, L.stTr] : [A.items.filter(x => x.o != null).length, L.stTr];
-  const kutular = [[s.dizin, L.stDizin], [s.resmi, L.stResmi], [s.harici, L.stHarici], [s.yildiz, L.stYildiz], besinci];
-  $('#stats').innerHTML = kutular.map(([v, k]) => `<div class="stat"><b>${tam(v)}</b><span>${esc(k)}</span></div>`).join('');
-  $('#sources').textContent = L.sources(tarih(A.meta.guncellendi), tarih(A.meta.istatistik_tarihi));
+  if (!A) return;
+  $('#datechip').textContent = L.dataDate(tarih(A.meta.guncellendi));
+  $('#datechip').title = L.dateTitle;
   $('#foot').innerHTML = L.foot(tarih(A.meta.guncellendi));
 }
-
-/* ------------------------------------------------------------ sekmeler & filtreler */
-function sekmeleriCiz(){
-  $('#tabs').innerHTML = TABS.map(t => {
-    const n = A.items.filter(t.f).length;
-    return `<button class="tab" role="tab" data-k="${t.k}" aria-selected="${t.k === st.tab}">${esc(L.tabs[t.k][0])}<span class="n">${tam(n)}</span></button>`;
-  }).join('');
+function introCiz(){
+  if (!A || localStorage.getItem('atlas-tanitim') === '0'){ $('#intro').innerHTML = ''; return; }
+  $('#intro').innerHTML = `<div class="intro">${ic('leaf', 'lg')}<div><p>${L.introP(tam(A.items.length))}</p>
+    <div class="acts"><button type="button" class="btn sm" id="btnIntroGuide">${ic('info')}${esc(L.introGuide)}</button></div></div>
+    <button type="button" class="btn ghost icon sm x" id="btnIntroX" aria-label="${esc(L.introClose)}" title="${esc(L.introClose)}">${ic('x')}</button></div>`;
 }
-function kategoriSecenekleri(){
-  const tab = TABS.find(t => t.k === st.tab);
-  const sayac = new Map();
-  for (const it of A.items) if (tab.f(it)) sayac.set(it.c, (sayac.get(it.c) || 0) + 1);
-  if (st.kat && !sayac.has(st.kat)) st.kat = '';
-  const kats = [...sayac.entries()].sort((a, b) => b[1] - a[1]);
-  $('#kat').innerHTML = `<option value="">${esc(L.allCats)}</option>` + kats.map(([k, n]) => `<option value="${esc(k)}" ${k === st.kat ? 'selected' : ''}>${esc(kat(k))} (${n})</option>`).join('');
+function hepsiniCiz(){ statikMetinler(); baslik(); introCiz(); ciz(); if ($('#modal').classList.contains('show')) planCiz(); if (acikDetay) detayCiz(acikDetay); }
+function temaDugmesi(){
+  const b = $('#btnTheme');
+  b.innerHTML = ic(tema === 'light' ? 'sun' : tema === 'dark' ? 'moon' : 'auto');
+  b.setAttribute('aria-label', L.themeL[tema]); b.title = L.themeL[tema];
 }
-function aciklama(it){ return dil === 'tr' ? (it.tr || '') : (it.en || ''); }
-function liste(){
-  const tab = TABS.find(t => t.k === st.tab);
-  const q = st.q.trim().toLocaleLowerCase(L.loc);
-  const Ls = A.items.filter(it => tab.f(it)
-    && (!st.kat || it.c === st.kat)
-    && (!st.onayli || it.rv || it.src.includes('resmi'))
-    && (!st.kolay || !(it.req || []).some(r => /^(node|uv|docker|bin)/.test(r)))
-    && (!st.trOnly || it.tr)
-    && (!q || it._s.includes(q)));
-  const s = st.sirala === 'auto' ? tab.sort : st.sirala;
-  const cmp = {
-    curated: (a, b) => (a.o ?? 1e9) - (b.o ?? 1e9) || (b.ins || 0) - (a.ins || 0) || (b.s || 0) - (a.s || 0),
-    stars:   (a, b) => (b.s || 0) - (a.s || 0) || (b.ins || 0) - (a.ins || 0),
-    installs:(a, b) => (b.ins || 0) - (a.ins || 0) || (b.s || 0) - (a.s || 0),
-    updated: (a, b) => String(b.u || '').localeCompare(String(a.u || '')),
-    tok:     (a, b) => (a.tok ?? 1e9) - (b.tok ?? 1e9) || (b.ins || 0) - (a.ins || 0),
-    name:    (a, b) => a.n.localeCompare(b.n, L.loc),
-  }[s];
-  return Ls.sort(cmp);
+function temaUygula(){
+  if (tema === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = tema;
+  const koyu = tema === 'dark' || (tema === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches);
+  document.querySelector('meta[name=theme-color]').content = koyu ? '#0e2118' : '#1d4a35';
 }
-
-/* ------------------------------------------------------------ kartlar */
-function reqChip(r){
-  if (L.req[r]) return `<span class="c req-${r}">${esc(L.req[r])}</span>`;
-  if (r.startsWith('bin:')) return `<span class="c req-bin" title="${esc(L.reqBinT)}">${esc(L.reqBin(r.slice(4)))}</span>`;
-  return `<span class="c">${esc(r)}</span>`;
-}
-function tumKomutlar(it){ return (it.pre || []).concat(it.cmd || []); }
-function kart(it, sira){
-  const sel = secim.has(it.id);
-  const resmi = it.src.includes('resmi');
-  const rv = resmi && !it.rv ? `<span class="b anth" title="${esc(L.bOfficialT)}">${esc(L.bOfficial)}</span>`
-    : it.rv === 'anthropic' ? `<span class="b anth" title="${esc(L.bAnthT)}">${esc(L.bAnth)}</span>`
-    : it.rv === 'partner' ? `<span class="b part" title="${esc(L.bPartnerT)}">${esc(L.bPartner)}</span>`
-    : it.src.includes('dizin') ? `<span class="b none" title="${esc(L.bNoneT)}">${esc(L.bNone)}</span>` : '';
-  const badges = [
-    `<span class="b">${esc(L.types[it.t] || it.t)}</span>`, rv,
-    resmi && it.rv ? `<span class="b anth">${esc(L.bOfficial)}</span>` : '',
-    `<span class="b">${esc(kat(it.c))}</span>`,
-    it.o != null && st.tab !== 'one' ? `<span class="b feat">${esc(L.bFeat)}</span>` : '',
-    it.arsiv ? `<span class="b off">${esc(L.bArch)}</span>` : '',
-  ].join('');
-  const m = [];
-  if (it.s != null) m.push(`<span class="m" title="${esc(L.starsT(tam(it.s), it.sh))}">★ <b>${sayi(it.s)}</b>${it.sh > 1 ? ` <small>${esc(L.shared(it.sh))}</small>` : ''}</span>`);
-  if (it.uss != null) m.push(`<span class="m" title="${esc(L.upstreamT(it.us))}">★ <b>${sayi(it.uss)}</b> <small>${esc(L.upstream(it.us))}</small></span>`);
-  if (it.ins != null) m.push(`<span class="m" title="${esc(L.installsT(tam(it.ins)))}">⤓ <b>${sayi(it.ins)}</b> ${esc(L.installs)}</span>`);
-  if (it.u) m.push(`<span class="m" title="${esc(L.updatedT)}">↻ ${tarih(it.u)}</span>`);
-  const comp = Object.entries(it.comp || {}).filter(([, v]) => v).map(([k, v]) => `<span class="c">${(k === 'hook' || k === 'mcp' || k === 'lsp') && v === 1 ? '' : v + ' '}${esc(L.comp[k] || k)}</span>`);
-  if (it.tok != null) comp.push(`<span class="c tok" title="${esc(L.tokT)}">${esc(L.tok(sayi(it.tok)))}</span>`);
-  const req = (it.req || []).map(reqChip);
-  const asil = aciklama(it), yedek = dil === 'tr' ? it.en : it.tr;
-  const desc = asil ? `<p class="desc">${esc(asil)}</p>`
-    : `<p class="desc alt"><span class="lang-tag">${dil === 'tr' ? 'EN' : 'TR'}</span>${esc(yedek || L.noDesc)}</p>`;
-  const ne = dil === 'tr' ? it.ne : it.ne_en, uy = dil === 'tr' ? it.uyari : it.uyari_en;
-  const cmd = (it.cmd || [])[0];
-  const repoUrl = it.r ? `https://github.com/${it.r}${it.rp ? '/tree/HEAD/' + it.rp : ''}` : '';
-  return `<article class="card ${sel ? 'sel' : ''}" data-id="${esc(it.id)}">
-    <div class="head">
-      <input type="checkbox" class="pick" ${sel ? 'checked' : ''} ${it.t === 'liste' ? `title="${esc(L.listT)}"` : ''} aria-label="${esc(L.pick(it.n))}">
-      <div class="title"><h3>${esc(it.n)}</h3><div class="repo">${repoUrl ? `<a href="${esc(repoUrl)}" target="_blank" rel="noopener">${esc(it.r)}${it.rp ? '/' + esc(it.rp) : ''}</a>` : ''}</div></div>
-      ${sira != null ? `<div class="rank">#${sira}</div>` : ''}
-    </div>
-    <div class="badges">${badges}</div>
-    ${m.length ? `<div class="metrics">${m.join('')}</div>` : ''}
-    ${desc}
-    ${ne ? `<p class="use"><b>${esc(L.when)}</b> ${esc(ne)}</p>` : ''}
-    ${comp.length || req.length ? `<div class="chips">${comp.join('')}${req.join('')}</div>` : ''}
-    ${uy ? `<div class="note">⚠︎ ${esc(uy)}</div>` : ''}
-    ${cmd ? `<div class="cmd"><code title="${esc(tumKomutlar(it).join('\n'))}">${esc(cmd)}</code><button type="button" data-copy="${esc(tumKomutlar(it).join('\n'))}">${esc(L.copyCmd)}</button></div>` : ''}
-  </article>`;
-}
-function ciz(){
-  const Ls = liste();
-  $('#tabnote').textContent = L.tabs[st.tab][1] + '  —  ' + L.results(tam(Ls.length));
-  const parca = Ls.slice(0, st.n);
-  const sirali = ['resmi', 'dizin', 'harici'].includes(st.tab) && st.sirala === 'auto' && !st.q && !st.kat;
-  $('#grid').innerHTML = parca.length ? parca.map((it, i) => kart(it, sirali ? i + 1 : null)).join('') : `<div class="empty">${esc(L.empty)}</div>`;
-  $('#more').innerHTML = Ls.length > st.n ? `<button class="btn" id="btnMore">${esc(L.more(tam(Ls.length - st.n)))}</button>` : '';
-  dockGuncelle();
-}
-function hepsiniCiz(){ statikMetinler(); baslik(); sekmeleriCiz(); kategoriSecenekleri(); ciz(); if ($('#modal').classList.contains('show')) planCiz(); }
 
 /* ------------------------------------------------------------ seçim */
 function kaydetYerel(){ localStorage.setItem('atlas-secim', JSON.stringify([...secim])); }
 function dockGuncelle(){
   const n = secim.size;
-  $('#dock').classList.toggle('show', n > 0);
+  $('#dock').classList.toggle('show', n > 0 && !acikDetay);
   $('#dockCnt').textContent = L.selected(n);
   $('#dockSub').textContent = [...secim].map(id => byId.get(id)?.n).filter(Boolean).join(', ');
-  const tb = document.querySelector('.tab[data-k=secili] .n'); if (tb) tb.textContent = tam(n);
+  $('#pickN').textContent = tam(n);
+  const vc = document.querySelector('.view[data-view=secili] .c'); if (vc) vc.textContent = tam(n);
+}
+function secimDegis(id, acik){
+  acik ? secim.add(id) : secim.delete(id);
+  kaydetYerel();
+  document.querySelectorAll(`#results [data-id="${CSS.escape(id)}"]`).forEach(e => { e.classList.toggle('sel', acik); const b = e.querySelector('.pick'); if (b) b.checked = acik; });
+  if (st.v === 'secili') ciz(); else dockGuncelle();
+  if (acikDetay === id) detayCiz(id);
+}
+
+/* ------------------------------------------------------------ ayrıntı paneli */
+const parcaOnbellek = new Map();
+let acikDetay = null, detayAcan = null;
+function parcaNo(id){ let s = 0; for (let i = 0; i < id.length; i++) s += id.charCodeAt(i); return s % PARCA; }
+function parcaAl(id){
+  const n = parcaNo(id);
+  if (!parcaOnbellek.has(n)) parcaOnbellek.set(n, fetch(`detay/${String(n).padStart(2, '0')}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { parcaOnbellek.delete(n); throw e; }));
+  return parcaOnbellek.get(n);
+}
+function detayAc(id, acan){
+  if (!byId.has(id)) return;
+  if (!acikDetay) detayAcan = acan || document.activeElement;
+  acikDetay = id;
+  detayCiz(id);
+  $('#drawer').classList.add('show'); $('#scrim').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  const h = '#d=' + encodeURIComponent(id);
+  if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h);
+  dockGuncelle();
+  setTimeout(() => $('#drawer .dclose')?.focus(), 40);
+}
+function detayKapat(){
+  if (!acikDetay) return;
+  acikDetay = null;
+  $('#drawer').classList.remove('show');
+  if (!$('#rail').classList.contains('show')) $('#scrim').classList.remove('show');
+  document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname + location.search);
+  dockGuncelle();
+  if (detayAcan && document.contains(detayAcan)) detayAcan.focus({preventScroll:true});
+}
+function bilesenListesi(id){
+  parcaAl(id).then(p => {
+    const kutu = $('#dComps');
+    if (acikDetay !== id || !kutu) return;
+    const b = p[id] || [];
+    if (!b.length){ kutu.innerHTML = `<p>${esc(L.d.compsNone)}</p>`; return; }
+    const gruplar = new Map();
+    for (const [t, ad, acc, svc, ac] of b){ if (!gruplar.has(t)) gruplar.set(t, []); gruplar.get(t).push({ad, acc, svc, ac}); }
+    const sira = ['mcp', 'skill', 'agent', 'cmd', 'hook', 'lsp', 'cli'];
+    const yer = t => sira.includes(t) ? sira.indexOf(t) : 99;
+    kutu.innerHTML = [...gruplar.keys()].sort((a, b2) => yer(a) - yer(b2)).map(t => `<div class="cgrp"><h4>${ic(COMP_IKON[t] || 'layers')}${esc(deger('tur', t))} <span class="n">${gruplar.get(t).length}</span></h4>
+      ${gruplar.get(t).map(x => `<div class="citem"><b>${esc(x.ad)}</b><span class="acc ${esc(x.acc)}">${x.acc ? esc(x.acc === 'dis' && x.svc ? `${L.sV.dis}: ${x.svc}` : deger('veri', x.acc)) : ''}</span>${x.ac ? `<small>${esc(x.ac)}</small>` : ''}</div>`).join('')}</div>`).join('');
+  }).catch(() => { if ($('#dComps')) $('#dComps').innerHTML = `<p>${esc(L.d.compsErr)}</p>`; });
+}
+function detayCiz(id){
+  const it = byId.get(id); if (!it) return;
+  const sel = secim.has(id);
+  const ne = dil === 'tr' ? it.ne : it.ne_en, uy = dil === 'tr' ? it.uyari : it.uyari_en;
+  const ac = it.ac || [];
+  const veriH = hucreVeri(it), kurH = hucreKurulum(it), icH = hucreIcerik(it);
+  const yz = yuzeyler(it);
+  const cmdRow = (lbl, c) => `<div class="cmdrow"><span class="lbl">${esc(lbl)}</span><code>${esc(c)}</code><button type="button" class="btn icon sm" data-copy="${esc(c)}" aria-label="${esc(L.copy)}" title="${esc(L.copy)}">${ic('copy')}</button></div>`;
+  const slash = c => c.startsWith('claude plugin ') ? '/plugin ' + c.slice('claude plugin '.length) : null;
+  const kur = [
+    ...(it.pre || []).map(c => cmdRow(L.d.pre, c)),
+    ...(it.cmd || []).map(c => cmdRow(L.d.main, c)),
+    ...(it.alt || []).map(c => cmdRow(L.d.alt, c)),
+    ...(it.cmd || []).map(slash).filter(Boolean).map(c => cmdRow(L.d.slash, c)),
+  ];
+  const kv = [];
+  const ekle = (k, v) => { if (v != null && v !== '') kv.push(`<dt>${esc(k)}</dt><dd>${v}</dd>`); };
+  ekle(L.d.type, esc(L.types[it.t] || it.t));
+  ekle(L.d.cat, esc(kat(it.c)));
+  ekle(L.d.pub, it.pub ? esc(it.pub) : '');
+  ekle(L.d.stars, it.s != null ? `${tam(it.s)}${it.sh > 1 ? ` <span style="color:var(--ink3)">(${esc(L.d.shared(it.sh))})</span>` : ''}` : '');
+  ekle(L.d.ins, it.ins != null ? tam(it.ins) : '');
+  ekle(L.d.tok, it.tok != null ? esc(L.d.tokV(tam(it.tok))) : '');
+  ekle(L.d.lic, it.lic ? esc(it.lic) : '');
+  ekle(L.d.ver, it.v ? esc(it.v) : '');
+  ekle(L.d.added, it.ek ? tarih(it.ek) : '');
+  ekle(L.d.upd, it.u ? tarih(it.u) : '');
+  ekle(L.d.dep, it.dep ? esc(deger('dep', it.dep)) : '');
+  ekle(L.d.ob, (it.ob || []).length ? esc(it.ob.map(o => deger('ob', o)).join(', ')) : '');
+  ekle(L.d.ind, it.ind ? esc(deger('ind', it.ind)) : '');
+  ekle(L.d.la, it.la ? esc(deger('la', it.la)) : '');
+  const link = (u, i, t) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}${esc(t)}</a>`;
+  const linkler = [repoUrl(it) && link(repoUrl(it), 'git', L.d.gh), it.hp && link(it.hp, 'globe', L.d.hp), it.pp && link(it.pp, 'lock', L.d.pp), it.us && link('https://github.com/' + it.us, 'ext', L.d.up(it.us))].filter(Boolean);
+  const ana = dil === 'tr' ? it.tr : it.en, ikinci = dil === 'tr' ? it.en : it.tr;
+  $('#drawer').innerHTML = `
+    <div class="dhead">${avatar(it)}
+      <div class="ttl"><h2 id="dTitle">${esc(it.n)}</h2><span class="repo">${esc(it.r ? it.r + (it.rp ? '/' + it.rp : '') : (it.pub || ''))}</span></div>
+      <button type="button" class="btn ghost icon dclose" aria-label="${esc(L.d.close)}" title="${esc(L.d.close)}">${ic('x')}</button>
+    </div>
+    <div class="dbody">
+      <div class="badges">${rozetler(it, true)}</div>
+      <section><h3>${esc(L.d.desc)}</h3>
+        ${ana ? `<p>${esc(ana)}</p>` : ''}
+        ${ikinci ? `<p class="desc alt"><span class="lt">${dil === 'tr' ? 'EN' : 'TR'}</span>${esc(ikinci)}</p>` : ''}
+        ${!ana && !ikinci ? `<p>${esc(L.noDesc)}</p>` : ''}
+        ${ne ? `<p class="use"><b>${esc(L.when)}</b> ${esc(ne)}</p>` : ''}
+        ${uy ? `<div class="warnline">${ic('alert')}<span>${esc(uy)}</span></div>` : ''}
+      </section>
+      <section><h3>${esc(L.d.cond)}</h3>
+        <div class="bigstrip">
+          <div class="cell ${icH.c}"><span class="k">${esc(L.sK.icerik)}</span><span class="v">${ic(icH.i)}<span>${esc(icH.full || icH.t)}</span></span></div>
+          <div class="cell ${veriH.c}"><span class="k">${esc(L.sK.veri)}</span><span class="v">${ic(veriH.i)}<span>${esc(ac.length ? ac.map(a => deger('veri', a)).join(' · ') : L.sV.unk)}</span></span>${(it.sv || []).length ? `<small>${esc(L.d.services(it.sv.join(', ')))}</small>` : ''}</div>
+          <div class="cell ${kurH.c}"><span class="k">${esc(L.sK.kurulum)}</span><span class="v">${ic(kurH.i)}<span>${esc(it._f.req.map(reqAd).join(', ') || L.sV.unk)}</span></span></div>
+          <div class="cell"><span class="k">${esc(L.sK.uyum)}</span><span class="v">${bolgeler(it)}</span></div>
+        </div>
+        <table class="ztable" aria-label="${esc(L.d.zones)}"><tbody>${['cc', 'cw', 'ai', 'dt'].map((k, i) => { const c = zcls(yz[i]); return `<tr><td>${esc(deger('uyum', k))}</td><td class="${c}">${esc(L.zst[c])}</td></tr>`; }).join('')}</tbody></table>
+      </section>
+      <section><h3>${esc(L.d.install)}</h3>${kur.length ? kur.join('') : `<p>${esc(L.d.noCmd)}</p>`}</section>
+      ${it.src.includes('dizin') ? `<section><h3>${esc(L.d.comps)}</h3><div id="dComps"><div class="skel" style="width:70%"></div><div class="skel" style="width:90%"></div><div class="skel" style="width:55%"></div></div></section>` : ''}
+      <section><h3>${esc(L.d.info)}</h3><dl class="kv">${kv.join('')}</dl></section>
+      ${linkler.length ? `<section><h3>${esc(L.d.links)}</h3><div class="links">${linkler.join('')}</div></section>` : ''}
+      <p class="src">${esc(L.d.src)}</p>
+    </div>
+    <div class="dfoot">
+      <button type="button" class="btn ${sel ? '' : 'primary'}" data-dsel="${esc(id)}">${ic(sel ? 'x' : 'check')}${esc(sel ? L.d.remove : L.d.add)}</button>
+      ${secim.size ? `<button type="button" class="btn" id="dGive">${esc(L.giveBtn)}</button>` : ''}
+    </div>`;
+  if (it.src.includes('dizin')) bilesenListesi(id);
+}
+
+/* ------------------------------------------------------------ odak hapsi */
+function hapset(kap, e){
+  const odaklar = [...kap.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null);
+  if (!odaklar.length) return;
+  const ilk = odaklar[0], son = odaklar[odaklar.length - 1];
+  if (!kap.contains(document.activeElement)){ e.preventDefault(); ilk.focus(); return; }
+  if (e.shiftKey && document.activeElement === ilk){ e.preventDefault(); son.focus(); }
+  else if (!e.shiftKey && document.activeElement === son){ e.preventDefault(); ilk.focus(); }
 }
 
 /* ------------------------------------------------------------ Claude'a ver */
@@ -655,7 +1501,6 @@ function onKosulNotlari(reqs){
   if (reqs.includes('remote')) n.push(L.preNotes.remote);
   return n;
 }
-function repoUrl(x){ return x.r ? `https://github.com/${x.r}${x.rp ? '/tree/HEAD/' + x.rp : ''}` : ''; }
 function promptMetni(p){
   const P = L.prompt, out = [P.head, '', P.hRules, ...P.rules.map(r => '- ' + r)];
   const notlar = onKosulNotlari(p.reqs);
@@ -665,10 +1510,10 @@ function promptMetni(p){
     out.push('', P.hItems);
     p.kur.forEach((x, i) => {
       out.push(`${i + 1}. ${x.n} (${L.types[x.t] || x.t})${repoUrl(x) ? ' — ' + repoUrl(x) : ''}`);
-      const ne = dil === 'tr' ? x.ne : x.ne_en, uy = dil === 'tr' ? x.uyari : x.uyari_en;
+      const uy = dil === 'tr' ? x.uyari : x.uyari_en;
       (x.cmd || []).forEach(c => out.push('   ' + c));
       (x.alt || []).forEach(c => out.push(`   ${P.alt}: ${c}`));
-      if (!(x.cmd || []).length) out.push('   ' + (dil === 'tr' ? 'Kurulum adımları için GitHub sayfasına bak.' : 'See its GitHub page for install steps.'));
+      if (!(x.cmd || []).length) out.push('   ' + P.noCmd);
       if (uy) out.push(`   ${P.note}: ${uy}`);
     });
   }
@@ -708,58 +1553,168 @@ function ciktiMetni(){
 function planCiz(){
   const p = plan();
   const tokTop = p.it.reduce((a, x) => a + (x.tok || 0), 0);
-  $('#planBody').innerHTML = `
+  $('#planBody').innerHTML = p.it.length ? `
     <h4>${esc(L.hSel(p.it.length))}</h4>
-    <div class="sel-list">${p.it.map(x => `<div class="sel-row"><span class="nm">${esc(x.n)}</span><span class="k">${esc(L.types[x.t] || x.t)} · ${esc(kat(x.c))}</span><button type="button" data-rm="${esc(x.id)}" title="${esc(L.remove)}" aria-label="${esc(L.remove)}">×</button></div>`).join('')}</div>
-    ${tokTop ? `<p class="use" style="margin-top:10px">${L.tokTotal(esc(sayi(tokTop)))}</p>` : ''}`;
+    <div class="sel-list">${p.it.map(x => `<div class="sel-row"><span class="nm2">${esc(x.n)}</span><span class="k">${esc(L.types[x.t] || x.t)} · ${esc(kat(x.c))}</span><button type="button" class="btn ghost icon sm" data-rm="${esc(x.id)}" title="${esc(L.rmv)}" aria-label="${esc(L.rmv + ': ' + x.n)}">${ic('x')}</button></div>`).join('')}</div>
+    ${tokTop ? `<p class="use" style="margin-top:10px">${L.tokTotal(esc(sayi(tokTop)))}</p>` : ''}` : `<p class="use" style="margin-top:14px">${esc(L.noPicks)}</p>`;
   $('#otabs').innerHTML = Object.entries(L.otabs).map(([k, v]) => `<button type="button" class="otab" role="tab" data-o="${k}" aria-selected="${k === cikti}">${esc(v)}</button>`).join('');
-  $('#ohint').textContent = L.ohints[cikti];
-  $('#output').textContent = ciktiMetni();
-  $('#btnDownload').hidden = cikti === 'share';
+  $('#ohint').textContent = p.it.length ? L.ohints[cikti] : '';
+  $('#output').textContent = p.it.length ? ciktiMetni() : '';
+  $('#otabs').hidden = !p.it.length;
+  $('#btnDownload').hidden = cikti === 'share' || !p.it.length;
+  $('#btnCopy').disabled = !p.it.length;
 }
+let modalAcan = null;
+function modalAc(id){ modalAcan = document.activeElement; $(id).classList.add('show'); document.body.style.overflow = 'hidden'; setTimeout(() => $(id).querySelector('.btn.primary:not([disabled])')?.focus() || $(id).querySelector('.btn')?.focus(), 40); }
+function modalKapat(id){ $(id).classList.remove('show'); if (!acikDetay) document.body.style.overflow = ''; if (modalAcan && document.contains(modalAcan)) modalAcan.focus({preventScroll:true}); }
+function vermeyeAc(){ planCiz(); modalAc('#modal'); }
 
 /* ------------------------------------------------------------ olaylar */
+function railKapat(){ $('#rail').classList.remove('show'); if (!acikDetay){ $('#scrim').classList.remove('show'); document.body.style.overflow = ''; } }
+function sifirla(){ st.n = SAYFA; }
+function hepsiniTemizle(){ const v = st.v, s = st.sirala; Object.assign(st, yeniDurum(), {v, sirala: s}); $('#q').value = ''; }
 function olaylar(){
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.lang === dil) return;
     dil = b.dataset.lang; L = T[dil]; localStorage.setItem('atlas-dil', dil);
+    if (dil !== 'tr') st.hz.delete('tr');
     const u = new URL(location.href); u.searchParams.set('lang', dil); history.replaceState(null, '', u);
-    aramaIndeksi(); hepsiniCiz();
+    if (A) aramaIndeksi();
+    hepsiniCiz();
   }));
-  $('#tabs').addEventListener('click', e => {
-    const b = e.target.closest('.tab'); if (!b) return;
-    st.tab = b.dataset.k; st.n = SAYFA; st.kat = '';
-    sekmeleriCiz(); kategoriSecenekleri(); ciz();
+  $('#btnTheme').addEventListener('click', () => {
+    tema = tema === 'auto' ? 'light' : tema === 'light' ? 'dark' : 'auto';
+    tema === 'auto' ? localStorage.removeItem('atlas-tema') : localStorage.setItem('atlas-tema', tema);
+    temaUygula(); temaDugmesi(); toast(L.themeL[tema]);
   });
-  $('#more').addEventListener('click', e => { if (e.target.id === 'btnMore'){ st.n += SAYFA * 2; ciz(); } });
-  let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { st.q = e.target.value; st.n = SAYFA; ciz(); }, 120); });
-  $('#kat').addEventListener('change', e => { st.kat = e.target.value; st.n = SAYFA; ciz(); });
-  $('#sirala').addEventListener('change', e => { st.sirala = e.target.value; st.n = SAYFA; ciz(); });
-  for (const k of ['onayli', 'kolay', 'trOnly']) $('#' + k).addEventListener('change', e => { st[k] = e.target.checked; st.n = SAYFA; kategoriSecenekleri(); ciz(); });
-  $('#grid').addEventListener('click', e => {
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change', temaUygula);
+  let qT;
+  $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { st.q = e.target.value; sifirla(); ciz(); }, 140); });
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.value){ e.target.value = ''; st.q = ''; sifirla(); ciz(); e.stopPropagation(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !acikDetay && !document.querySelector('.modal.show')){ e.preventDefault(); $('#q').focus(); $('#q').select(); return; }
+    if (e.key === 'Escape'){
+      if ($('#modal').classList.contains('show')) return modalKapat('#modal');
+      if ($('#guide').classList.contains('show')) return modalKapat('#guide');
+      if (acikDetay) return detayKapat();
+      if ($('#rail').classList.contains('show')) return railKapat();
+    }
+    if (e.key === 'Tab'){
+      if ($('#modal').classList.contains('show')) return hapset($('#modal .sheet'), e);
+      if ($('#guide').classList.contains('show')) return hapset($('#guide .sheet'), e);
+      if (acikDetay) return hapset($('#drawer'), e);
+      if ($('#rail').classList.contains('show') && matchMedia('(max-width:900px)').matches){
+        const kap = {contains: x => $('#rail').contains(x) || $('#railFoot').contains(x), querySelectorAll: s => [...$('#rail').querySelectorAll(s), ...$('#railFoot').querySelectorAll(s)]};
+        return hapset(kap, e);
+      }
+    }
+  });
+
+  /* sol menü */
+  $('#rail').addEventListener('click', e => {
+    const v = e.target.closest('[data-view]');
+    if (v){ st.v = v.dataset.view; sifirla(); ciz(); if (matchMedia('(max-width:900px)').matches) railKapat(); window.scrollTo({top:0}); return; }
+    const hz = e.target.closest('[data-hz]');
+    if (hz){ const k = hz.dataset.hz; st.hz.has(k) ? st.hz.delete(k) : st.hz.add(k); sifirla(); ciz(); return; }
+    const gn = e.target.closest('[data-genis]');
+    if (gn){ const g = gn.dataset.genis; genis.has(g) ? genis.delete(g) : genis.add(g); ciz(); return; }
+    const gt = e.target.closest('[data-gtemizle]');
+    if (gt){ st.f[gt.dataset.gtemizle].clear(); sifirla(); ciz(); return; }
+    const tt = e.target.closest('[data-tektemizle]');
+    if (tt){ st[tt.dataset.tektemizle] = ''; sifirla(); ciz(); return; }
+    if (e.target.closest('#btnAdv')){ gelismis = !gelismis; localStorage.setItem('atlas-gelismis', gelismis ? '1' : '0'); ciz(); }
+  });
+  $('#rail').addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.g){ const s = st.f[t.dataset.g]; t.checked ? s.add(t.dataset.v) : s.delete(t.dataset.v); sifirla(); ciz(); return; }
+    if (t.dataset.tek){ st[t.dataset.tek] = t.dataset.v; sifirla(); ciz(); return; }
+    if (t.dataset.bayrak){ st[t.dataset.bayrak] = t.checked; sifirla(); ciz(); }
+  });
+  let fT;
+  $('#rail').addEventListener('input', e => {
+    const t = e.target; if (!t.dataset.fara) return;
+    fAra[t.dataset.fara] = t.value; clearTimeout(fT); fT = setTimeout(ciz, 100);
+  });
+  $('#rail').addEventListener('toggle', e => {
+    const d = e.target; if (!d.matches || !d.matches('details[data-grup]')) return;
+    d.open ? acikGrup.add(d.dataset.grup) : acikGrup.delete(d.dataset.grup);
+  }, true);
+
+  /* çipler ve sonuçlar */
+  const cipTik = c => {
+    if (c.dataset.rq){ st.q = ''; $('#q').value = ''; }
+    else if (c.dataset.rhz) st.hz.delete(c.dataset.rhz);
+    else if (c.dataset.rg) st.f[c.dataset.rg].delete(c.dataset.rv);
+    else if (c.dataset.rtek) st[c.dataset.rtek] = '';
+    else if (c.dataset.rb) st[c.dataset.rb] = false;
+    else if (c.dataset.rall) hepsiniTemizle();
+    sifirla(); ciz();
+  };
+  $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) cipTik(c); });
+  $('#results').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (c) return cipTik(c);
     const cp = e.target.closest('[data-copy]');
     if (cp){ kopyala(cp.dataset.copy, L.cmdCopied); return; }
-    const card = e.target.closest('.card'); if (!card) return;
-    if (e.target.closest('a')) return;
-    const box = card.querySelector('.pick');
-    if (e.target !== box){ if (e.target.closest('.cmd')) return; box.checked = !box.checked; }
-    const id = card.dataset.id;
-    box.checked ? secim.add(id) : secim.delete(id);
-    card.classList.toggle('sel', box.checked);
-    kaydetYerel(); dockGuncelle();
+    const dt = e.target.closest('[data-detail]');
+    if (dt){ detayAc(dt.dataset.detail, dt); return; }
+    const srt = e.target.closest('[data-sort]');
+    if (srt){ st.sirala = srt.dataset.sort; sifirla(); ciz(); return; }
+    const kap = e.target.closest('[data-id]'); if (!kap) return;
+    if (e.target.closest('a,button')) return;
+    if (window.getSelection && String(window.getSelection()).length > 2) return;
+    const box = kap.querySelector('.pick');
+    secimDegis(kap.dataset.id, e.target === box ? box.checked : !box.checked);
   });
-  $('#btnClear').addEventListener('click', () => { if (!confirm(L.clearQ)) return; secim.clear(); kaydetYerel(); sekmeleriCiz(); ciz(); });
-  $('#btnReview').addEventListener('click', () => { planCiz(); $('#modal').classList.add('show'); });
-  $('#btnClose').addEventListener('click', () => $('#modal').classList.remove('show'));
-  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').classList.remove('show'); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').classList.remove('show'); });
+  const ikonHatasi = e => {
+    const img = e.target; if (!img || img.tagName !== 'IMG') return;
+    const av = img.closest('.av'); if (!av) return;
+    av.classList.add(av.dataset.renk || 'c5'); av.textContent = av.dataset.harf || '?';
+  };
+  $('#results').addEventListener('error', ikonHatasi, true);
+  $('#drawer').addEventListener('error', ikonHatasi, true);
+  $('#more').addEventListener('click', e => { if (e.target.id === 'btnMore'){ st.n += SAYFA * 2; ciz(); } });
+  $('#sirala').addEventListener('change', e => { st.sirala = e.target.value; sifirla(); ciz(); });
+  $('#vtog').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; gor = b.dataset.g; localStorage.setItem('atlas-gor', gor); ciz(); });
+  $('#btnFilters').addEventListener('click', () => { $('#rail').classList.add('show'); $('#scrim').classList.add('show'); document.body.style.overflow = 'hidden'; setTimeout(() => $('#rail .view')?.focus(), 40); });
+  $('#btnRailShow').addEventListener('click', () => { railKapat(); window.scrollTo({top:0}); $('#btnFilters').focus({preventScroll:true}); });
+  $('#btnRailClear').addEventListener('click', () => { hepsiniTemizle(); sifirla(); ciz(); });
+  $('#scrim').addEventListener('click', () => { if (acikDetay) detayKapat(); else if ($('#rail').classList.contains('show')) railKapat(); });
+
+  /* tanıtım, rehber */
+  $('#intro').addEventListener('click', e => {
+    if (e.target.closest('#btnIntroX')){ localStorage.setItem('atlas-tanitim', '0'); introCiz(); $('#q').focus({preventScroll:true}); }
+    if (e.target.closest('#btnIntroGuide')) modalAc('#guide');
+  });
+  $('#btnGuide').addEventListener('click', () => modalAc('#guide'));
+  $('#btnGuideClose').addEventListener('click', () => modalKapat('#guide'));
+  $('#guide').addEventListener('click', e => { if (e.target.id === 'guide') modalKapat('#guide'); });
+
+  /* ayrıntı paneli */
+  $('#drawer').addEventListener('click', e => {
+    if (e.target.closest('.dclose')) return detayKapat();
+    const cp = e.target.closest('[data-copy]'); if (cp) return kopyala(cp.dataset.copy, L.cmdCopied);
+    const ds = e.target.closest('[data-dsel]'); if (ds){ secimDegis(ds.dataset.dsel, !secim.has(ds.dataset.dsel)); $('#drawer [data-dsel]')?.focus(); return; }
+    if (e.target.closest('#dGive')) vermeyeAc();
+  });
+  window.addEventListener('hashchange', () => {
+    const m = location.hash.match(/^#d=(.+)$/);
+    if (m){ const id = decodeURIComponent(m[1]); if (id !== acikDetay) detayAc(id); }
+    else if (/(?:^#|&)s=/.test(location.hash)){ paylasilaniAl(); ciz(); }
+    else if (acikDetay && !location.hash) detayKapat();
+  });
+
+  /* seçim & Claude'a ver */
+  $('#btnPicks').addEventListener('click', vermeyeAc);
+  $('#btnClear').addEventListener('click', () => { if (!confirm(L.clearQ)) return; secim.clear(); kaydetYerel(); ciz(); });
+  $('#btnReview').addEventListener('click', vermeyeAc);
+  $('#btnClose').addEventListener('click', () => modalKapat('#modal'));
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') modalKapat('#modal'); });
   $('#planBody').addEventListener('click', e => {
     const b = e.target.closest('[data-rm]'); if (!b) return;
-    secim.delete(b.dataset.rm); kaydetYerel();
-    if (!secim.size) $('#modal').classList.remove('show'); else planCiz();
-    sekmeleriCiz(); ciz();
+    secimDegis(b.dataset.rm, false); planCiz();
+    ($('#planBody [data-rm]') || $('#btnClose')).focus();
   });
-  $('#otabs').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; cikti = b.dataset.o; planCiz(); });
+  $('#otabs').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; cikti = b.dataset.o; planCiz(); $(`#otabs [data-o="${cikti}"]`)?.focus(); });
   $('#btnCopy').addEventListener('click', () => kopyala(ciktiMetni()));
   $('#btnDownload').addEventListener('click', () => {
     const blob = new Blob([ciktiMetni() + '\n'], {type: 'text/markdown;charset=utf-8'});
@@ -767,6 +1722,12 @@ function olaylar(){
     a.download = cikti === 'terminal' ? 'claude-eklentileri.sh' : 'claude-eklentileri.md';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
+  let rT, sonDar = matchMedia('(max-width:900px)').matches;
+  window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {
+    const dar = matchMedia('(max-width:900px)').matches;
+    if (!dar && $('#rail').classList.contains('show')) railKapat();
+    if (dar !== sonDar){ sonDar = dar; ciz(); }
+  }, 200); });
 }
 
 /* ------------------------------------------------------------ paylaşılan seçim */
@@ -779,21 +1740,23 @@ function paylasilaniAl(){
   const ayni = ids.length === secim.size && ids.every(id => secim.has(id));
   if (!ayni && secim.size && !confirm(L.sharedQ(ids.length))) return;
   secim = new Set(ids); kaydetYerel();
-  st.tab = 'secili';
+  st.v = 'secili';
   toast(L.sharedLoaded(ids.length));
-}
-function aramaIndeksi(){
-  for (const it of A.items) it._s = [it.n, it.tr, it.en, it.ne, it.ne_en, it.r, kat(it.c), it.c].join(' ').toLocaleLowerCase(L.loc);
 }
 
 /* ------------------------------------------------------------ başlat */
+temaUygula();
+urlOku();
+$('#q').value = st.q;
 statikMetinler();
 olaylar();
 fetch('veri.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
   A = j; byId = new Map(A.items.map(it => [it.id, it]));
+  A.items.forEach(hazirla);
   secim = new Set([...secim].filter(id => byId.has(id))); kaydetYerel();
   aramaIndeksi(); paylasilaniAl(); hepsiniCiz();
-}).catch(() => { $('#grid').innerHTML = `<div class="empty">${esc(L.loadErr)}</div>`; });
+  const d = location.hash.match(/^#d=(.+)$/); if (d) detayAc(decodeURIComponent(d[1]));
+}).catch(err => { console.error(err); $('#results').innerHTML = `<div class="empty"><h3>${esc(L.loadErr)}</h3></div>`; });
 })();
 </script>
 </body>

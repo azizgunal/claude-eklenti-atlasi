@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.yeni
 .DS_Store
+toplayici/.onbellek/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/hook.cache.json
+.impeccable/*.local.json
