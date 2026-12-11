@@ -358,6 +358,7 @@ KAT_KURAL = [
     ('izleme', r'monitor|observab|sentry|datadog|incident|logging|alerting'),
     ('pazarlama', r'marketing|\bseo\b|\bads\b|advertis|\bsales\b|\bcrm\b|growth|campaign|copywrit|social media|\bleads?\b'),
     ('entegrasyon', r'slack|jira|notion|linear|asana|gmail|e-?mail|calendar|discord|telegram|ms teams|confluence|hubspot|salesforce|zendesk|trello'),
+    ('video', r'\bvideos?\b.{0,30}\b(generat|edit|maker|editor|creat|render|clip|caption|subtitl|production|ads?\b)|\b(generat|edit|make|creat|render|turn|craft|record|cut)\w*\b.{0,40}\b(videos?|shorts|reels)\b|remotion|hyperframes|\bffmpeg\b|\bmanim\b|motion graphics|text-to-video|image-to-video|lip-?sync'),
     ('icerik', r'video|image|writing|content|blog|presentation|slides|podcast|audio|music|story|\bbook'),
     ('bellek', r'memory|context window|\btokens?\b|compress'),
     ('ajan', r'orchestr|multi-agent|swarm|workflow automation|autonomous|subagent'),
@@ -533,7 +534,7 @@ def topla(onceki):
         out.append({'id': hid, 'pid': h.get('pid'), 'n': h['n'], 't': h['t'], 'src': ['harici'],
                     'r': g.get('full_name') or h['repo'], 's': g.get('stars', pe.get('s')), 'sh': 1,
                     'u': (g.get('pushed') or '')[:10] or pe.get('u'), 'c': h['c'],
-                    'en': g.get('desc') or pe.get('en'), 'pre': h.get('pre', []), 'cmd': h.get('cmd', []),
+                    'en': g.get('desc') or h.get('en') or pe.get('en'), 'pre': h.get('pre', []), 'cmd': h.get('cmd', []),
                     'req': h.get('req', []), 'arsiv': bool(g.get('archived')), 'rv': '',
                     **{f: h[f] for f in ('tr', 'ne', 'ne_en', 'uyari', 'uyari_en', 'o') if f in h}})
 

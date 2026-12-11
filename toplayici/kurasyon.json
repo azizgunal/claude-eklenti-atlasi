@@ -57,7 +57,7 @@
    "tr": "Remotion ile kodla video üretimi için skill'ler: animasyonlar, ses, altyazı, 3B ve en iyi uygulamalar.",
    "ne": "React ile programatik video üretiyorsanız.",
    "o": 27,
-   "c": "tasarim",
+   "c": "video",
    "ne_en": "If you produce videos programmatically with React."
   },
   "plugin_015bAW73cuf3cTDsGjbrieKN": {
@@ -316,7 +316,7 @@
   "plugin_01FNdxfWFwpKf2VnA2W1ASZZ": {
    "ad": "video-shotcraft",
    "tr": "Remotion ile sinematik ürün tanıtım videoları hazırlar: çekim tarifleri, hareket önizlemeleri, yeniden kullanılabilir bileşenler, ses efektleri ve hazır şablon içerir.",
-   "c": "icerik"
+   "c": "video"
   },
   "plugin_016wbqmiDvQGTdeBgv5jieuy": {
    "ad": "brand-voice",
@@ -1018,6 +1018,262 @@
    "ne_en": "To review your own channel or competitors without setting up a Google API key.",
    "uyari": "TubeAlfred hesabı gerekir: ücretsiz planda ayda 50 kredi var, yorum çağrıları en az 5 kredi harcar.",
    "uyari_en": "Requires a TubeAlfred account: the free plan has 50 credits a month and comment calls cost at least 5 credits."
+  },
+  "plugin_01TsKNYfE2bmkGErm8m3xFFs": {
+   "ad": "kling-ai",
+   "c": "video"
+  },
+  "plugin_01TpAGrK7XBYvamCoEyWdcEb": {
+   "ad": "motion-reel",
+   "c": "video"
+  },
+  "plugin_0152TokZ9AJoshfGVs1Cn5dQ": {
+   "ad": "ai-video-editor-timeline-by-manymotions",
+   "c": "video"
+  },
+  "plugin_01XTLPfXcguvTz8SAUDAhwLw": {
+   "ad": "runway-dev",
+   "c": "video"
+  },
+  "plugin_01DZf5V65kBBWg9UFt9QAKFJ": {
+   "ad": "video-cleanup",
+   "c": "video"
+  },
+  "plugin_01PSiASxygajiaTGc72Zvpzr": {
+   "ad": "ai-producer-by-opusclip",
+   "c": "video"
+  },
+  "plugin_013v7ivghVM5A3E3i2cWhcnF": {
+   "ad": "openclip",
+   "c": "video"
+  },
+  "plugin_013K4eVc8PsakXzvZUEYqHFj": {
+   "ad": "kling-ai-prompt-generator",
+   "c": "video"
+  },
+  "plugin_01CQbwwmop38voyxQr6rfJLv": {
+   "ad": "letmewatch",
+   "c": "video"
+  },
+  "plugin_019pbj4RuYooxp1Z4Vr4zpeL": {
+   "ad": "blitzreels",
+   "c": "video"
+  },
+  "plugin_01C1h3YnkuLwvQqSvNDSvwdV": {
+   "ad": "muapi",
+   "c": "video"
+  },
+  "plugin_01PWKn3MwUbZBniMstY4vcY1": {
+   "ad": "cutpro",
+   "c": "video"
+  },
+  "plugin_01VZRjg5G1KvudcT1TKioDYC": {
+   "ad": "ai-video-enhancer-studio",
+   "c": "video"
+  },
+  "plugin_01HZrkqTbbpLosLRcxqkGWp4": {
+   "ad": "postbarrel-scripts",
+   "c": "video"
+  },
+  "plugin_01PzcDvuL3Sryob7wTVW98My": {
+   "ad": "poppify",
+   "c": "video"
+  },
+  "plugin_01D3t6NF1XarjbKubpqefKPr": {
+   "ad": "montage",
+   "c": "video"
+  },
+  "plugin_01F26yGwrmkzQn89cehvHoWC": {
+   "ad": "abracadabrax-ai-image-video-generator",
+   "c": "video"
+  },
+  "plugin_01LLEfR4obd1Amqqm3xVBA9L": {
+   "ad": "ai-video-image-generator-by-clipwave",
+   "c": "video"
+  },
+  "plugin_01MWLYCGPHttikQyxqkSpsZ8": {
+   "ad": "abracadabrax-ai-video-generator",
+   "c": "video"
+  },
+  "plugin_01R4Nf2Mp3abeH9NU4eUNB6P": {
+   "ad": "demoday",
+   "c": "video"
+  },
+  "plugin_01BKymak5sfTHY5jQqGjTF3g": {
+   "ad": "twelvelabs",
+   "c": "video"
+  },
+  "plugin_014gXwYFJMxapQMnV8aToFaM": {
+   "ad": "screen-browser",
+   "c": "video"
+  },
+  "plugin_01Cdne3Re26iNkPKbmoUDXno": {
+   "ad": "app-preview-craft",
+   "c": "video"
+  },
+  "plugin_01UoVGpcjzKg3goRu61ECCyE": {
+   "ad": "videorecompress-studio",
+   "c": "video"
+  },
+  "plugin_01VmDKtnq6syQXaGeicx94Ux": {
+   "ad": "cinematic-ai-video-maker-with-camera-moves",
+   "c": "video"
+  },
+  "plugin_01DtUdZ1Kfrnw5ddvtny9Eti": {
+   "ad": "mosaic-mosaic-ai-labs",
+   "c": "video"
+  },
+  "plugin_019Ls32gFkQ9FhZwCuPqM2Yd": {
+   "ad": "eversince",
+   "c": "video"
+  },
+  "plugin_011YdHRyhb6Pv5MiR4Ge82J4": {
+   "ad": "anime-story-video-maker-ai-cartoon-animated-shorts",
+   "c": "video"
+  },
+  "plugin_01D6yVu5vJ9RVGrWnsTE5LGP": {
+   "ad": "my-video-gift",
+   "c": "video"
+  },
+  "plugin_01PfTgxDfaC18WtQoiXobitT": {
+   "ad": "peepshow",
+   "c": "video"
+  },
+  "plugin_01KECpsCsazMAm12MkZRR7f3": {
+   "ad": "ai-avatar-presenter-explainer-video-maker",
+   "c": "video"
+  },
+  "plugin_014XwZaVgh5m9G7CDVPqHeus": {
+   "ad": "horror-story-video-maker-ai-scary-shorts",
+   "c": "video"
+  },
+  "plugin_01Qy19fdYfKYtdnBwkxd9zB4": {
+   "ad": "keep-highlights",
+   "c": "video"
+  },
+  "plugin_01BjtBSbZSFVi7XJMJzqAg8x": {
+   "ad": "fitness-video-maker-ai-workout-training-shorts",
+   "c": "video"
+  },
+  "plugin_01WKMypdw7e7DVGh49rjQvxR": {
+   "ad": "birthday-video-maker-ai-birthday-tribute-wishes-video",
+   "c": "video"
+  },
+  "plugin_015yAneLm5ivkSpsQy6YPqyy": {
+   "ad": "streamingo-anonymize",
+   "c": "video"
+  },
+  "plugin_01HhVHZWkEL34VQJpYWukZF3": {
+   "ad": "vugola",
+   "c": "video"
+  },
+  "plugin_012FB2yPJz5dt4xezLbuKVVo": {
+   "ad": "church-faith-event-video-maker-event-invitations",
+   "c": "video"
+  },
+  "plugin_01F7cNCxhsZrU4CwHbpLCRUA": {
+   "ad": "comedy-skit-video-maker-ai-funny-shorts-parodies",
+   "c": "video"
+  },
+  "plugin_01AbC3vN1AjrQ6RpnoPwbqTC": {
+   "ad": "travel-video-documentary-maker",
+   "c": "video"
+  },
+  "plugin_01S7Vv5oHqMqy9RmejPeXg1g": {
+   "ad": "notes-to-video",
+   "c": "video"
+  },
+  "plugin_01PrV8nzZz8xMQsw7idqxyD6": {
+   "ad": "watch-video",
+   "c": "video"
+  },
+  "plugin_01E7zPV3CiD8kjbJDPCmyEKy": {
+   "ad": "ffmpeg-llm",
+   "c": "video"
+  },
+  "plugin_01BEpM9JUPDqvH2wxjsXLa66": {
+   "ad": "videodb",
+   "c": "video"
+  },
+  "plugin_01H5xZJhvjwu7j2pGGc8QWVC": {
+   "ad": "animation-studio",
+   "c": "video"
+  },
+  "plugin_01QvA8qT3Uxpqebozk1iazzz": {
+   "ad": "it-reelsmaker",
+   "c": "video"
+  },
+  "plugin_01QGyh4EHuyxii4VXf6BEpjz": {
+   "ad": "tweenkit",
+   "c": "video"
+  },
+  "plugin_014359WfKt2xKXzCYWfzhyhP": {
+   "ad": "anidoodle",
+   "c": "video"
+  },
+  "plugin_01LpBGhXmEUqyin64dz4XbC3": {
+   "ad": "sticklore",
+   "c": "video"
+  },
+  "plugin_018MzMHdhoLFhgSZ5xpKvRSy": {
+   "ad": "creative-claw",
+   "c": "video"
+  },
+  "plugin_0116UUiFqab6XAit5QyWjuTZ": {
+   "ad": "ai-ugc-video-ads-maker",
+   "c": "video"
+  },
+  "plugin_01MJj6uoDRWYLMrvyAEma1xZ": {
+   "ad": "demovela",
+   "c": "video"
+  },
+  "plugin_017ueNX4b5EXRyysc4D2Xwax": {
+   "ad": "fonthound",
+   "c": "icerik"
+  },
+  "plugin_01AbZ9ZoYDRNmP5c3BqMDxBu": {
+   "ad": "lilysai",
+   "c": "icerik"
+  },
+  "plugin_01HpsoaHA5K5yssEJsbX92vF": {
+   "ad": "virlo",
+   "c": "icerik"
+  },
+  "plugin_0128c2yGPX9VeUiypHPj4C8X": {
+   "ad": "abracadabrax-ai-background-music-generator",
+   "c": "icerik"
+  },
+  "plugin_018ivBUVT1zqaiWsFjqLS9Kz": {
+   "ad": "youtube-transcriber",
+   "c": "youtube"
+  },
+  "plugin_01SA5e8cRmpzbtvCNWfmCZhW": {
+   "ad": "apiai.me",
+   "c": "icerik"
+  },
+  "plugin_011fiLDjnN135L5JxkbQCzmD": {
+   "ad": "zsky",
+   "c": "icerik"
+  },
+  "plugin_01Hy1bxCcdy7VnAmVZynQ7qc": {
+   "ad": "publica-now",
+   "c": "icerik"
+  },
+  "plugin_018YoSbT8fb51YWJBwL4AuNe": {
+   "ad": "sato-player",
+   "c": "icerik"
+  },
+  "plugin_01MqCq7wuzQwG4GATBsGKRgT": {
+   "ad": "creatorscompanion",
+   "c": "icerik"
+  },
+  "plugin_016HSB4Z5y2Eh24QKZYHPrYh": {
+   "ad": "presentr-analyze",
+   "c": "icerik"
+  },
+  "plugin_01Ma85WewhZxef8SoWrCbeb2": {
+   "ad": "postkey",
+   "c": "pazarlama"
   }
  },
  "resmi": {
@@ -1032,7 +1288,7 @@
    "tr": "HeyGen'in açık kaynak yapay zekâ video düzenleyicisi: kendi görüntülerinizi düzenleyin veya Claude ile video oluşturun.",
    "ne": "Video içerik üretimi için.",
    "o": 29,
-   "c": "icerik",
+   "c": "video",
    "ne_en": "For producing video content."
   },
   "modern-web-guidance": {
@@ -2122,7 +2378,7 @@
    "repo": "Yusuke710/manim-skill",
    "n": "Manim Skill",
    "t": "plugin",
-   "c": "icerik",
+   "c": "video",
    "pid": "manim-skill@manim-skill",
    "pre": [
     "claude plugin marketplace add Yusuke710/manim-skill"
@@ -2372,6 +2628,1884 @@
    "tr": "Bir YouTube videosunun altyazısını (transkriptini) Claude'a getirir; API anahtarı istemez.",
    "ne": "Yayınlanan videoların altyazısından açıklama ve bölüm listesi çıkarmak ya da rakip videoları özetlemek için.",
    "ne_en": "To turn published videos' captions into descriptions and chapters, or to summarise competitors' videos."
+  },
+  {
+   "repo": "remotion-dev/skills",
+   "n": "Remotion Agent Skills (resmî)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add remotion-dev/skills --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Remotion ekibinin resmî skill deposu: React ile video yazmanın kuralları, animasyon, altyazı, ses, 3B ve render. Claude Code eklentisinde olmayan remotion-elements, mediabunny ve remotion-license skill'lerini de içerir; Codex ve Cursor'a da kurulur.",
+   "ne": "Videolarını Remotion ile kodla üretenler için. Resmî Remotion eklentisi kuruluysa yalnızca eksik skill'leri --skill ile ekleyin.",
+   "ne_en": "For anyone building videos in code with Remotion. If the official Remotion plugin is installed, add only the missing skills with --skill.",
+   "uyari": "Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "greensock/gsap-skills",
+   "n": "GSAP AI Skills (resmî)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add greensock/gsap-skills --agent claude-code --global"
+   ],
+   "tr": "GreenSock'un resmî skill seti: GSAP çekirdek API'si, timeline, ScrollTrigger ve SplitText, MorphSVG gibi eklentiler için doğru kullanım ve performans kuralları.",
+   "ne": "HTML tabanlı video ya da hareketli grafik (HyperFrames gibi) yazarken GSAP animasyonlarını doğru kurmak için.",
+   "ne_en": "For getting GSAP animations right when writing HTML-based video or motion graphics (e.g. HyperFrames)."
+  },
+  {
+   "repo": "heygen-com/hyperframes-community-skills",
+   "n": "HyperFrames topluluk skill'leri",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add heygen-com/hyperframes-community-skills --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "HyperFrames için topluluk skill'leri: Vox tarzı açıklayıcı, p5 boya animasyonu, 3B kamera altyazısı gibi hazır iş akışları.",
+   "ne": "HyperFrames kullanıyorsanız resmî paketin dışındaki hazır stil ve akışlar için.",
+   "ne_en": "If you use HyperFrames and want ready-made styles and workflows beyond the official pack."
+  },
+  {
+   "repo": "lemomo-ai/lemo-opuscar",
+   "n": "Lemo OpusCar",
+   "t": "plugin",
+   "c": "video",
+   "pid": "lemo-opuscar@lemolab",
+   "pre": [
+    "claude plugin marketplace add lemomo-ai/lemo-opuscar"
+   ],
+   "cmd": [
+    "claude plugin install lemo-opuscar@lemolab"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Tamamen kodla yapılmış 99 film stilinden oluşan kütüphane: her stilin bir stil istemi ve örnek filmi var; kendi stilinizi de ekleyebilirsiniz.",
+   "ne": "Kodla üretilen videoya hazır bir görsel kimlik (film stili) seçmek için.",
+   "ne_en": "To pick a ready-made visual identity (film style) for code-generated video.",
+   "uyari": "Depoda lisans belirtilmemiş; ticari kullanımdan önce yazarla netleştirin.",
+   "uyari_en": "No license is declared in the repo; check with the author before commercial use."
+  },
+  {
+   "repo": "nexu-io/openmotion",
+   "n": "OpenMotion",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add nexu-io/openmotion --skill openmotion --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Referans videoyu çözümleyip kendi marka kitinizle düzenlenebilir HTML hareketli grafik olarak yeniden kuran açık kaynak stüdyo; çekimleri Motion.md biçiminde tanımlar.",
+   "ne": "Beğendiğiniz bir videonun hareket dilini kendi markanıza uyarlamak için.",
+   "ne_en": "To adapt the motion language of a video you like to your own brand.",
+   "uyari": "Görsel, video, müzik ve ses üretim adımları kendi ücretli API anahtarlarınızla (GPT Image, Seedance, Suno, ElevenLabs) çalışır.",
+   "uyari_en": "Image, video, music and voice generation steps use your own paid API keys (GPT Image, Seedance, Suno, ElevenLabs)."
+  },
+  {
+   "repo": "diffusionstudio/lottie",
+   "n": "Lottie skill (Diffusion Studio)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add diffusionstudio/lottie --agent claude-code --global"
+   ],
+   "tr": "Claude Code ya da Codex ile üretime hazır Lottie JSON animasyonları yazar.",
+   "ne": "Web, uygulama ya da video katmanı için hafif bir vektör animasyon gerektiğinde.",
+   "ne_en": "When you need a lightweight vector animation for the web, an app or a video overlay."
+  },
+  {
+   "repo": "Remocn/remocn",
+   "n": "remocn",
+   "t": "plugin",
+   "c": "video",
+   "pid": "remocn@remocn",
+   "pre": [
+    "claude plugin marketplace add Remocn/remocn"
+   ],
+   "cmd": [
+    "claude plugin install remocn@remocn"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Remotion için shadcn tarzı bileşen kaydı: hazır animasyon, geçiş, arka plan ve sahne bileşenleri. Skill'in yanında uzak MCP sunucusu da var (remocn.dev/mcp).",
+   "ne": "Bir Remotion projesine sıfırdan yazmadan hazır geçiş ve sahne eklemek için.",
+   "ne_en": "To drop ready-made transitions and scenes into a Remotion project without writing them from scratch.",
+   "uyari": "Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "bangtutorial/bang-motion",
+   "n": "Bang Motion",
+   "t": "plugin",
+   "c": "video",
+   "pid": "bang-motion@bang-motion",
+   "pre": [
+    "claude plugin marketplace add bangtutorial/bang-motion"
+   ],
+   "cmd": [
+    "claude plugin install bang-motion@bang-motion"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Tarayıcıda çalışan hareketli grafik skill'i: açılış, promo, kinetik tipografi ve slayt gibi değil video gibi akan beş açıklayıcı stil.",
+   "ne": "Ürün tanıtımı ya da açılış animasyonu gibi kısa hareketli grafikler için.",
+   "ne_en": "For short motion pieces such as product promos and intros."
+  },
+  {
+   "repo": "iart-ai/motion-skills",
+   "n": "iart Motion Skills",
+   "t": "plugin",
+   "c": "video",
+   "pid": "motion-skills@motion-skills",
+   "pre": [
+    "claude plugin marketplace add iart-ai/motion-skills"
+   ],
+   "cmd": [
+    "claude plugin install motion-skills@motion-skills"
+   ],
+   "tr": "56 skill'lik hareketli grafik paketi: kinetik tipografi, veri görselleştirme, açıklayıcı video, TikTok/Reels biçimleri; manim, b-roll, harita, alt bant gibi 20'yi aşkın konu paketi aynı pazarda ayrı eklenti olarak duruyor.",
+   "ne": "Tek pazarda geniş bir hareketli grafik yelpazesi isteyenler için.",
+   "ne_en": "For a broad range of motion-graphics recipes from one marketplace.",
+   "uyari": "Skill'ler ücretsizdir; iart uygulaması ve MCP'si API anahtarı ister.",
+   "uyari_en": "The skills are free; the iart app and its MCP need an API key."
+  },
+  {
+   "repo": "charlie947/motion-graphics-skills",
+   "n": "Motion Graphics Skills (charlie947)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add charlie947/motion-graphics-skills --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "HyperFrames üzerine kurulu, lansman kalitesinde hareketli grafik için 13'ü aşkın skill: After Effects olmadan, kodla kare kare.",
+   "ne": "HyperFrames ile lansman ya da tanıtım videosu hazırlarken.",
+   "ne_en": "When building launch or promo videos with HyperFrames."
+  },
+  {
+   "repo": "voyager-so/vork",
+   "n": "vork",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "curl -fsSL https://vork.world/install | sh",
+    "vork skills add"
+   ],
+   "req": [
+    "bin:ffmpeg"
+   ],
+   "tr": "Rust ile Vulkan/Metal üzerinde yazılmış 3B, VFX ve 2B hareketli grafik motoru: ajan sahneyi JSON olarak yazar, GPU'da önizler ve düzeltir. Yol izleme, akışkan, duman, rig ve altyazı desteği var.",
+   "ne": "Kodla 3B ya da efekt ağırlıklı sahne üretmek için.",
+   "ne_en": "For producing 3D or effects-heavy scenes in code.",
+   "uyari": "Kaynağı açık ama açık kaynak değil: önizleme lisansı süresince ticari kullanım dahil ücretsiz, sonrası belirsiz. Kurulum curl | sh ile hazır ikili dosya indirir. Güçlü GPU ister (Mac'te Apple Silicon ve macOS 15+); GPU yoksa ücretli bulut.",
+   "uyari_en": "Source-available, not open source: free (commercial use included) during the preview licence, unclear afterwards. Installs a prebuilt binary via curl | sh. Needs a capable GPU (Apple Silicon and macOS 15+ on Mac); otherwise a paid cloud."
+  },
+  {
+   "repo": "OpenMontageInc/OpenMontage",
+   "n": "OpenMontage",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/OpenMontageInc/OpenMontage  # sonra README'deki make / venv adımları"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Ajanla uçtan uca video üretim sistemi: 12 üretim hattı, 100'ü aşkın araç ve 700'ü aşkın skill/bilgi dosyası; Remotion tabanlı bir besteci içerir.",
+   "ne": "Senaryodan render'a kadar her adımı tek çatı altında toplamak isteyenler için.",
+   "ne_en": "For anyone who wants every step from script to render under one roof.",
+   "uyari": "AGPL-3.0 lisanslı: değiştirip hizmet olarak sunarsanız kaynak kodunu paylaşmanız gerekir. Bazı hatlar ücretli üretken model API anahtarları ister.",
+   "uyari_en": "AGPL-3.0: if you modify it and offer it as a service, you must share the source. Some pipelines need paid generative-model API keys."
+  },
+  {
+   "repo": "digitalsamba/agent-video-toolkit",
+   "n": "Agent Video Toolkit",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/digitalsamba/agent-video-toolkit",
+    "cd agent-video-toolkit && uv sync"
+   ],
+   "req": [
+    "uv",
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Senaryo, yapay zekâ seslendirmesi, müzik, görsel ve render'ı açık modellerle düşük maliyetle yapan Claude Code çalışma alanı; ffmpeg skill'i ve isteğe bağlı Blender desteği var (eski adı claude-code-video-toolkit).",
+   "ne": "Ücretli servislere bağlı kalmadan açık modellerle video üretmek için.",
+   "ne_en": "To produce video with open models instead of paid services.",
+   "uyari": "Açık modelleri çalıştırmak için kendi bulut GPU hesabınız gerekebilir.",
+   "uyari_en": "Running the open models may need your own cloud GPU account."
+  },
+  {
+   "repo": "openfilm/openfilm",
+   "n": "OpenFilm",
+   "t": "plugin",
+   "c": "video",
+   "pid": "openfilm@openfilm",
+   "pre": [
+    "claude plugin marketplace add openfilm/openfilm"
+   ],
+   "cmd": [
+    "claude plugin install openfilm@openfilm"
+   ],
+   "req": [
+    "node",
+    "key"
+   ],
+   "tr": "Her kodlama ajanını video ajanına çeviren açık kaynak paket; ürettiği videoyu sonradan değiştirmek için düzenleyiciler içerir.",
+   "ne": "Claude Code içinden üretken modellerle video yapıp sonradan düzenlemek için.",
+   "ne_en": "To generate video with generative models from Claude Code and edit it afterwards.",
+   "uyari": "Üretim modelleri ücretli API anahtarı ister.",
+   "uyari_en": "The generation models need paid API keys."
+  },
+  {
+   "repo": "Vincentwei1021/anything2explainer",
+   "n": "anything2explainer",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add Vincentwei1021/anything2explainer --agent claude-code --global"
+   ],
+   "req": [
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Bir konudan siyah zemin üzerinde hareketli grafikli açıklayıcı video çıkarır: yerel TTS seslendirmesi (Kokoro/Piper), altyazı ve render.",
+   "ne": "Hızlı, sade, seslendirmeli bilgi videoları için.",
+   "ne_en": "For quick, clean narrated explainer videos.",
+   "uyari": "Depoda lisans belirtilmemiş; ticari kullanımdan önce yazarla netleştirin.",
+   "uyari_en": "No license is declared in the repo; check with the author before commercial use."
+  },
+  {
+   "repo": "vincentsch/explainroo",
+   "n": "Explainroo",
+   "t": "plugin",
+   "c": "video",
+   "pid": "explainroo@explainroo",
+   "pre": [
+    "claude plugin marketplace add vincentsch/explainroo"
+   ],
+   "cmd": [
+    "claude plugin install explainroo@explainroo"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Ajanlar için açık kaynak açıklayıcı video aracı: ses, zamanlama ve render yerelde; gerçek uygulama kaydı ve stüdyo görünümü içerir, Blotato ile yayımlayabilir.",
+   "ne": "Yazılım ya da ürün özelliklerini gerçek ekran kaydıyla anlatan videolar için.",
+   "ne_en": "For videos that explain software or product features with real screen recordings."
+  },
+  {
+   "repo": "petergyang/video-explainer",
+   "n": "Video Explainer (Peter Yang)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add petergyang/video-explainer --skill video-explainer --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Konu, belge, kod tabanı ya da adresten yaklaşık 1 dakikalık açıklayıcı video üretir: kinetik 2B, el çizimi illüstrasyon ve Three.js 3B olmak üzere üç stil, seslendirme ve altyazı.",
+   "ne": "Bir belgeyi ya da projeyi 1 dakikalık videoya çevirmek için.",
+   "ne_en": "To turn a document or project into a one-minute video."
+  },
+  {
+   "repo": "FavioVazquez/showtime",
+   "n": "Showtime",
+   "t": "plugin",
+   "c": "video",
+   "pid": "showtime@showtime",
+   "pre": [
+    "claude plugin marketplace add FavioVazquez/showtime"
+   ],
+   "cmd": [
+    "claude plugin install showtime@showtime"
+   ],
+   "req": [
+    "uv",
+    "node"
+   ],
+   "tr": "Kodlama ajanı için yerel video stüdyosu: tek cümlelik istekten hareketli grafik, seslendirme, müzik ve ses tasarımı, transkriptten kurgu, altyazı ve platforma hazır çıktı. Bulut servisi ya da API anahtarı gerekmez.",
+   "ne": "Tamamen yerelde, ücretsiz video üretmek isteyenler için; Supertonic sesiyle Türkçe de çalışır.",
+   "ne_en": "For fully local, free video production; works in Turkish with the Supertonic voice.",
+   "uyari": "Varsayılan Kokoro sesleri Türkçe değildir; Türkçe için 'showtime setup --with supertonic' gerekir. Kurulum yaklaşık 1,5 GB yer kaplar. Bazı müzik parçaları CC BY lisanslıdır ve atıf ister.",
+   "uyari_en": "The default Kokoro voices don't include Turkish; run 'showtime setup --with supertonic' for it. The install takes about 1.5 GB. Some music tracks are CC BY and need attribution."
+  },
+  {
+   "repo": "iart-ai/explainer-video-skills",
+   "n": "Explainer Video Skills (iart)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "explainer-video-skills@explainer-video-skills",
+   "pre": [
+    "claude plugin marketplace add iart-ai/explainer-video-skills"
+   ],
+   "cmd": [
+    "claude plugin install explainer-video-skills@explainer-video-skills"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Anlatımlı açıklayıcı video skill'leri: senaryo, storyboard ve render; yıl özeti, diyagram, izometrik ve beyaz tahta animasyonu.",
+   "ne": "Beyaz tahta ya da diyagram ağırlıklı anlatım videoları için.",
+   "ne_en": "For whiteboard- or diagram-led explainer videos."
+  },
+  {
+   "repo": "DojoCodingLabs/remotion-superpowers",
+   "n": "Remotion Superpowers",
+   "t": "plugin",
+   "c": "video",
+   "pid": "remotion-superpowers@remotion-superpowers",
+   "pre": [
+    "claude plugin marketplace add DojoCodingLabs/remotion-superpowers"
+   ],
+   "cmd": [
+    "claude plugin install remotion-superpowers@remotion-superpowers"
+   ],
+   "req": [
+    "node",
+    "key"
+   ],
+   "tr": "Remotion için tam prodüksiyon stüdyosu: ElevenLabs seslendirmesi, Suno müziği, ses efekti, Pexels stok görüntüsü, görsel/video üretimi, altyazı ve kısa video komutları.",
+   "ne": "Bir Remotion projesine ses, müzik ve stok görüntüyü tek pakette bağlamak için.",
+   "ne_en": "To wire voice, music and stock footage into a Remotion project in one pack.",
+   "uyari": "Eklenti ücretsizdir; bağlandığı ElevenLabs, Suno ve üretim servisleri ücretlidir. Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "The plugin is free; the ElevenLabs, Suno and generation services it connects to are paid. Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "hassancs91/claude-faceless-shorts-creator",
+   "n": "Faceless Shorts Creator",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/hassancs91/claude-faceless-shorts-creator",
+    "pip install pillow rembg playwright && playwright install chromium"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "key"
+   ],
+   "tr": "Claude Code ile sürülen yüzsüz YouTube Shorts hattı: saf TSX Remotion görselleri, kelime hassasiyetinde altyazılı ElevenLabs seslendirmesi ve kütüphane öncelikli ses tasarımı; 12 komut.",
+   "ne": "Yüzsüz, dikey bir Shorts serisi üretmek için.",
+   "ne_en": "For producing a faceless vertical Shorts series.",
+   "uyari": "ElevenLabs'in ücretsiz planı ticari kullanıma kapalıdır; para kazanan kanalda ücretli plan gerekir. Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "ElevenLabs' free plan doesn't allow commercial use; a monetised channel needs a paid plan. Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "lumtekvn/lumreels",
+   "n": "LumReels",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/lumtekvn/lumreels",
+    "cd lumreels && npm install && npm start"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Bir metni 100'ü aşkın görsel stilden birinde 1080×1920 dikey videoya çevirir: Claude her içerik için yeni bir HTML/SVG/WebGL sahnesi kodlar, HyperFrames ile işler, sentez müzik, ses efekti ve yerel TTS ekler. MCP sunucusu da var.",
+   "ne": "Metinden çok sayıda farklı stilde dikey video üretmek için.",
+   "ne_en": "For turning text into many differently styled vertical videos.",
+   "uyari": "Yerleşik TTS yalnızca İngilizce ve Vietnamca; Türkçe için edge-tts ya da kendi sesiniz gerekir. Web arayüzü şimdilik Vietnamca. npm start her açılışta GitHub'dan güncelleme denetler (LUMREELS_SKIP_UPDATE=1 ile kapanır).",
+   "uyari_en": "Built-in TTS covers only English and Vietnamese; other languages need edge-tts or your own voice. The web UI is Vietnamese for now. npm start checks GitHub for updates on every launch (disable with LUMREELS_SKIP_UPDATE=1)."
+  },
+  {
+   "repo": "blotato/contentskills",
+   "n": "ContentSkills (Blotato)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "contentskills@contentskills",
+   "pre": [
+    "claude plugin marketplace add blotato/contentskills"
+   ],
+   "cmd": [
+    "claude plugin install contentskills@contentskills"
+   ],
+   "req": [
+    "node",
+    "uv",
+    "bin:ffmpeg"
+   ],
+   "tr": "Kodlama ajanıyla yerelde kısa dikey video üretir: ajan storyboard yazar, siz web uygulamasında canlı önizlemeyi izleyip not bırakır ve onaylarsınız. Yüzsüz anlatımlı video, konuşan kafa kurgusu ve 1000'i aşkın efekt.",
+   "ne": "Kısa dikey videoları ajanla birlikte, önizleyip onaylayarak üretmek için.",
+   "ne_en": "For producing short vertical videos with an agent while you preview and approve.",
+   "uyari": "Blotato'nun (ücretli sosyal yayın servisi) giriş kapısıdır; yerel üretim hesap istemez, yayın ister. Yerleşik Kokoro sesi Türkçe değildir; kendi ses kaydınızı içe aktarabilirsiniz. Kurulum yaklaşık 2,5 GB.",
+   "uyari_en": "It's the entry point to Blotato (a paid social publishing service); local production needs no account, publishing does. The built-in Kokoro voice doesn't cover Turkish; you can import your own recording. About 2.5 GB install."
+  },
+  {
+   "repo": "Alisa0808/vox-director",
+   "n": "Vox Director",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add Alisa0808/vox-director --agent claude-code --global"
+   ],
+   "req": [
+    "bin:python3",
+    "bin:ffmpeg",
+    "key"
+   ],
+   "tr": "Tek bir konudan Vox tarzı kâğıt kolaj açıklayıcı ya da reklam videosu üretir; Atlas Cloud ve FFmpeg ile uçtan uca otomatik.",
+   "ne": "Kolaj görünümlü belgesel tarzı kısa açıklayıcılar için.",
+   "ne_en": "For collage-style, documentary-feel short explainers.",
+   "uyari": "Görsel üretimi ücretli Atlas Cloud API'si ister.",
+   "uyari_en": "Image generation needs the paid Atlas Cloud API."
+  },
+  {
+   "repo": "0xS4N4TG/papercut-explainer",
+   "n": "Papercut Explainer",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add 0xS4N4TG/papercut-explainer --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Bir bağlantıdan dikey, kâğıt kesik (cut-paper) tarzında anlatımlı açıklayıcı reel üretir; 9 skill ve bir Remotion kütüphanesi.",
+   "ne": "Bir makaleyi ya da sayfayı el yapımı görünümlü dikey videoya çevirmek için.",
+   "ne_en": "To turn an article or page into a handmade-looking vertical video.",
+   "uyari": "Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "GTKottman/mortiflix-oss",
+   "n": "Mortiflix",
+   "t": "plugin",
+   "c": "video",
+   "pid": "mortiflix@mortiflix",
+   "pre": [
+    "claude plugin marketplace add GTKottman/mortiflix-oss"
+   ],
+   "cmd": [
+    "claude plugin install mortiflix@mortiflix"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Kendi makinenizde çalışan hareket tasarımı stüdyosu: Claude senaryo, stil kareleri, geçiş panosu, animatik ve final adımlarını sırayla üretir; her aşamada sizin onayınız ve kareye iğnelediğiniz notlarla ilerler.",
+   "ne": "Ajans işi gibi aşama aşama onaylanan açıklayıcı ya da reklam videoları için.",
+   "ne_en": "For explainer or ad videos approved stage by stage, agency-style.",
+   "uyari": "AGPL-3.0 lisanslı: değiştirip hizmet olarak sunarsanız kaynak kodunu paylaşmanız gerekir. Üretilen videolar serbesttir; oluşturucu bileşen Kinetograph bireyler ve küçük işletmeler dışında ticari lisans ister. Anlatım için ElevenLabs ya da kendi kaydınız gerekir; masaüstü arayüzü erken sürümdedir.",
+   "uyari_en": "AGPL-3.0: if you modify it and offer it as a service, you must share the source. Rendered videos are yours; the Kinetograph renderer needs a commercial licence beyond individuals and small businesses. Narration needs ElevenLabs or your own recording; the desktop UI is an early release."
+  },
+  {
+   "repo": "Cuongyd196/remotion-cuongit-template",
+   "n": "Remotion Short Video Skills (CuongIT)",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/Cuongyd196/remotion-cuongit-template",
+    "cd remotion-cuongit-template && npm install && cp .env.example .env"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Remotion ile 9:16, 50–60 saniyelik teknoloji videoları üreten beş skill'lik şablon: konu açıklama, GitHub deposu tanıtma, iki seçeneği karşılaştırma, içerikten video ve 3B kâğıt video. Sahne süreleri seslendirme dosyalarının uzunluğuna göre ayarlanır.",
+   "ne": "Teknoloji ya da yazılım konulu kısa dikey videolar için hazır bir başlangıç.",
+   "ne_en": "A ready starting point for short vertical tech or software videos.",
+   "uyari": "Skill metinleri ve varsayılan sesler Vietnamca; Türkçe için Edge TTS'in tr-TR sesleri ya da kendi TTS'iniz bağlanmalı. Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "Skill texts and default voices are Vietnamese; for other languages hook up Edge TTS voices or your own TTS. Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "Melvynx/video-agent-skills",
+   "n": "Video Agent Skills (Melvynx)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add Melvynx/video-agent-skills --agent claude-code --global"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Ücretsiz skill'ler: senaryo, kendi render motoruyla kısa video kurgusu (Node, Chrome, ffmpeg, whisper.cpp), çeviri, rakip içeriği uyarlama, aykırı Reels/TikTok bulma ve Treg üzerinden yayın.",
+   "ne": "Kısa video senaryosundan kurguya kadar hafif bir hat kurmak için.",
+   "ne_en": "For a lightweight short-video pipeline from script to edit.",
+   "uyari": "Yayın adımı ücretli Treg hesabı ister.",
+   "uyari_en": "The publishing step needs a paid Treg account."
+  },
+  {
+   "repo": "Moh4696/cinematic-skill",
+   "n": "Cinematic Skill",
+   "t": "plugin",
+   "c": "video",
+   "pid": "cinematic-skill@cinematic-skill",
+   "pre": [
+    "claude plugin marketplace add Moh4696/cinematic-skill"
+   ],
+   "cmd": [
+    "claude plugin install cinematic-skill@cinematic-skill"
+   ],
+   "req": [
+    "node",
+    "bin:python3"
+   ],
+   "tr": "Tamamen koddan anlatımlı sinematik film: fotoğraf, belge, kart ve harita üzerinde tek kesintisiz kamera hareketi.",
+   "ne": "Fotoğraf ve belgelerle belgesel tarzı anlatım videoları için.",
+   "ne_en": "For documentary-style narrated videos built from photos and documents."
+  },
+  {
+   "repo": "feitangyuan/onetake",
+   "n": "OneTake",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/feitangyuan/onetake ~/.claude/skills/onetake"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Kesmesiz tek plan hareketli film üretir: her vuruş bir öncekinin içinden doğar, slayt geçişi yok.",
+   "ne": "Kesintisiz akan, tek planlık tanıtım ya da açılış filmleri için.",
+   "ne_en": "For seamless single-take promo or intro films.",
+   "uyari": "Depoda lisans belirtilmemiş; ticari kullanımdan önce yazarla netleştirin.",
+   "uyari_en": "No license is declared in the repo; check with the author before commercial use."
+  },
+  {
+   "repo": "Kianzzz/xilo-opus-video",
+   "n": "Xilo Opus Video",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add Kianzzz/xilo-opus-video --agent claude-code --global"
+   ],
+   "req": [
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Bir fikir, makale, ürün adresi ya da referans videodan önce birbirinden belirgin biçimde farklı üç plan ve her biri için 2–4 saniyelik önizleme üretir; onaydan sonra Canvas, HTML/SVG, WebGL ya da Three.js ile videoyu yapar.",
+   "ne": "Video yapmadan önce farklı yaratıcı yönleri yan yana görmek için.",
+   "ne_en": "To compare distinct creative directions side by side before making the video."
+  },
+  {
+   "repo": "latent-spaces/brag",
+   "n": "brag",
+   "t": "plugin",
+   "c": "video",
+   "pid": "brag@brag",
+   "pre": [
+    "claude plugin marketplace add latent-spaces/brag"
+   ],
+   "cmd": [
+    "claude plugin install brag@brag"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Az önce yaptığınız projeden paylaşılabilir kısa bir lansman videosu üreten eklenti (/brag, /brag-slim).",
+   "ne": "Bitirdiğiniz bir projeyi sosyal medyada göstermek için.",
+   "ne_en": "For showing off a project you just finished on social media."
+  },
+  {
+   "repo": "Tejashmakwana/motionmaxxing",
+   "n": "motionmaxxing",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing",
+    "bash ~/.claude/skills/motionmaxxing/install.sh"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Lansman filmi, ürün tanıtımı ve kinetik tipografiyi 53 profesyonel hareket anından ölçülmüş zamanlamalarla yapan; çıktıyı lint ve kare analiziyle 'slayt gibi' kalıplara karşı denetleyen hareket tasarımı skill'i.",
+   "ne": "Hareketli grafiklerin slayt gösterisi gibi görünmesini istemiyorsanız.",
+   "ne_en": "If you don't want your motion graphics to look like a slideshow.",
+   "uyari": "Abartılı bir pazarlama diliyle anlatılıyor ve ticari FinalMotion ürününe bağlanıyor; demolarda gerçek markaların logoları kullanılmış.",
+   "uyari_en": "Marketed in hyperbolic language and tied to the commercial FinalMotion product; the demos use real brands' logos."
+  },
+  {
+   "repo": "talsiach/take-one",
+   "n": "Take One",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add talsiach/take-one --agent claude-code --global"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Tek satırlık istekten lansman videosu, reklam ya da müzik videosu üretir: strateji, fikir, senaryo, ses ve sanat yönetimi, storyboard, kodla çekim, müzik, ses tasarımı, kurgu ve taze gözle puanlayan inceleme.",
+   "ne": "Reklam ajansı akışını tek komutla denemek için.",
+   "ne_en": "To run an ad-agency-style workflow from a single prompt.",
+   "uyari": "Yalnızca kod yolu ücretsizdir; gerçekçi görüntü için Higgsfield, insan sesi için ElevenLabs (ücretli) gerekir. README'deki bu servis bağlantıları satış ortaklığı (affiliate) bağlantısıdır.",
+   "uyari_en": "Only the code-only path is free; realistic footage needs Higgsfield and human voice needs ElevenLabs (paid). The README's links to those services are affiliate links."
+  },
+  {
+   "repo": "alchaincyf/huashu-art-motion",
+   "n": "Huashu Art Motion",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add alchaincyf/huashu-art-motion --agent claude-code --global"
+   ],
+   "req": [
+    "uv",
+    "bin:ffmpeg"
+   ],
+   "tr": "36 sanat stili tarifi, 9 açıklayıcı animasyon grameri (Kurzgesagt, Vox, beyaz tahta, 3Blue1Brown, kinetik tipografi vb.) ve parametreli kliplerle anlatım metninden kodla çizilmiş hareketli resim sahneleri üretir.",
+   "ne": "Bilinen açıklayıcı video dillerinden birini kodla taklit etmeden uygulamak için.",
+   "ne_en": "To apply a well-known explainer visual language in code.",
+   "uyari": "Skill talimatlarının ve referans belgelerin çoğu Çince; görsel çıktı dilden bağımsızdır, anlatım sesi dışarıdan verilir.",
+   "uyari_en": "Most skill instructions and references are in Chinese; the visuals are language-independent and narration is supplied separately."
+  },
+  {
+   "repo": "kaomei/stickman-video-director",
+   "n": "Stickman Video Director",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add kaomei/stickman-video-director --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Senaryoyu yüzsüz YouTube, Shorts ve TikTok için animasyonlu çöp adam videosuna çevirir: 20'yi aşkın stil, seslendirme, altyazı ve ses efekti.",
+   "ne": "Ucuz ve hızlı üretilen çöp adam anlatım videoları için.",
+   "ne_en": "For cheap, fast stick-figure narrated videos."
+  },
+  {
+   "repo": "mromidev/claude-animated-shorts",
+   "n": "Claude Animated Shorts",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add mromidev/claude-animated-shorts --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "three.js ve Remotion ile 3B dünyada 2B karakterlerin oynadığı animasyonlu hikâye Shorts'ları üreten ücretsiz skill.",
+   "ne": "Karakterli, hikâye anlatan animasyon Shorts'ları için.",
+   "ne_en": "For character-driven, story-telling animated Shorts.",
+   "uyari": "Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "artemnovitckii/claude-animation-skills",
+   "n": "Claude Animation Skills (artemnovitckii)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "animation-skills@claude-animation-skills",
+   "pre": [
+    "claude plugin marketplace add artemnovitckii/claude-animation-skills"
+   ],
+   "cmd": [
+    "claude plugin install animation-skills@claude-animation-skills"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Görüntü gerektirmeyen 11 Reels animasyon skill'i: low-poly, Minecraft tarzı, harita rotası, grafik, çöp adam ve Zach D Films tarzı; yerel ücretsiz ses ve kelime zamanlaması, Instagram güvenli alan kontrolü.",
+   "ne": "Hazır görüntü olmadan dikey animasyonlu kısa video üretmek için.",
+   "ne_en": "For vertical animated shorts without any source footage."
+  },
+  {
+   "repo": "JohnHeibel/ClaudeAnimationBase",
+   "n": "Claude Animation Base",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/JohnHeibel/ClaudeAnimationBase",
+    "cd ClaudeAnimationBase && npm install"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "p5.js ve p5.brush ile el boyaması görünümlü çizgi film karakteri canlandırma başlangıç kiti: 31 duygu, storyboard, kontak sayfası ve MP4 render kuralları. Skill değil, Claude Code ile açılan bir proje şablonu.",
+   "ne": "Boya dokulu karakter animasyonuna bir başlangıç noktası arıyorsanız.",
+   "ne_en": "If you want a starting point for painterly character animation."
+  },
+  {
+   "repo": "kelano86/what-if-animation",
+   "n": "What If Animation",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/kelano86/what-if-animation ~/.claude/skills/what-if-animation"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "bin:ffmpeg",
+    "key"
+   ],
+   "tr": "Tek satırlık bir \"What if...?\" fikrinden 15–25 saniyelik, alacakaranlık ışıklı çöp adam tarzında tam bir animasyon bölümü üretir: yedi vuruşluk senaryo, kelime zamanlamalı seslendirme, çekim listesi ve onaylanacak storyboard.",
+   "ne": "\"Ya şöyle olsaydı?\" türü kısa animasyon serileri için.",
+   "ne_en": "For short \"what if...?\" animation series.",
+   "uyari": "Ses ve efekt için ElevenLabs API anahtarı gerekir (bölüm başına yaklaşık 150–240 kredi). ElevenLabs'in ücretsiz planı ticari kullanıma kapalıdır; para kazanan kanalda ücretli plan gerekir.",
+   "uyari_en": "Needs an ElevenLabs API key for voice and effects (about 150–240 credits per episode). ElevenLabs' free plan doesn't allow commercial use; a monetised channel needs a paid plan."
+  },
+  {
+   "repo": "tuzhechen2005/opus-video-skills",
+   "n": "Opus Video Skills",
+   "t": "plugin",
+   "c": "video",
+   "pre": [
+    "claude plugin marketplace add tuzhechen2005/opus-video-skills"
+   ],
+   "cmd": [
+    "claude plugin install painted-animation@opus-video-skills",
+    "claude plugin install kinetic-reel@opus-video-skills"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "İki stil eklentisi: p5.js ve p5.brush ile suluboya-mürekkep görünümlü, karakter oyunculuklu animasyon ve karaoke şarkı sözü videoları (painted-animation) ile kinetik tipografi reel'leri (kinetic-reel). API gerekmez.",
+   "ne": "Suluboya görünümlü anlatım ya da şarkı sözü videoları için.",
+   "ne_en": "For watercolour-look narrative or lyric videos."
+  },
+  {
+   "repo": "deenukhan/animation-styles",
+   "n": "Animation Styles",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/deenukhan/animation-styles ~/.claude/skills/animation-styles",
+    "cd ~/.claude/skills/animation-styles && npm install"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Aynı 5 saniyelik sahneyi kodla (SVG ve canvas, Remotion) 39 farklı stilde çizer: beyaz tahta, tebeşir, suluboya, ukiyo-e, vitray, kâğıt kesme, piksel, sessiz film, hologram vb. Kendi hikâyenize uygulanabilir.",
+   "ne": "Bir projeye görsel stil seçmeden önce seçenekleri yan yana görmek için.",
+   "ne_en": "To compare visual styles side by side before choosing one for a project.",
+   "uyari": "Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "buildwithhanif/claude-animation-skill",
+   "n": "Claude Animation (buildwithhanif)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "claude-animation@claude-animation-skill",
+   "pre": [
+    "claude plugin marketplace add buildwithhanif/claude-animation-skill"
+   ],
+   "cmd": [
+    "claude plugin install claude-animation@claude-animation-skill"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Hikâyeden el çizimi görünümlü 2B animasyon üretir: node-canvas ile fırça, kurşun kalem, suluboya, gren ve tarama dokuları, eklemli karakter rig'leri ve kare doğrulama araçları. Tarayıcı, GPU ya da API anahtarı gerekmez.",
+   "ne": "El çizimi görünümlü, tamamen yerel animasyon için.",
+   "ne_en": "For fully local, hand-drawn-looking animation.",
+   "uyari": "Kurulumdan sonra eklenti klasöründe npm install gerekir. Örnekler 16:9; seslendirme desteği yok, yalnızca sentez efekt ve müzik.",
+   "uyari_en": "Needs npm install in the plugin folder after installing. Examples are 16:9; no narration support, only synthesised effects and music."
+  },
+  {
+   "repo": "cth9191/animate",
+   "n": "animate",
+   "t": "plugin",
+   "c": "video",
+   "pid": "animate@animate",
+   "pre": [
+    "claude plugin marketplace add cth9191/animate"
+   ],
+   "cmd": [
+    "claude plugin install animate@animate"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Her tarzda prosedürel animasyon: hikâye, görünüm ve storyboard onayından geçen kısa, tek dosyalık canvas videoları; 7 hazır stil.",
+   "ne": "Kısa, tek dosyalık animasyonları onaylı adımlarla üretmek için.",
+   "ne_en": "For short single-file animations produced through approval steps."
+  },
+  {
+   "repo": "JDhruv14/line-art-animation",
+   "n": "Line-Art Animation",
+   "t": "plugin",
+   "c": "video",
+   "pid": "line-art-animation@line-art-animation-kit",
+   "pre": [
+    "claude plugin marketplace add JDhruv14/line-art-animation"
+   ],
+   "cmd": [
+    "claude plugin install line-art-animation@line-art-animation-kit"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Kâğıt üzerinde mürekkep görünümlü, yürüyen ve tepki veren SVG çizgi figürler ile gece-gündüz döngülü sahneler kuran TypeScript kütüphanesi, skill'i ve yerel MCP sunucusu; kare yakalamayla videoya işler.",
+   "ne": "Mürekkep çizgisi görünümlü sade karakter animasyonları için.",
+   "ne_en": "For minimal ink-line character animation."
+  },
+  {
+   "repo": "leodavincs/kalem",
+   "n": "Kalem",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/leodavincs/kalem",
+    "cd kalem && ./kurulum.sh"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Türkçe belgeli skill: videoyu sahnelere böler, her sahne için en uygun motoru (Paper.js, PixiJS, HyperFrames, Three.js, Manim vb.) seçer ve birleştirir; referans videodan istem çıkarır.",
+   "ne": "Türkçe belgeli, çok motorlu bir video skill'i arayanlar için.",
+   "ne_en": "For a multi-engine video skill documented in Turkish.",
+   "uyari": "Depoda lisans belirtilmemiş; ticari kullanımdan önce yazarla netleştirin.",
+   "uyari_en": "No license is declared in the repo; check with the author before commercial use."
+  },
+  {
+   "repo": "edenfunf/reelmimic",
+   "n": "ReelMimic",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/edenfunf/reelmimic",
+    "cd reelmimic && ./install.sh && ./start.sh"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Referans videoyu (dosya ya da YouTube bağlantısı) çözümleyip kurgu ritmini, çekim sürelerini, geçişleri ve renkleri ölçer; yerel web arayüzünde onaylanan plana göre Claude Code ya da Codex alt ajanları 7 çizim motoruyla yeni videoyu üretir.",
+   "ne": "Beğendiğiniz bir videonun ritmini ve yapısını kendi içeriğinize uyarlamak için.",
+   "ne_en": "To adapt the rhythm and structure of a video you like to your own content.",
+   "uyari": "Abonelik kullanımı yüksektir: 30–60 saniyelik video 1–3,5 saat sürebilir. Yerel TTS belgelenmemiş; anlatım için ElevenLabs gerekir. Çoğunlukla Windows'ta test edilmiş.",
+   "uyari_en": "Heavy on subscription usage: a 30–60 s video can take 1–3.5 hours. Local TTS isn't documented; narration needs ElevenLabs. Mostly tested on Windows."
+  },
+  {
+   "repo": "zhouxiaoka/autoclip",
+   "n": "AutoClip",
+   "t": "mcp",
+   "c": "video",
+   "cmd": [
+    "claude mcp add autoclip -- uvx autoclip-mcp"
+   ],
+   "req": [
+    "uv",
+    "bin:ffmpeg"
+   ],
+   "tr": "Açık kaynak OpusClip alternatifi: uzun videoyu (podcast, söyleşi, ders) yerelde kısa kliplere böler, altyazı ve kapak üretir; MCP sunucusu ve skill'i var.",
+   "ne": "Uzun videolardan otomatik Shorts çıkarmak için; Ollama ve Whisper ile tamamen çevrimdışı da çalışır.",
+   "ne_en": "To cut Shorts from long videos automatically; also runs fully offline with Ollama and Whisper."
+  },
+  {
+   "repo": "mutonby/openshorts",
+   "n": "OpenShorts",
+   "t": "mcp",
+   "c": "video",
+   "cmd": [
+    "claude mcp add --transport http openshorts https://mcp.openshorts.app/mcp"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "Uzun videoları yapay zekâ ile an tespiti, yüz takibi, altyazı ve dublajla viral 9:16 Shorts'a çeviren açık kaynak klip üretici; barındırılan MCP ya da Docker ile kendi sunucunuz.",
+   "ne": "Röportaj ya da podcast videolarından dikey klip çıkarmak için.",
+   "ne_en": "For cutting vertical clips from interviews or podcasts.",
+   "uyari": "Barındırılan sürüm videonuzu openshorts.app'e gönderir; yerelde çalıştırmak için Docker ile kendi sunucunuzu kurun.",
+   "uyari_en": "The hosted version sends your video to openshorts.app; to keep it local, self-host it with Docker."
+  },
+  {
+   "repo": "iart-ai/tiktok-video-skills",
+   "n": "TikTok Video Skills (iart)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "tiktok-video-skills@tiktok-video-skills",
+   "pre": [
+    "claude plugin marketplace add iart-ai/tiktok-video-skills"
+   ],
+   "cmd": [
+    "claude plugin install tiktok-video-skills@tiktok-video-skills"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Reels, TikTok ve Shorts için kısa video skill'leri: kısa biçim kurgu, altyazı animasyonu ve geri sayım videosu.",
+   "ne": "Dikey kısa video biçimlerine hazır kalıplar için.",
+   "ne_en": "For ready-made vertical short-video templates."
+  },
+  {
+   "repo": "AgriciDaniel/claude-shorts",
+   "n": "Claude Shorts",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/AgriciDaniel/claude-shorts",
+    "cd claude-shorts && ./install.sh"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Uzun videodan dikey kısa klipler çıkaran 10 adımlı etkileşimli hat: faster-whisper ile kelime zamanları, Claude ile bölüm puanlama, Remotion ile animasyonlu altyazı.",
+   "ne": "Kendi uzun videolarınızdan altyazılı Shorts çıkarmak için.",
+   "ne_en": "For cutting captioned Shorts from your own long videos.",
+   "uyari": "GPU önerilir. Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "A GPU is recommended. Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "kajisho5/ffmpeg-skill",
+   "n": "ffmpeg-skill",
+   "t": "plugin",
+   "c": "video",
+   "pid": "ffmpeg-skill@ffmpeg-skill",
+   "pre": [
+    "claude plugin marketplace add kajisho5/ffmpeg-skill"
+   ],
+   "cmd": [
+    "claude plugin install ffmpeg-skill@ffmpeg-skill"
+   ],
+   "req": [
+    "bin:ffmpeg"
+   ],
+   "tr": "Kodlama ajanları için yerel video düzenleyici: makinece okunabilir sözleşmeli 41 FFmpeg aracı (kesme, en-boy, ses yatağı ve sidechain ducking, birleştirme); kaynak dosyayı korur, çıktıyı yeniden ölçerek doğrular. MCP sunucusu da var.",
+   "ne": "Claude'a FFmpeg işlerini güvenle yaptırmak için.",
+   "ne_en": "To let Claude run FFmpeg jobs safely."
+  },
+  {
+   "repo": "browser-use/video-use",
+   "n": "video-use",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add browser-use/video-use --agent claude-code --global"
+   ],
+   "req": [
+    "bin:python3",
+    "bin:ffmpeg",
+    "key"
+   ],
+   "tr": "Kodlama ajanlarıyla video düzenleme: transkript tabanlı kesme, ElevenLabs ile ses ve manim videoları.",
+   "ne": "Konuşmalı videoları metin üzerinden kesip düzenlemek için.",
+   "ne_en": "For cutting and editing talking videos through the transcript.",
+   "uyari": "ElevenLabs anahtarı ister. ElevenLabs'in ücretsiz planı ticari kullanıma kapalıdır; para kazanan kanalda ücretli plan gerekir.",
+   "uyari_en": "Needs an ElevenLabs key. ElevenLabs' free plan doesn't allow commercial use; a monetised channel needs a paid plan."
+  },
+  {
+   "repo": "nateherkai/herk-edit-kit",
+   "n": "Herk Edit Kit",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/nateherkai/herk-edit-kit  # skill klasörleri ~/.claude/skills altına kopyalanır"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Nate Herk'in HyperFrames üzerine kurgu kiti: 15 skill ve 406 taslak hareketli kart; transkripsiyon, sessizlik kesme, hata tespiti, EDL incelemesi, ritme oturma doğrulaması ve Shorts kurgusu.",
+   "ne": "Konuşan kafa videolarını HyperFrames ile kurgulamak için.",
+   "ne_en": "For editing talking-head videos with HyperFrames.",
+   "uyari": "Depoda lisans belirtilmemiş; ticari kullanımdan önce yazarla netleştirin. Transkripsiyon için ElevenLabs Scribe ya da Kie.ai isteğe bağlıdır; yerel Whisper da olur.",
+   "uyari_en": "No license is declared in the repo; check with the author before commercial use. ElevenLabs Scribe or Kie.ai are optional for transcription; local Whisper works too."
+  },
+  {
+   "repo": "jimliu/baocut",
+   "n": "BaoCut",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "/Applications/BaoCut.app/Contents/MacOS/baocut-cli cli install",
+    "baocut skill install",
+    "baocut mcp install"
+   ],
+   "req": [
+    "bin:ffmpeg"
+   ],
+   "tr": "Ajanın komutlarla düzenlediği ama zaman çizelgesi elle düzenlenebilir kalan masaüstü video editörü: yerel modellerle döküm, altyazı, çeviri ve dublaj, konuşan kafa kesimi, dikey Shorts çıkarma ve anlatım öncelikli açıklayıcı video.",
+   "ne": "Ajanla kurgu yapıp sonucu klasik bir zaman çizelgesinde elle düzeltmek isteyenler için.",
+   "ne_en": "For editing with an agent and then fine-tuning on a classic timeline by hand.",
+   "uyari": "Önce masaüstü uygulamasını (macOS Apple Silicon ya da Windows) indirip kurmanız gerekir. Kaynak açık topluluk lisansı: içerik üretimi serbest, BaoCut'ın kendisini ticarileştirmek ayrı lisans ister. Bazı yerel model ağırlıkları ticari kullanıma kapalıdır.",
+   "uyari_en": "Install the desktop app (macOS Apple Silicon or Windows) first. Source-available community licence: making content is fine, commercialising BaoCut itself needs a separate licence. Some local model weights don't allow commercial use."
+  },
+  {
+   "repo": "orkas-ai/orkas-videostudio",
+   "n": "Orkas VideoStudio",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add orkas-ai/orkas-videostudio --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Kodlama ajanı için video editörü: görüntüyü keser, hareketli grafik yapar, anlatım ve altyazı ekler, kontrol edilmiş MP4 render eder; video-router skill'i ve MCP sunucusu.",
+   "ne": "Ham görüntüden anlatımlı, altyazılı video çıkarmak için.",
+   "ne_en": "For turning raw footage into a narrated, captioned video."
+  },
+  {
+   "repo": "kyanitelabs/kinocut",
+   "n": "Kinocut",
+   "t": "mcp",
+   "c": "video",
+   "cmd": [
+    "claude mcp add kinocut -- uvx --from kinocut==2.2.0 kino --mcp"
+   ],
+   "req": [
+    "uv",
+    "bin:ffmpeg"
+   ],
+   "tr": "Ajanlar için korumalı video düzenleme MCP sunucusu, Python istemcisi ve kino CLI'ı: her düzenleme FFmpeg'den önce denetlenir, kaynak dosya korunur; HyperFrames ve yeniden paketleme araçları içerir (eski adı mcp-video).",
+   "ne": "Claude'a kaynak dosyayı bozmadan video düzenletmek için.",
+   "ne_en": "To let Claude edit video without touching the source file."
+  },
+  {
+   "repo": "WyattBlue/auto-editor",
+   "n": "auto-editor",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add WyattBlue/auto-editor --agent claude-code --global"
+   ],
+   "req": [
+    "bin:auto-editor"
+   ],
+   "tr": "Sessiz bölümleri otomatik kesen klasik araç; skill'leri ile transkripsiyon ve Premiere, Resolve gibi kurgu programlarına dışa aktarma yapılabilir.",
+   "ne": "Konuşmalı kayıtlardaki boşlukları hızla temizlemek için.",
+   "ne_en": "For quickly trimming silences from talking recordings.",
+   "uyari": "Skill, auto-editor programının ayrıca kurulu olmasını ister.",
+   "uyari_en": "The skill needs the auto-editor program installed separately."
+  },
+  {
+   "repo": "samuelgursky/davinci-resolve-mcp",
+   "n": "DaVinci Resolve MCP",
+   "t": "plugin",
+   "c": "video",
+   "pid": "davinci-resolve-mcp@davinci-resolve-mcp",
+   "pre": [
+    "claude plugin marketplace add samuelgursky/davinci-resolve-mcp"
+   ],
+   "cmd": [
+    "claude plugin install davinci-resolve-mcp@davinci-resolve-mcp"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "DaVinci Resolve Studio için en kapsamlı MCP sunucusu ve eklenti: zaman çizelgesi, kurgu, renk (referans kare eşleme), ses ve render; Whisper ve librosa ile kelime ya da ritim tabanlı kesim.",
+   "ne": "Kurguyu DaVinci Resolve'da yapanlar için.",
+   "ne_en": "For anyone who edits in DaVinci Resolve.",
+   "uyari": "Ücretli DaVinci Resolve Studio (yaklaşık 295 $) ister; ücretsiz sürüm dış betik erişimine izin vermez.",
+   "uyari_en": "Needs the paid DaVinci Resolve Studio (about $295); the free version doesn't allow external scripting."
+  },
+  {
+   "repo": "0xsline/OpenChatCut",
+   "n": "OpenChatCut",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add 0xsline/OpenChatCut --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Yerel öncelikli, çok kanallı zaman çizelgeli, sohbetle çalışan video editörü; Agent Skills, MCP entegrasyonu ve Remotion render.",
+   "ne": "Sohbet ederek kurgu yapılan açık kaynak bir editör arayanlar için.",
+   "ne_en": "For an open-source editor you drive by chatting.",
+   "uyari": "AGPL-3.0 lisanslı: değiştirip hizmet olarak sunarsanız kaynak kodunu paylaşmanız gerekir. Editör uygulamasını yerelde ayrıca çalıştırmanız gerekir. Remotion, dört ve üzeri çalışanı olan şirketlerde ücretli şirket lisansı ister.",
+   "uyari_en": "AGPL-3.0: if you modify it and offer it as a service, you must share the source. You also need to run the editor app locally. Remotion requires a paid company licence for companies with four or more employees."
+  },
+  {
+   "repo": "cartesiancs/cartcut",
+   "n": "Cartcut",
+   "t": "plugin",
+   "c": "video",
+   "pid": "cartcut-editing@cartcut",
+   "pre": [
+    "claude plugin marketplace add cartesiancs/cartcut"
+   ],
+   "cmd": [
+    "claude plugin install cartcut-editing@cartcut"
+   ],
+   "req": [
+    "yerelsrv"
+   ],
+   "tr": "Katman tabanlı, açık kaynak masaüstü video düzenleyici; yerel MCP köprüsüyle Claude Code açık projede transkripte göre kesme, altyazı, hareket, geçiş ve efekt düzenlemesi yapar ve değişiklikler uygulamanın geri al geçmişine düşer.",
+   "ne": "Claude'un yaptığı her düzenlemeyi bir masaüstü editörde görüp geri alabilmek için.",
+   "ne_en": "To see every edit Claude makes in a desktop editor and undo it.",
+   "uyari": "Çalışan Cartcut masaüstü uygulaması ve MCP jetonu gerekir.",
+   "uyari_en": "Needs the Cartcut desktop app running and an MCP token."
+  },
+  {
+   "repo": "renezander030/capcut-cli",
+   "n": "capcut-cli",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add renezander030/capcut-cli --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "CapCut/JianYing projelerini API'siz düzenleyen gayriresmî CLI: altyazı, zamanlama, hız, ses, şablon ve uzun videodan Shorts.",
+   "ne": "CapCut kullananların projelerini Claude'a düzenletmesi için.",
+   "ne_en": "For CapCut users who want Claude to edit their projects.",
+   "uyari": "Gayriresmî bir araçtır; CapCut masaüstü uygulaması gerekir ve CapCut güncellemeleri onu bozabilir.",
+   "uyari_en": "Unofficial tool; needs the CapCut desktop app, and CapCut updates may break it."
+  },
+  {
+   "repo": "veedstudio/open-edit",
+   "n": "Open Edit (VEED)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add veedstudio/open-edit --skill open-edit --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "VEED'in açık kaynak, ajan güdümlü kurgu hattı: altyazı, hareketli grafik, slayt, kurgu ve render.",
+   "ne": "Konuşmalı videolara altyazı ve grafik eklemek için.",
+   "ne_en": "For adding captions and graphics to talking videos."
+  },
+  {
+   "repo": "ChatCut-Inc/agent-plugin",
+   "n": "ChatCut",
+   "t": "plugin",
+   "c": "video",
+   "pid": "chatcut@chatcut-inc",
+   "pre": [
+    "claude plugin marketplace add ChatCut-Inc/agent-plugin"
+   ],
+   "cmd": [
+    "claude plugin install chatcut@chatcut-inc"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "ChatCut yapay zekâ video editörünün eklentisi ve MCP'si: konuşan kafa kurgusu, hareketli grafik, ses, video üretimi ve çeviri.",
+   "ne": "ChatCut kullanıyorsanız kurguyu Claude'dan yönetmek için.",
+   "ne_en": "If you use ChatCut, to drive edits from Claude.",
+   "uyari": "ChatCut hesabı gerekir; ücretsiz kotanın üstü ücretlidir.",
+   "uyari_en": "Needs a ChatCut account; usage beyond the free tier is paid."
+  },
+  {
+   "repo": "vidmoat/skills",
+   "n": "Vidmoat Skills",
+   "t": "plugin",
+   "c": "video",
+   "pid": "vidmoat-core@vidmoat-skills",
+   "pre": [
+    "claude plugin marketplace add vidmoat/skills"
+   ],
+   "cmd": [
+    "claude plugin install vidmoat-core@vidmoat-skills"
+   ],
+   "req": [
+    "bin:ffmpeg"
+   ],
+   "tr": "Vidmoat editörünün kurgu birikimini açan skill'ler: müziği sesin altına pompalamadan bastırma ve platform LUFS hedefi, sessiz izlenen telefonda okunur altyazı, renk, ritme oturma ve ölü an temizliği; hepsi yalnızca ffmpeg ile.",
+   "ne": "Ses dengesi ve altyazı okunurluğu gibi kurgu inceliklerini otomatikleştirmek için.",
+   "ne_en": "To automate editing details like audio ducking and caption legibility."
+  },
+  {
+   "repo": "0xpratzyy/subtle",
+   "n": "Subtle",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/0xpratzyy/subtle ~/.claude/skills/subtle"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Yerelde animasyonlu altyazı ve ritme oturan şarkı sözü videoları: 35 stil, Whisper ile transkripsiyon (Apple Silicon'da mlx-whisper), yükleme ya da API anahtarı yok; ayrı bir CLI'ı da var.",
+   "ne": "Videolara ücretsiz, yerel animasyonlu altyazı eklemek için.",
+   "ne_en": "For adding free, local animated captions to videos.",
+   "uyari": "Depoda lisans belirtilmemiş; ticari kullanımdan önce yazarla netleştirin.",
+   "uyari_en": "No license is declared in the repo; check with the author before commercial use."
+  },
+  {
+   "repo": "jianshuo/claude-skills",
+   "n": "Video prodüksiyon skill'leri (jianshuo)",
+   "t": "plugin",
+   "c": "video",
+   "pre": [
+    "claude plugin marketplace add jianshuo/claude-skills"
+   ],
+   "cmd": [
+    "claude plugin install wjs-transcribing-audio@claude-skills",
+    "claude plugin install wjs-dubbing-video@claude-skills",
+    "claude plugin install wjs-burning-subtitles@claude-skills"
+   ],
+   "tr": "Video prodüksiyonu için 13 eklentilik pazar: transkripsiyon, altyazı çevirisi, dublaj, altyazı gömme, yerelleştirme, çok kameralı senkron ve kurgu, bölümleme. Komutlar yalnızca üç örneği kurar.",
+   "ne": "Videoları başka dile çevirip dublajlamak ya da çok kameralı kayıtları senkronlamak için.",
+   "ne_en": "For translating and dubbing videos or syncing multicam recordings.",
+   "uyari": "Çince odaklıdır; bazı skill'ler yerel araçlar ya da API anahtarları ister.",
+   "uyari_en": "Chinese-focused; some skills need local tools or API keys."
+  },
+  {
+   "repo": "fal-ai/fal-mcp",
+   "n": "fal MCP",
+   "t": "mcp",
+   "c": "video",
+   "cmd": [
+    "claude mcp add --transport http --scope user fal https://mcp.fal.ai/mcp-relay"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "fal'ın barındırılan MCP sunucusu: Veo, Kling, Seedance gibi 1.000'i aşkın görsel, video, ses ve 3B modelini arar, şema ve fiyat gösterir, üretimi çalıştırıp indirme bağlantısı verir.",
+   "ne": "Tek bağlantıyla çok sayıda üretken video ve görsel modeline erişmek için.",
+   "ne_en": "To reach many generative video and image models through one connection.",
+   "uyari": "Üretimler fal hesabınızdan ücretlendirilir.",
+   "uyari_en": "Generations are billed to your fal account."
+  },
+  {
+   "repo": "fal-ai-community/skills",
+   "n": "fal Community Skills",
+   "t": "plugin",
+   "c": "video",
+   "pid": "fal-ai@fal-community",
+   "pre": [
+    "claude plugin marketplace add fal-ai-community/skills"
+   ],
+   "cmd": [
+    "claude plugin install fal-ai@fal-community"
+   ],
+   "req": [
+    "key"
+   ],
+   "tr": "fal için 36 skill'lik kütüphane: genmedia CLI, model yönlendirme, istem yazımı, sinematografi, hikâye anlatımı, dudak senkronu ve videoya ses ekleme tarifleri.",
+   "ne": "fal üzerinde hangi modeli nasıl istemle kullanacağınızı Claude'a bırakmak için.",
+   "ne_en": "To let Claude choose and prompt the right fal models.",
+   "en": "A 36-skill library for fal: genmedia CLI, model routing, prompting, cinematography, storytelling, lip-sync and video-to-audio recipes.",
+   "uyari": "FAL_KEY ve genmedia CLI gerekir; üretimler ücretlidir.",
+   "uyari_en": "Needs FAL_KEY and the genmedia CLI; generations are paid."
+  },
+  {
+   "repo": "GoogleCloudPlatform/vertex-ai-creative-studio",
+   "n": "Google GenMedia MCP",
+   "t": "mcp",
+   "c": "video",
+   "cmd": [
+    "curl -sL https://raw.githubusercontent.com/GoogleCloudPlatform/genmedia-creative-studio/main/experiments/mcp-genmedia/mcp-genmedia-go/install-online.sh | bash"
+   ],
+   "req": [
+    "key"
+   ],
+   "tr": "Google'ın GenMedia MCP sunucuları: Veo 3/3.1 video, Gemini Image (Nano Banana) görsel, Gemini TTS ve Chirp 3 HD ses, Lyria müzik ve AVTool birleştirme; yanında ses yönetmeni skill'leri.",
+   "ne": "Google Cloud hesabınızdaki Veo, Lyria ve Gemini modellerini Claude'dan kullanmak için.",
+   "ne_en": "To use Veo, Lyria and Gemini models from your Google Cloud account in Claude.",
+   "uyari": "Google Cloud projesi ve Vertex AI erişimi gerekir; üretimler ücretlidir. Kurulum, betiği curl | bash ile çalıştırır; önce içeriğine bakın.",
+   "uyari_en": "Needs a Google Cloud project with Vertex AI access; generations are paid. Installs by piping a script to bash; read it first."
+  },
+  {
+   "repo": "google-gemini/gemini-skills",
+   "n": "Gemini Skills (resmî)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "gemini-skills@gemini-skills",
+   "pre": [
+    "claude plugin marketplace add google-gemini/gemini-skills"
+   ],
+   "cmd": [
+    "claude plugin install gemini-skills@gemini-skills"
+   ],
+   "req": [
+    "key"
+   ],
+   "tr": "Google'ın resmî Gemini API skill'leri: gemini-api-cli ile görsel (Nano Banana), TTS, müzik ve video üretimi; video düzenleme ve referanslı video.",
+   "ne": "Gemini API ile görsel, ses ve video üretimini Claude'dan yapmak için.",
+   "ne_en": "To generate images, audio and video with the Gemini API from Claude.",
+   "uyari": "Gemini API anahtarı gerekir; üretimler ücretlidir.",
+   "uyari_en": "Needs a Gemini API key; generations are paid."
+  },
+  {
+   "repo": "MiniMax-AI/skills",
+   "n": "MiniMax Skills (resmî)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "minimax-skills@minimax-skills",
+   "pre": [
+    "claude plugin marketplace add https://github.com/MiniMax-AI/skills"
+   ],
+   "cmd": [
+    "claude plugin install minimax-skills@minimax-skills"
+   ],
+   "req": [
+    "key",
+    "bin:ffmpeg"
+   ],
+   "tr": "MiniMax'ın skill pazarı: TTS, ses klonu, müzik, metinden ya da görselden video ve uzun, çok sahneli video (minimax-multimodal-toolkit) ile vokalli şarkı ve enstrümantal müzik (minimax-music-gen).",
+   "ne": "Seslendirme, müzik ve video üretimini tek sağlayıcıdan yapmak için; Türkçe ses destekler.",
+   "ne_en": "To get voice, music and video generation from one provider; supports Turkish voices.",
+   "en": "MiniMax's skill marketplace: TTS, voice cloning, music, text- or image-to-video and long multi-scene video (minimax-multimodal-toolkit), plus vocal songs and instrumentals (minimax-music-gen).",
+   "uyari": "MiniMax API anahtarı gerekir; üretimler ücretlidir.",
+   "uyari_en": "Needs a MiniMax API key; generations are paid."
+  },
+  {
+   "repo": "MiniMax-AI/cli",
+   "n": "MiniMax CLI (mmx)",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "npm install -g mmx-cli",
+    "npx -y skills@latest add MiniMax-AI/cli --agent claude-code --global"
+   ],
+   "req": [
+    "node",
+    "key"
+   ],
+   "tr": "MiniMax'ın resmî mmx komut satırı aracı ve ajan skill'i: görsel, video, 30'u aşkın sesle TTS, konuşmadan metne ve müzik.",
+   "ne": "MiniMax'ı MCP yerine hafif bir komut satırı aracıyla kullanmak için (üreticinin önerdiği yol).",
+   "ne_en": "To use MiniMax through a lightweight CLI instead of MCP (the vendor's recommended path).",
+   "uyari": "Depoda lisans belirtilmemiş; MiniMax API anahtarı gerekir ve üretimler ücretlidir.",
+   "uyari_en": "No license is declared in the repo; needs a MiniMax API key and generations are paid."
+  },
+  {
+   "repo": "MiniMax-AI/MiniMax-MCP",
+   "n": "MiniMax MCP",
+   "t": "mcp",
+   "c": "video",
+   "cmd": [
+    "claude mcp add --scope user minimax -e MINIMAX_API_KEY=<anahtarınız> -- uvx minimax-mcp -y"
+   ],
+   "req": [
+    "uv",
+    "key"
+   ],
+   "tr": "MiniMax'ın resmî MCP sunucusu: TTS, ses klonlama ve tasarımı, görsel, Hailuo video ve müzik üretimi.",
+   "ne": "MiniMax üretimlerini MCP araçları olarak kullanmak için.",
+   "ne_en": "To use MiniMax generation as MCP tools.",
+   "uyari": "Üretici artık mmx CLI'ı öneriyor; üretimler ücretlidir.",
+   "uyari_en": "The vendor now recommends the mmx CLI; generations are paid."
+  },
+  {
+   "repo": "higgsfield-ai/skills",
+   "n": "Higgsfield Skills",
+   "t": "plugin",
+   "c": "video",
+   "pid": "higgsfield@higgsfield",
+   "pre": [
+    "claude plugin marketplace add higgsfield-ai/skills"
+   ],
+   "cmd": [
+    "claude plugin install higgsfield@higgsfield"
+   ],
+   "req": [
+    "key"
+   ],
+   "tr": "Higgsfield CLI ile görsel ve video üretimi (Kling, Veo, Sora, Seedance vb.), Soul karakter eğitimi, Marketing Studio, YouTube kapak görseli ve açıklayıcı video skill'leri.",
+   "ne": "Tutarlı karakterli üretken video ve kapak görseli için.",
+   "ne_en": "For generative video with consistent characters, and thumbnails.",
+   "en": "Image and video generation through the Higgsfield CLI (Kling, Veo, Sora, Seedance and more), Soul character training, Marketing Studio, YouTube thumbnails and explainer-video skills.",
+   "uyari": "Etkin ücretli Higgsfield aboneliği ister. skills.sh'teki kurulum sayıları yıldız sayısına göre çok yüksek; temkinli okuyun.",
+   "uyari_en": "Needs an active paid Higgsfield subscription. Its skills.sh install counts are very high relative to its stars; read them with caution."
+  },
+  {
+   "repo": "freepik-company/magnific-plugin",
+   "n": "Magnific (Freepik)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "magnific@magnific",
+   "pre": [
+    "claude plugin marketplace add freepik-company/magnific-plugin"
+   ],
+   "cmd": [
+    "claude plugin install magnific@magnific"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "Magnific'in (eski Freepik) resmî eklentisi ve MCP'si: görsel, 30 saniyeye kadar video, ses, müzik, efekt, vektör ve 3B üretimi, büyütme ve Freepik stok kütüphanesinde arama.",
+   "ne": "Stok görsel aramayı ve üretimi aynı yerden yapmak için.",
+   "ne_en": "To search stock and generate media from one place.",
+   "uyari": "Magnific hesabı ve plan kredisi gerekir; bazı araçlar Premium ister.",
+   "uyari_en": "Needs a Magnific account and plan credits; some tools require Premium."
+  },
+  {
+   "repo": "heygen-com/skills",
+   "n": "HeyGen Skills (resmî)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add heygen-com/skills --agent claude-code --global"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "HeyGen'in resmî skill'leri: avatar oluşturma (heygen-avatar), Video Agent ile video (heygen-video) ve ses klonlu, dudak senkronlu çeviri (heygen-translate, 175'i aşkın dil); OAuth'lu uzak MCP'yi kendiliğinden algılar.",
+   "ne": "Avatarlı sunum videosu ya da videoyu başka dile dudak senkronuyla çevirmek için.",
+   "ne_en": "For avatar presenter videos or lip-synced translation into other languages.",
+   "uyari": "HeyGen hesabı ve plan kredisi gerekir.",
+   "uyari_en": "Needs a HeyGen account and plan credits."
+  },
+  {
+   "repo": "scenario-labs/skills",
+   "n": "Scenario Skills",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add scenario-labs/skills --skill scenario --agent claude-code --global"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "Scenario skill'leri: doğru modeli seçip harcamadan önce fiyat veren, karakter ve marka tutarlılığını koruyan görsel, video, ses, altyazı ve 3B üretimi.",
+   "ne": "Marka ya da karakter tutarlılığı gereken üretken görsel ve video için.",
+   "ne_en": "For generative images and video that must stay on-brand or on-character.",
+   "uyari": "Scenario hesabı gerekir; üretimler ücretlidir.",
+   "uyari_en": "Needs a Scenario account; generations are paid."
+  },
+  {
+   "repo": "AgriciDaniel/banana-claude",
+   "n": "Banana Claude",
+   "t": "plugin",
+   "c": "video",
+   "pid": "banana-claude@banana-claude-marketplace",
+   "pre": [
+    "claude plugin marketplace add AgriciDaniel/banana-claude"
+   ],
+   "cmd": [
+    "claude plugin install banana-claude@banana-claude-marketplace"
+   ],
+   "req": [
+    "key"
+   ],
+   "tr": "Gemini (Nano Banana) ile çalışan 'yaratıcı yönetmen' görsel üretim skill'i: istem planlama, düzenleme ve varyasyon.",
+   "ne": "Videolar için sahne görseli ya da kapak üretmek için.",
+   "ne_en": "For generating scene images or thumbnails for videos.",
+   "uyari": "Gemini API anahtarı gerekir; üretimler ücretlidir.",
+   "uyari_en": "Needs a Gemini API key; generations are paid."
+  },
+  {
+   "repo": "smixs/visual-skills",
+   "n": "Visual Skills (AI film yönetmeni)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add smixs/visual-skills --agent claude-code --global"
+   ],
+   "tr": "Yapay zekâ film yönetmeni skill'leri: sinematik dramaturji (Murch, blocking, montaj) ve Seedance 2 gibi modeller için kesin istem sözdizimi; görsel ve video skill'leri.",
+   "ne": "Üretken video modellerinden sinema dilinde sahneler almak için.",
+   "ne_en": "To get cinema-grade shots out of generative video models.",
+   "uyari": "CC BY 4.0 lisanslı: yeniden dağıtırken atıf gerekir.",
+   "uyari_en": "Licensed CC BY 4.0: attribution required when redistributing."
+  },
+  {
+   "repo": "jnMetaCode/ai-shortfilm-prompts",
+   "n": "AI Short Film Prompts",
+   "t": "plugin",
+   "c": "video",
+   "pid": "ai-shortfilm-prompts@ai-shortfilm-prompts",
+   "pre": [
+    "claude plugin marketplace add jnMetaCode/ai-shortfilm-prompts"
+   ],
+   "cmd": [
+    "claude plugin install ai-shortfilm-prompts@ai-shortfilm-prompts"
+   ],
+   "tr": "Fikirden Sora, Kling, Veo ve Seedance için modele hazır sinematik video istemi üreten skill; 21 tür şablonu.",
+   "ne": "Üretken video modelleri için istem yazımını hızlandırmak için.",
+   "ne_en": "To speed up prompt writing for generative video models."
+  },
+  {
+   "repo": "Square-Zero-Labs/video-prompting-skill",
+   "n": "Video Prompting Skill",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add Square-Zero-Labs/video-prompting-skill --agent claude-code --global"
+   ],
+   "tr": "Video modelleri (MiniMax, Seedance, LTX, Veo, Wan) için istem skill'i ve tutarlı karakter için karakter/ifade sayfası istem akışı.",
+   "ne": "Klipten klibe aynı karakteri korumak için.",
+   "ne_en": "To keep the same character consistent from clip to clip."
+  },
+  {
+   "repo": "calesthio/generative-media-skills",
+   "n": "Generative Media Skills",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add calesthio/generative-media-skills --agent claude-code --global"
+   ],
+   "tr": "Görsel, video, ses, müzik, avatar ve 3B üretimi için 150'yi aşkın araştırma destekli skill: sağlayıcı seçimi, yönetmenlik, belirlenimci kalite kontrolü, hak/köken ve teslim kontrolü.",
+   "ne": "Üretken medya işlerinde sağlayıcı seçimi ve kalite kontrolü için başvuru seti.",
+   "ne_en": "A reference set for provider choice and quality control in generative media work."
+  },
+  {
+   "repo": "cclank/lanshu-create-ai-presenter-video",
+   "n": "Lanshu AI Presenter Video",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "git clone --depth 1 https://github.com/cclank/lanshu-create-ai-presenter-video ~/.claude/skills/lanshu-create-ai-presenter-video"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Konu ya da senaryodan iki yolla video üretir: yetkili bir portreden dudak senkronlu dijital sunucu (varsayılan 9:16) ya da anlatıma zamanlanmış 12 stilden birinde (tebeşir tahtası, çizgi roman, kil vb.) 16:9 animasyonlu açıklayıcı.",
+   "ne": "Sunuculu ya da stilize anlatımlı bilgi videoları için.",
+   "ne_en": "For presenter-led or stylised narrated explainers.",
+   "uyari": "Stilli yol MiniMax API anahtarı (ücretli) ya da kendi ses kaydınızı ister; sunucu yolu için ses, video ve dudak senkronu sağlayıcısı gerekir.",
+   "uyari_en": "The styled path needs a MiniMax API key (paid) or your own recording; the presenter path needs voice, video and lip-sync providers."
+  },
+  {
+   "repo": "elevenlabs/skills",
+   "n": "ElevenLabs Skills (resmî)",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add elevenlabs/skills --agent claude-code --global"
+   ],
+   "req": [
+    "key"
+   ],
+   "tr": "ElevenLabs'in resmî skill'leri: TTS, konuşmadan metne, ses efekti, müzik, ses değiştirici, ses ayrıştırıcı, dublaj ve ses ajanları.",
+   "ne": "Seslendirme, efekt ve müziği Claude'dan ElevenLabs ile üretmek için.",
+   "ne_en": "To produce narration, effects and music with ElevenLabs from Claude.",
+   "uyari": "ELEVENLABS_API_KEY gerekir. ElevenLabs'in ücretsiz planı ticari kullanıma kapalıdır; para kazanan kanalda ücretli plan gerekir.",
+   "uyari_en": "Needs ELEVENLABS_API_KEY. ElevenLabs' free plan doesn't allow commercial use; a monetised channel needs a paid plan."
+  },
+  {
+   "repo": "elevenlabs/plugin",
+   "n": "ElevenLabs eklentisi (resmî)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "elevenlabs@elevenlabs",
+   "pre": [
+    "claude plugin marketplace add elevenlabs/plugin"
+   ],
+   "cmd": [
+    "claude plugin install elevenlabs@elevenlabs"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "ElevenLabs'in kodlama ajanları için yeni resmî eklentisi: OAuth ile bağlanan barındırılan MCP (API anahtarı gerekmez) üzerinden metinden ses ve ses ajanı yönetimi, ayrıca ElevenLabs skill'leri. Arşivlenen elevenlabs-mcp'nin yerini alır.",
+   "ne": "ElevenLabs'i API anahtarı yapıştırmadan bağlamak için.",
+   "ne_en": "To connect ElevenLabs without pasting an API key.",
+   "uyari": "Depoda lisans belirtilmemiş. ElevenLabs'in ücretsiz planı ticari kullanıma kapalıdır; para kazanan kanalda ücretli plan gerekir.",
+   "uyari_en": "No license is declared in the repo. ElevenLabs' free plan doesn't allow commercial use; a monetised channel needs a paid plan."
+  },
+  {
+   "repo": "cartesia-ai/cartesia-mcp",
+   "n": "Cartesia MCP",
+   "t": "mcp",
+   "c": "video",
+   "cmd": [
+    "claude mcp add --transport http --scope user cartesia-mcp https://mcp.cartesia.ai/mcp"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "Cartesia'nın resmî MCP sunucusu: ses listeleme, hız ve duygu ayarlı TTS, konuşmadan metne, ses klonlama, sesi başka dile yerelleştirme ve telaffuz sözlükleri.",
+   "ne": "Düşük gecikmeli, Türkçe destekli bir seslendirme servisi için.",
+   "ne_en": "For a low-latency voice service with Turkish support.",
+   "uyari": "Cartesia hesabı gerekir; kullanım ücretlidir. Depoda lisans belirtilmemiş.",
+   "uyari_en": "Needs a Cartesia account; usage is paid. No license is declared in the repo."
+  },
+  {
+   "repo": "debpalash/VoiceStudio",
+   "n": "VoiceStudio",
+   "t": "arac",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add debpalash/VoiceStudio --agent claude-code --global"
+   ],
+   "tr": "Tamamen yerel, açık kaynak bir ElevenLabs alternatifi: ses klonlama, ses tasarımı, video dublajı, transkripsiyon ve sesli kitap; skill ile ajana bağlanır.",
+   "ne": "Seslendirmeyi bulut servisi olmadan kendi bilgisayarınızda yapmak için.",
+   "ne_en": "To do voice work on your own computer without a cloud service.",
+   "uyari": "Önce macOS ya da Windows masaüstü uygulaması kurulmalı; yerel GPU önerilir. AGPL-3.0 lisanslı: değiştirip hizmet olarak sunarsanız kaynak kodunu paylaşmanız gerekir.",
+   "uyari_en": "Install the macOS or Windows desktop app first; a local GPU is recommended. AGPL-3.0: if you modify it and offer it as a service, you must share the source."
+  },
+  {
+   "repo": "NoizAI/skills",
+   "n": "Noiz Skills",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add NoizAI/skills --full-depth --skill tts --agent claude-code --global"
+   ],
+   "tr": "Noiz skill'leri: Kokoro (yerel) ya da Noiz API ile TTS, zaman çizelgesine hizalı render, süre kontrolü, referans sesle klonlama, video çevirisi ve ses efekti.",
+   "ne": "Seslendirmeyi sahne sürelerine tam oturtmak için.",
+   "ne_en": "To fit narration exactly to scene timings.",
+   "uyari": "Depoda lisans belirtilmemiş. Bulut kullanımı Noiz API anahtarı ister; --backend kokoro ile yerelde çalışır.",
+   "uyari_en": "No license is declared in the repo. Cloud use needs a Noiz API key; runs locally with --backend kokoro."
+  },
+  {
+   "repo": "mirli-ai/soundbox",
+   "n": "Mirli (Soundbox)",
+   "t": "mcp",
+   "c": "video",
+   "cmd": [
+    "claude mcp add --transport http mirli http://127.0.0.1:17494/mcp"
+   ],
+   "req": [
+    "yerelsrv"
+   ],
+   "tr": "Yerelde çalışan ses stüdyosu: ses efekti, sözlü şarkı ve müzik, 45 konuşma modeliyle TTS (Kokoro, Chatterbox, VoxCPM2, Fish S2 Pro), ses klonlama, kanal ayırma ve çok kanallı stüdyo; 49 araçlı MCP.",
+   "ne": "Seslendirme, müzik ve efekti tek bir yerel uygulamadan yönetmek için.",
+   "ne_en": "To handle narration, music and effects from one local app.",
+   "uyari": "Masaüstü uygulaması kurulu ve açık olmalı; GPU önerilir. Model lisansları ayrıdır, ticari kullanım için her modeli ayrı kontrol edin.",
+   "uyari_en": "The desktop app must be installed and running; a GPU is recommended. Model licences differ; check each one for commercial use."
+  },
+  {
+   "repo": "Leonxlnx/earshot",
+   "n": "Earshot",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add Leonxlnx/earshot --agent claude-code --global"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Kodlama ajanları için ses efekti: düz dille istenen sesi bir ses modeli kullanmadan kodla, CPU'da üretir; isteğe bağlı MCP.",
+   "ne": "Videolara telif sorunu olmayan, kodla üretilmiş efekt sesleri eklemek için.",
+   "ne_en": "To add code-generated, rights-free sound effects to videos."
+  },
+  {
+   "repo": "LuminaBench/lumina-sfx",
+   "n": "Lumina SFX",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add LuminaBench/lumina-sfx --agent claude-code --global"
+   ],
+   "tr": "Çevrim dışı ses stüdyosu skill'i: 2.882 düzenlenebilir efekt sesinden tek tuş sesinden katmanlı fırtınaya kadar ses şekillendirir.",
+   "ne": "Kurguya hızlı ve yerel ses efekti eklemek için.",
+   "ne_en": "For adding sound effects to an edit quickly and locally.",
+   "uyari": "Sesler kişisel ve ticari videolarda atıfsız kullanılabilir, ama koleksiyonun yeniden dağıtımı yasaktır.",
+   "uyari_en": "The sounds can be used in personal and commercial videos without attribution, but redistributing the collection is not allowed."
+  },
+  {
+   "repo": "wish-motion/skills",
+   "n": "Wish Motion Skills",
+   "t": "skill",
+   "c": "video",
+   "cmd": [
+    "npx -y skills@latest add wish-motion/skills --agent claude-code --global"
+   ],
+   "tr": "Video, hareket ve ses skill'leri; real-music ile 40'ı aşkın kamu malı (CC0) gerçek enstrüman örneğiyle müzik düzenleme ve hazır müziği dikişsiz uzatma.",
+   "ne": "Telifsiz müziği videonun süresine göre uzatıp düzenlemek için.",
+   "ne_en": "To extend and arrange rights-free music to fit a video's length.",
+   "uyari": "Belgeler Çince. claude-promo yolu ücretli Suno ve yapay zekâ video servisleri ister.",
+   "uyari_en": "Docs are in Chinese. The claude-promo path needs paid Suno and AI video services."
+  },
+  {
+   "repo": "sonilo-ai/skills",
+   "n": "Sonilo Skills",
+   "t": "plugin",
+   "c": "video",
+   "pid": "skills@sonilo-skills",
+   "pre": [
+    "claude plugin marketplace add sonilo-ai/skills"
+   ],
+   "cmd": [
+    "claude plugin install skills@sonilo-skills"
+   ],
+   "req": [
+    "key"
+   ],
+   "tr": "Sonilo'nun lisanslı müzik ve efekt API'si için 13 skill: videoya göre müzik, metinden müzik, videoya göre efekt, otomatik dublaj ve ses kısma (ducking).",
+   "ne": "Videoya uygun, lisanslı müzik ve efekt üretmek için.",
+   "ne_en": "To generate licensed music and effects that fit a video.",
+   "uyari": "Sonilo API anahtarı gerekir; kullanım ücretlidir.",
+   "uyari_en": "Needs a Sonilo API key; usage is paid."
+  },
+  {
+   "repo": "bradautomates/claude-video",
+   "n": "Claude Video (/watch)",
+   "t": "plugin",
+   "c": "video",
+   "pid": "watch@claude-video",
+   "pre": [
+    "claude plugin marketplace add bradautomates/claude-video"
+   ],
+   "cmd": [
+    "claude plugin install watch@claude-video"
+   ],
+   "req": [
+    "bin:python3",
+    "bin:ffmpeg",
+    "bin:yt-dlp"
+   ],
+   "tr": "Claude'a video izleme yeteneği verir: /watch komutu videoyu indirir, kareleri çıkarır, transkripti alır ve hepsini Claude'a verir.",
+   "ne": "Bir videoyu Claude'a izletip özetletmek ya da çözümletmek için.",
+   "ne_en": "To have Claude watch a video and summarise or analyse it."
+  },
+  {
+   "repo": "JuneYaooo/rea-video",
+   "n": "REA Video",
+   "t": "plugin",
+   "c": "video",
+   "pid": "rea-video@rea-video",
+   "pre": [
+    "claude plugin marketplace add JuneYaooo/rea-video"
+   ],
+   "cmd": [
+    "claude plugin install rea-video@rea-video"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Bir videoyu çekim çekim tersine çözümleyip nasıl yeniden yapılacağını VIDEO.md biçiminde anlatır.",
+   "ne": "Beğendiğiniz bir videonun nasıl yapıldığını çekim düzeyinde anlamak için.",
+   "ne_en": "To understand, shot by shot, how a video you like was made."
+  },
+  {
+   "repo": "taoufik123-collab/claude-watch",
+   "n": "Claude Watch",
+   "t": "plugin",
+   "c": "video",
+   "pid": "watch@claude-watch",
+   "pre": [
+    "claude plugin marketplace add taoufik123-collab/claude-watch"
+   ],
+   "cmd": [
+    "claude plugin install watch@claude-watch"
+   ],
+   "req": [
+    "bin:ffmpeg",
+    "bin:yt-dlp"
+   ],
+   "tr": "Sahne değişim kareleri, transkript ve yapılandırılmış rapor üretir; ilk 0–10 saniyedeki kancayı ayrıntılı inceler, Obsidian'a kaydedebilir.",
+   "ne": "Kısa videolarda açılış kancasını çözümlemek için.",
+   "ne_en": "To analyse the opening hook of short videos."
+  },
+  {
+   "repo": "HUANGCHIHHUNGLeo/claude-real-video",
+   "n": "Claude Real Video",
+   "t": "plugin",
+   "c": "video",
+   "pid": "claude-real-video@claude-real-video",
+   "pre": [
+    "claude plugin marketplace add HUANGCHIHHUNGLeo/claude-real-video"
+   ],
+   "cmd": [
+    "claude plugin install claude-real-video@claude-real-video"
+   ],
+   "req": [
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "Sahneye duyarlı, tekrarsız kareler ve zaman damgalı transkriptle herhangi bir dil modelinin video 'izlemesini' sağlar; yerelde çalışır.",
+   "ne": "Uzun videoları az kareyle, bağlamı şişirmeden Claude'a okutmak için.",
+   "ne_en": "To feed long videos to Claude with few frames and little context."
+  },
+  {
+   "repo": "TubeLabHQ/youtube-research-skills",
+   "n": "TubeLab YouTube Research",
+   "t": "plugin",
+   "c": "youtube",
+   "pid": "youtube-research@tubelab",
+   "pre": [
+    "claude plugin marketplace add TubeLabHQ/youtube-research-skills"
+   ],
+   "cmd": [
+    "claude plugin install youtube-research@tubelab"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "TubeLab MCP üzerine 18 skill: aykırı video, niş bulma ve doğrulama, trend raporu, senaryo kırılımı, başlık formülleri, küçük resim konsepti, yorum madenciliği, gelir ve sponsor taraması, kanal risk denetimi.",
+   "ne": "Yeni bir kanal ya da konu için niş ve rakip araştırması yapmak için.",
+   "ne_en": "For niche and competitor research for a new channel or topic.",
+   "uyari": "TubeLab Starter planı (aylık yaklaşık 29 $) gerekir; aramalar kredi harcar.",
+   "uyari_en": "Needs a TubeLab Starter plan (about $29/month); searches use credits."
+  },
+  {
+   "repo": "eat-pray-ai/yutu",
+   "n": "yutu",
+   "t": "arac",
+   "c": "youtube",
+   "cmd": [
+    "brew install yutu",
+    "npx -y skills@latest add eat-pray-ai/yutu --skill youtube-automation --agent claude-code --global"
+   ],
+   "req": [
+    "bin:brew"
+   ],
+   "tr": "Go ile yazılmış YouTube CLI'ı, MCP sunucusu, ajanı ve skill'i: video yükleme ve optimizasyonu, yorum, oynatma listesi, kanal markası, altyazı ve analitik; GitHub Actions da var.",
+   "ne": "YouTube işlerini resmî API üzerinden komut satırından ya da Claude'dan yürütmek için.",
+   "ne_en": "To run YouTube tasks through the official API from the command line or Claude.",
+   "uyari": "Kendi Google Cloud OAuth istemcinizi ve YouTube Data API'yi etkinleştirmeniz gerekir.",
+   "uyari_en": "You need your own Google Cloud OAuth client with the YouTube Data API enabled."
+  },
+  {
+   "repo": "ozansihay/thumbnail-prompt-studio",
+   "n": "Thumbnail Prompt Studio",
+   "t": "plugin",
+   "c": "youtube",
+   "pid": "thumbnail-prompt-studio@ozansihay",
+   "pre": [
+    "claude plugin marketplace add ozansihay/thumbnail-prompt-studio"
+   ],
+   "cmd": [
+    "claude plugin install thumbnail-prompt-studio@ozansihay"
+   ],
+   "tr": "Türkçe, ücretsiz YouTube kapak skill'i: nişte tutan kalıplara göre tetikleyici temelli kapak tasarımı, yüz kimliği kilidi, istem üretimi ya da doğrudan üretim.",
+   "ne": "Türkçe kanallar için kapak görseli fikri ve istemi üretmek için.",
+   "ne_en": "For thumbnail ideas and prompts, built for Turkish-language channels.",
+   "uyari": "Depoda lisans belirtilmemiş. Doğrudan görsel üretimi için bir görsel model erişimi gerekir.",
+   "uyari_en": "No license is declared in the repo. Direct image generation needs access to an image model."
+  },
+  {
+   "repo": "jkawamoto/mcp-youtube-transcript",
+   "n": "YouTube Transcript MCP (jkawamoto)",
+   "t": "mcp",
+   "c": "youtube",
+   "cmd": [
+    "claude mcp add --scope user youtube-transcript -- uvx --from git+https://github.com/jkawamoto/mcp-youtube-transcript mcp-youtube-transcript"
+   ],
+   "req": [
+    "uv"
+   ],
+   "tr": "YouTube videolarının transkriptini getiren MCP sunucusu; uzun transkriptleri sayfalara böler, isteğe bağlı ScrapingAnt vekiliyle engel aşar.",
+   "ne": "Rakip ya da referans videoların metnini Claude'a okutmak için.",
+   "ne_en": "To let Claude read the transcript of competitor or reference videos."
+  },
+  {
+   "repo": "ZeroPointRepo/youtube-skills",
+   "n": "YouTube Skills (TranscriptAPI)",
+   "t": "skill",
+   "c": "youtube",
+   "cmd": [
+    "npx -y skills@latest add ZeroPointRepo/youtube-skills --skill youtube-full --agent claude-code --global"
+   ],
+   "req": [
+    "key"
+   ],
+   "tr": "TranscriptAPI tabanlı skill'ler: transkript, altyazı, video arama, kanal ve oynatma listesi gezme (youtube-full).",
+   "ne": "YouTube transkriptlerini ve aramalarını toplu çekmek için.",
+   "ne_en": "For pulling YouTube transcripts and searches in bulk.",
+   "uyari": "TranscriptAPI anahtarı gerekir; ücretsiz kotanın üstü ücretlidir.",
+   "uyari_en": "Needs a TranscriptAPI key; usage beyond the free tier is paid."
   }
  ],
  "upstream": {
