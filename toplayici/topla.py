@@ -350,6 +350,7 @@ KAT_KURAL = [
     ('finans', r'financ|accounting|invoice|\btax\b|bookkeep|quickbooks|trading|stock market|invest|banking|payroll'),
     ('bilim', r'scien|academic|bioinf|genom|chemi|clinical|life sciences|biolog|research paper'),
     ('guvenlik', r'secur|vulnerab|pentest|owasp|threat|\bcve\b|malware|compliance'),
+    ('threejs', r'three\.?js|react[ -]three[ -]fiber|\br3f\b|threlte|\bwebgpu\b|\bwebxr\b|playcanvas|babylon\.?js|cesiumjs|gaussian.?splat'),
     ('test', r'\btest|playwright|\be2e\b|\bqa\b|browser automation|selenium|cypress'),
     ('inceleme', r'code review|\breview|refactor|\blint|code quality|simplif'),
     ('tasarim', r'design|\bui\b|\bux\b|figma|\bcss\b|tailwind|frontend|landing page|animation'),

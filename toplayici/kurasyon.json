@@ -1274,6 +1274,26 @@
   "plugin_01Ma85WewhZxef8SoWrCbeb2": {
    "ad": "postkey",
    "c": "pazarlama"
+  },
+  "plugin_01PoCJabYgyNHuZF1ZkA8ytS": {
+   "ad": "parallax-threejs",
+   "c": "threejs"
+  },
+  "plugin_01Ptu2RmNBi6TSAKqef2GSD9": {
+   "ad": "playcanvas",
+   "c": "threejs"
+  },
+  "plugin_019fgFiuLxap9tFke1pJtqaD": {
+   "ad": "spaitial-ai",
+   "c": "threejs"
+  },
+  "plugin_01HFDyiTibcdftLbZ5XTDGds": {
+   "ad": "meta-vr",
+   "c": "mobil"
+  },
+  "plugin_01AsYonBSGQ4FSL3Upc89Rif": {
+   "ad": "audiorective",
+   "c": "icerik"
   }
  },
  "resmi": {
@@ -4506,6 +4526,918 @@
    "ne_en": "For pulling YouTube transcripts and searches in bulk.",
    "uyari": "TranscriptAPI anahtarı gerekir; ücretsiz kotanın üstü ücretlidir.",
    "uyari_en": "Needs a TranscriptAPI key; usage beyond the free tier is paid."
+  },
+  {
+   "repo": "CloudAI-X/threejs-skills",
+   "n": "Three.js Skills (CloudAI-X)",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add CloudAI-X/threejs-skills --agent claude-code --global"
+   ],
+   "tr": "three.js r186, React Three Fiber 9.8/drei 10.7 ve gltf-transform 4.5'e göre yazılmış 13 skill: temel kurulum, geometri, malzeme, ışık, doku, animasyon, yükleyiciler, shader, son işleme, etkileşim, performans, R3F ve varlık hattı. Her skill'de WebGPU/TSL bölümü ve eski API'leri düzelten bir 'Common Mistakes' listesi var.",
+   "ne": "Claude'un eski three.js API'leri (RGBELoader, Clock, WebGL1) üretmesini önlemek istediğinde; genel bir three.js ya da R3F projesine başlarken temel paket olarak.",
+   "ne_en": "When you want Claude to stop emitting outdated three.js APIs (RGBELoader, Clock, WebGL1); as the base pack for any three.js or R3F project.",
+   "uyari": "Bu paketin 13 skill'i emiliodominguez/threejs-skills içinde çatal olarak da var; ikisi birlikte kurulursa aynı adlı skill'ler çakışır.",
+   "uyari_en": "The same 13 skills are forked inside emiliodominguez/threejs-skills; installing both causes same-name skill conflicts.",
+   "o": 47,
+   "en": "13 skills for three.js r186 and React Three Fiber: fundamentals, geometry, materials, lighting, textures, animation, loaders, shaders, postprocessing, interaction, performance, R3F and asset pipeline, each with a WebGPU/TSL section.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "EnzeD/r3f-skills",
+   "n": "R3F Skills (EnzeD)",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add EnzeD/r3f-skills --agent claude-code --global"
+   ],
+   "tr": "React Three Fiber için 11 skill: fundamentals, geometry, materials, lighting, textures, loaders, animation, shaders, postprocessing, interaction ve Rapier fiziği. 18 TypeScript örneği tip denetiminden geçiyor; CI'da 11 ana örnek Chromium'da Playwright ile render ediliyor.",
+   "ne": "React Three Fiber 9 / drei 10 ile sahne kurarken; Rapier fiziği, seçici bloom, Suspense ile yükleme gibi R3F'e özgü kararlarda.",
+   "ne_en": "When building scenes with React Three Fiber 9 / drei 10, including Rapier physics, selective bloom and Suspense-based loading decisions.",
+   "uyari": "LICENSE dosyası yok; yalnızca README 'MIT' diyor. skills.sh'te 140 yıldıza karşı ~28K kurulum görünüyor, sayı şişkin olabilir.",
+   "uyari_en": "No LICENSE file; only the README says MIT. skills.sh shows ~28K installs against 140 stars, so the count may be inflated.",
+   "en": "11 React Three Fiber skills (fundamentals, geometry, materials, lighting, textures, loaders, animation, shaders, postprocessing, interaction, Rapier physics) with type-checked TypeScript examples.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "cesartevisual/threejs-skills",
+   "n": "Three.js Skills (cesartevisual)",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add cesartevisual/threejs-skills --agent claude-code --global"
+   ],
+   "tr": "26 kısa skill (çoğu 1,5-3,3 KB): sahne, geometri, malzeme, ışık, WebGPU/TSL, R3F, fizik, parçacık ve Gaussian splat, erişilebilirlik, test, dağıtım, r170'ten r187'ye yükseltme, WebXR, uzamsal ses, BIM/GIS (3D Tiles), ürün görüntüleyici ve oyun. Yükseltme referansı sürüm sürüm API değişikliklerini listeliyor.",
+   "ne": "Mevcut bir three.js projesini yeni sürüme taşırken; erişilebilirlik, test, dağıtım, XR ya da uzamsal veri gibi temel paketlerin atladığı konularda kısa kontrol listesi gerektiğinde.",
+   "ne_en": "When upgrading an existing three.js project to a newer revision, or when you need short checklists for accessibility, testing, deployment, XR or spatial data that base packs skip.",
+   "uyari": "skills.sh'te 33 yıldıza karşı ~28,5K kurulum görünüyor ve depoda yalnızca 3 commit var; sayı şişirilmiş olabilir. Skill'ler kod örneği değil yoğun düzyazı kontrol listesi; CI yalnızca biçim ve bağlantıları denetliyor.",
+   "uyari_en": "skills.sh shows ~28.5K installs against 33 stars and the repo has only 3 commits, so the count may be inflated. Skills are dense prose checklists rather than code examples; CI only checks metadata and links.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "dgreenheck/webgpu-claude-skill",
+   "n": "WebGPU Three.js TSL (Dan Greenheck)",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "webgpu-threejs-tsl@webgpu-threejs-tsl",
+   "pre": [
+    "claude plugin marketplace add dgreenheck/webgpu-claude-skill"
+   ],
+   "cmd": [
+    "claude plugin install webgpu-threejs-tsl@webgpu-threejs-tsl"
+   ],
+   "tr": "three.js WebGPURenderer ve TSL (Three.js Shading Language) için tek skill: düğüm malzemeleri, compute shader, son işleme, WGSL entegrasyonu, cihaz sınırları ve GPU cihaz kaybı. 7 belge, 5 çalışan örnek (GPU parçacık sistemi, atmosferli Dünya) ve 2 proje şablonu içeriyor.",
+   "ne": "WebGPU'ya geçerken ya da TSL ile özel malzeme, compute parçacık veya son işleme efekti yazarken.",
+   "ne_en": "When moving to WebGPU or writing custom TSL materials, compute particles or post-processing effects in three.js.",
+   "uyari": "Son güncelleme Nisan 2026 (r183'e göre); sonraki sürümlerdeki değişiklikler (ör. PostProcessing'in RenderPipeline olması) yok. LICENSE dosyası yok. README'deki `/skill install` komutu Claude Code'da geçersiz; eklenti komutlarını kullanın.",
+   "uyari_en": "Last updated April 2026 (aligned with r183); later changes such as PostProcessing becoming RenderPipeline are missing. No LICENSE file. The README's `/skill install` command does not exist in Claude Code; use the plugin commands.",
+   "o": 48,
+   "req": []
+  },
+  {
+   "repo": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+   "n": "Three.js Awesome Graphics Agent Skills",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add scottstts/Threejs-Awesome-Graphics-Agent-Skills --agent claude-code --global"
+   ],
+   "tr": "Görsel kaliteye odaklı 28 skill: yönlendirici, referans okuma, kamera yönetimi, prosedürel geometri/malzeme/bitki/mimari/gezegen, FFT okyanus, su optiği, hacimsel bulut, atmosfer, kara delik ve solucan deliği efektleri, gölge, GTAO, bloom, ton eşleme ve görsel doğrulama. Her konu için çalışan örnek kod ve varlıklar (okyanus, cam, kumaş, ateş vb.) skill'le birlikte geliyor; ağırlık WebGPU/TSL'de.",
+   "ne": "three.js temellerini bilen ama gerçekçi okyanus, bulut, çimen, cam gibi üst düzey görsel efekt üretmek isteyenler için.",
+   "ne_en": "For people past three.js basics who want high-end visuals such as realistic oceans, clouds, grass or glass.",
+   "uyari": "Skill klasörleri örnek varlıklarla birlikte yaklaşık 84 MB. Üç örnek (yağmur birikintisi, deforme olan kum, yırtılan kot) GPL-3.0 lisanslı; bu örnek kodları ticari projeye kopyalarken dikkat. Depo kendi npx kurucusunu da sunuyor.",
+   "uyari_en": "Skill folders total about 84 MB with example assets. Three examples (wet puddles, deformable sand, tearable denim) are GPL-3.0; take care when copying that code into commercial work. The repo also ships its own npx installer.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "linegel/threejs-complete-set-of-skill",
+   "n": "Three.js WebGPU/TSL Skills (linegel)",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add linegel/threejs-complete-set-of-skill --agent claude-code --global"
+   ],
+   "tr": "three.js r185 WebGPU/TSL için 27 skill: yönlendirici, hata ayıklama, görsel doğrulama, WebGPU yoksa yedek yol, kamera düzenekleri, gölge, AO, bloom, pozlama, gökyüzü/atmosfer, bulut, FFT okyanus, su, yağmur/kar, prosedürel alan/malzeme/geometri/bina/gezegen/bitki/yaratık, hareket sistemleri, parçacık ve kara delik efektleri. Skill'ler adım adım 'tamamlanma ölçütü' ile yazılmış; referans ve fixture dosyaları var.",
+   "ne": "WebGPU/TSL ile birden çok sistemi (okyanus, bulut, bloom gibi) birleştiren ileri düzey sahnelerde, ölçülebilir doğrulama istendiğinde.",
+   "ne_en": "For advanced WebGPU/TSL scenes combining several systems (ocean, clouds, bloom) where measurable validation matters.",
+   "uyari": "Konu başlıklarının çoğu scottstts/Threejs-Awesome-Graphics-Agent-Skills ile aynı adı taşıyor (bloom, spectral-ocean, water-optics, volumetric-clouds vb.); metin farklı. 22 yıldıza karşı ~5,2K kurulum şişkin olabilir. Depo 386 MB ve yapay zekâ ajanı iş notları içeriyor; kurulum yalnızca skills/ klasörünü alır. Seçim listesinde three.js dışı 'product-from-scratch' skill'i de görünebilir.",
+   "uyari_en": "Most topics share names with scottstts/Threejs-Awesome-Graphics-Agent-Skills (bloom, spectral-ocean, water-optics, volumetric-clouds, etc.), though the text differs. ~5.2K installs against 22 stars may be inflated. The repo is 386 MB with AI-agent work logs; installation only takes skills/. A non-three.js 'product-from-scratch' skill may also appear in the selection list.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "emiliodominguez/threejs-skills",
+   "n": "threejs-skills (Emilio Dominguez)",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "threejs-skills@threejs-skills",
+   "pre": [
+    "claude plugin marketplace add emiliodominguez/threejs-skills"
+   ],
+   "cmd": [
+    "claude plugin install threejs-skills@threejs-skills"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "28 skill. Öne çıkanlar: glTF/GLB modelin içeriğini raporlayan, altı açıdan render alan ve öncesi/sonrası piksel farkı çıkaran betikler; siyah, ters ya da dev görünen modelleri teşhis eden rehber; gltf-transform ön ayarlarıyla küçültme; çalışan uygulamayı kod değiştirmeden profilleyen 'scene doctor'; eski three.js/R3F API'lerini bulup düzelten linter. Ayrıca scroll, Rapier, Gaussian splat, WebXR, model-viewer, Poly Haven/Sketchfab indirme ve Tripo ile metinden 3B model. 13 temel skill CloudAI-X paketinden çatallanmış.",
+   "ne": "Bir 3B modeli sayfaya koyarken model siyah, ters ya da çok büyük göründüğünde; modeli küçültmek veya eski three.js kodunu güncellemek gerektiğinde.",
+   "ne_en": "When putting a 3D model on a page and it renders black, inside-out or huge; when shrinking a model or modernising old three.js code.",
+   "uyari": "Tek günde yayımlanmış, 1 yıldızlı yeni depo; skills.sh'teki ~1,8K kurulum şişkin olabilir. 13 temel skill CloudAI-X/threejs-skills ile aynı; ikisini birlikte kurmayın. Model üretimi ücretli TRIPO_API_KEY, Sketchfab indirme SKETCHFAB_TOKEN, format dönüştürme Blender ister; render ve scene doctor için Chrome gerekir. Eklenti kimliği wolffe/three.js-skills ile aynı (threejs-skills@threejs-skills).",
+   "uyari_en": "New single-day repo with 1 star; the ~1.8K skills.sh installs may be inflated. The 13 foundation skills duplicate CloudAI-X/threejs-skills, so do not install both. Model generation needs a paid TRIPO_API_KEY, Sketchfab downloads need SKETCHFAB_TOKEN, format conversion needs Blender, and rendering/scene doctor need Chrome. Its plugin ID equals wolffe/three.js-skills (threejs-skills@threejs-skills)."
+  },
+  {
+   "repo": "wolffe/three.js-skills",
+   "n": "Three.js-Skills (Ciprian Popescu)",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "threejs-skills@threejs-skills",
+   "pre": [
+    "claude plugin marketplace add wolffe/three.js-skills"
+   ],
+   "cmd": [
+    "claude plugin install threejs-skills@threejs-skills"
+   ],
+   "tr": "three.js r187 WebGPU ve TSL için 30 uzman skill: karakter (kamera, girdi, model, yürüme), NGIN oyun motoru betikleri (voksel dünya örneği dahil), megakent ve maglev istasyonu ortamları, boru/sera/tabela geometrisi, cam/metal/boya/pas/su malzemeleri, iç mekân eşleme, çimen, okyanus, gökyüzü, kar ve Jolt fiziğiyle araç sürüşü. Her şey kodla üretiliyor, model dosyası yüklenmiyor.",
+   "ne": "WebGPU'da prosedürel şehir, endüstriyel yapı ya da sürülebilir araçlı açık dünya sahnesi kurarken.",
+   "ne_en": "When building procedural cities, industrial structures or open-world scenes with drivable vehicles on WebGPU.",
+   "uyari": "Yalnızca WebGPU; WebGL yedeği ve GLSL yok. Ekim 2026'da açılmış, 9 yıldızlı yeni depo. Eklenti kimliği emiliodominguez/threejs-skills ile aynı (threejs-skills@threejs-skills); iki pazar birlikte eklenirse karışabilir.",
+   "uyari_en": "WebGPU only; no WebGL fallback and no GLSL. New repo from October 2026 with 9 stars. Its plugin ID equals emiliodominguez/threejs-skills (threejs-skills@threejs-skills), which can clash if both marketplaces are added.",
+   "req": []
+  },
+  {
+   "repo": "iart-ai/webgl-animation-skills",
+   "n": "WebGL Animation Skills (iart.ai)",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "webgl-animation-skills@webgl-animation-skills",
+   "pre": [
+    "claude plugin marketplace add iart-ai/webgl-animation-skills"
+   ],
+   "cmd": [
+    "claude plugin install webgl-animation-skills@webgl-animation-skills"
+   ],
+   "tr": "3 skill: shader-glsl (gradyan, gürültü/fbm, SDF, alan bükme, görsel geçiş, ShaderMaterial bağlantısı), threejs-animation (kamera hareketi, GLTF klipleri, instancing, scroll'a bağlı 3B, R3F, GPU bellek temizliği) ve particle-system (konfeti, kar, akış alanı, curl noise, GPU Points).",
+   "ne": "Web sayfası için animasyonlu shader arka planı, parçacık efekti ya da scroll'a bağlı 3B sahne yaparken.",
+   "ne_en": "When making an animated shader background, particle effect or scroll-linked 3D scene for a web page.",
+   "uyari": "iart.ai'nin 19 paketlik serisinden; README ticari iart.ai ajanına UTM bağlantılarıyla yönlendiriyor (skill dosyalarındaki tanıtım 8 Ara 2026'da kaldırıldı). 86 yıldıza karşı ~13K kurulum şişkin olabilir. Aynı eklenti atlasta bulunan iart-ai/motion-skills pazarından da kurulabiliyor.",
+   "uyari_en": "Part of iart.ai's 19-pack series; the README funnels to the commercial iart.ai agent with UTM links (promo footers were removed from skill files on 8 Dec 2026). ~13K installs against 86 stars may be inflated. The same plugin is also installable from the iart-ai/motion-skills marketplace already in the atlas.",
+   "req": []
+  },
+  {
+   "repo": "gokayfem/shader-skills",
+   "n": "Shader Skills (gokayfem)",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "shader-skills@shader-skills",
+   "pre": [
+    "claude plugin marketplace add gokayfem/shader-skills"
+   ],
+   "cmd": [
+    "claude plugin install shader-skills@shader-skills"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Shadertoy ve WebGL2 için prosedürel GLSL yazdıran tek skill (shader-art-coding): 25 modülde 274 GPU'da test edilmiş GLSL fonksiyonu (SDF, gürültü, ışık, ton eşleme), tek dosyaya paketleyen bundler, glslangValidator ile derleyen denetleyici ve konudan (denizanası, karlı dağ) tekniğe yönlendirme. Depoda 43 etkileşimli shader çalışması ve iki WebGPU dünyası da var. Geliştiricisi Gökay Aydoğan.",
+   "ne": "Raymarching, arazi, bulut, okyanus gibi tam ekran shader sahneleri yazarken ya da WebGL'in reddettiği GLSL hatalarını ayıklarken.",
+   "ne_en": "When writing full-screen shader scenes (raymarching, terrain, clouds, ocean) or debugging GLSL that WebGL rejects.",
+   "uyari": "three.js'e özgü değil, saf GLSL/Shadertoy odaklı. Komut satırı araçları Python 3 ister; derleme denetimi için glslangValidator ayrıca kurulmalı. Eklenti kaynağı deponun kökü olduğundan kurulum ~52 MB indirir.",
+   "uyari_en": "Not three.js-specific; focused on plain GLSL/Shadertoy. The CLI tools need Python 3; compile checks need glslangValidator installed separately. The plugin source is the repo root, so installation downloads ~52 MB."
+  },
+  {
+   "repo": "cazala/webgpu-skill",
+   "n": "WebGPU Skill (cazala)",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add cazala/webgpu-skill --agent claude-code --global"
+   ],
+   "tr": "Çerçeveden bağımsız WebGPU ve WGSL için tek skill: render ve compute pipeline'ları, ping-pong tamponlu simülasyonlar, WGSL bellek düzeni (hizalama, stride), cihaz kaybı, sınırlı geri okuma, uyumluluk ve performans. 8 referans belge ve kopyalanabilir, tipli bir Vite parçacık başlangıç projesi içeriyor.",
+   "ne": "three.js kullanmadan doğrudan WebGPU ile compute simülasyonu, parçacık ya da görüntü işleme yazarken.",
+   "ne_en": "When writing compute simulations, particles or image processing directly on WebGPU without three.js.",
+   "uyari": "Depoda lisans yok (ne LICENSE dosyası ne package.json alanı); yeniden kullanım hakları belirsiz.",
+   "uyari_en": "The repo has no license (no LICENSE file, no package.json field); reuse rights are unclear.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "v2space-labs/shader-for-interfaces",
+   "n": "Shader for Interfaces",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add v2space-labs/shader-for-interfaces --agent claude-code --global"
+   ],
+   "tr": "Ürün arayüzlerine küçük GPU efektleri eklemek için tek skill: CSS, SVG, Canvas 2D, Three.js/WebGL ve WebGPU arasında renderer seçimi, GLSL ve WGSL desenleri, renk yönü, veri yüzeyleri, arayüz entegrasyonu, azaltılmış hareket ve erişilebilirlik, tarayıcıda görsel doğrulama. 11 referans belge.",
+   "ne": "Bir fiyat başlığının arkasına shader, işaretçiye tepki veren arka plan ya da küçük bir veri yüzeyi eklerken; efektin gerçekten gerekip gerekmediğine karar verirken.",
+   "ne_en": "When adding a shader behind a pricing header, a pointer-reactive background or a small data surface to a product UI, and deciding whether the effect is needed at all.",
+   "uyari": "Kapsamı bilerek dar: render hedefi zincirleri, simülasyon durumu ve TSL geçişleri skill'in dışında. İsteğe bağlı olarak 1.0 öncesi vgpu kütüphanesini öneriyor.",
+   "uyari_en": "Deliberately narrow scope: render-target chains, simulation state and TSL migrations are out of scope. It optionally suggests the pre-1.0 vgpu library.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "pmndrs/claude-code-plugin",
+   "n": "pmndrs (Poimandres)",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "pmndrs@pmndrs",
+   "pre": [
+    "claude plugin marketplace add pmndrs/claude-code-plugin"
+   ],
+   "cmd": [
+    "claude plugin install pmndrs@pmndrs"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "React Three Fiber, drei ve zustand'ı geliştiren Poimandres ekibinin resmi eklentisi: docs.pmnd.rs belgelerini ve örnek galerisini sunan uzak bir MCP sunucusu ile Claude'u ezberden yanıt vermek yerine bu belgelere ve çalışan örneklere yönlendiren 2 skill (docs, examples).",
+   "ne": "R3F, drei veya zustand ile çalışırken yanıtların güncel resmi belgeye ve hazır örneklere dayanmasını istediğinde.",
+   "ne_en": "When working with R3F, drei or zustand and you want answers grounded in current official docs and working examples.",
+   "uyari": "MCP sunucusu uzakta çalışıyor (https://docs.pmnd.rs/api/mcp, hesap gerekmez). İçerik henüz az; README eklentinin neler taşıyacağının hâlâ belirlendiğini söylüyor.",
+   "uyari_en": "The MCP server is remote (https://docs.pmnd.rs/api/mcp, no account needed). Content is still small; the README says what the plugin will carry is still being defined."
+  },
+  {
+   "repo": "img2threejs/img2threejs",
+   "n": "img2threejs",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add img2threejs/img2threejs --agent claude-code --global"
+   ],
+   "req": [
+    "node",
+    "bin:python3"
+   ],
+   "tr": "Tek bir referans görseldeki nesneyi ilkel şekiller ve prosedürel gölgelendiricilerle, yalnız koddan oluşan bir Three.js modeline (TypeScript THREE.Group fabrikası) dönüştürür. Pivot, soket ve çarpıştırıcılarla canlandırmaya hazır çıktı verir; her geçişi görsel karşılaştırmayla denetler.",
+   "ne": "Bir ürün, karakter ya da nesne fotoğrafından web sayfasına gömülecek, dosya indirmeyen hafif bir 3B model istendiğinde.",
+   "ne_en": "When you need a lightweight, code-only 3D model of a product, character or object from a photo, to embed in a web page without mesh files.",
+   "uyari": "Kurulum ve işleyiş çok katmanlı (ayrı img2 eklenti düzeni, Python denetim betikleri). Dokulu GLB yolu ücretli Tripo hesabı ve Blender ister; README'de sponsor ve ortaklık bağlantıları var. Projenin kendi kurucusu (npx img2threejs install) bulduğu tüm ajanlara bağlantı kurar.",
+   "uyari_en": "Setup and workflow are layered (separate img2 plugin harness, Python gate scripts). The textured GLB path needs a paid Tripo account and Blender; the README carries sponsor and affiliate links. The project's own installer (npx img2threejs install) links into every agent it finds.",
+   "pre": []
+  },
+  {
+   "repo": "viettranx/3dviz-pro-max",
+   "n": "3Dviz Pro Max",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "3dviz-pro-max@3dviz-pro-max",
+   "pre": [
+    "claude plugin marketplace add viettranx/3dviz-pro-max"
+   ],
+   "cmd": [
+    "claude plugin install 3dviz-pro-max@3dviz-pro-max"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Bir fikri gezilebilir bir 3B sahneye çeviren on adımlı iş akışı; 223 tarif, 440 bilgi kaydı, 22 hazır kit ve Vite + Three.js iskeletiyle gelir. Sahneyi tarayıcıda çalıştırıp kareleri yakalayarak denetler; Blender'ı isteğe bağlı kullanır.",
+   "ne": "Anatomi, mekanik, matematik ya da mimari gibi bir konuyu etkileşimli Three.js sahnesi olarak anlatmak istendiğinde.",
+   "ne_en": "When you want to explain a subject (anatomy, mechanics, math, architecture) as an interactive Three.js scene.",
+   "uyari": "README pazar (marketplace) kurulumunun denenmediğini söylüyor; depo yaklaşık 80 MB ve eklenti kurulumu tümünü klonlar. Ekran yakalama için Playwright, en üst kalite kademesi için Blender gerekir. 8 Kasım 2026 awesome-3d-skills testinde sahneyi Blender'da (scene.blend) kurdu, görünüm puanı 4/5.",
+   "uyari_en": "The README says the marketplace install route is untested; the repo is about 80 MB and the plugin install clones all of it. Frame capture needs Playwright, the top quality tier needs Blender. In the 8 Nov 2026 awesome-3d-skills test it built the scene in Blender (scene.blend), looks score 4/5."
+  },
+  {
+   "repo": "majidmanzarpour/threejs-game-skills",
+   "n": "Three.js Game Skills",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add majidmanzarpour/threejs-game-skills --agent claude-code --global --skill '*'"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Oynanabilir Three.js tarayıcı oyunları için on skill'lik paket: yönetici skill oynanış, grafik, VFX, arayüz, hata ayıklama ve yayın denetimini sırayla çağırır. Vite + TypeScript iskeleti ve Playwright tabanlı denetimlerle gelir.",
+   "ne": "Sıfırdan ya da var olan bir projeden cilalı bir Three.js tarayıcı oyunu çıkarmak istendiğinde.",
+   "ne_en": "When you want a polished, playable Three.js browser game, from scratch or from an existing project.",
+   "uyari": "Çekirdek skill'ler anahtarsız çalışır; 3B model (Tripo), görsel (Gemini) ve ses (ElevenLabs) üretimi için ücretli API anahtarları isteğe bağlıdır.",
+   "uyari_en": "Core skills work without keys; 3D model (Tripo), image (Gemini) and audio (ElevenLabs) generation need optional paid API keys.",
+   "pre": []
+  },
+  {
+   "repo": "lhlGitHub/threejs-architecture-effects",
+   "n": "threejs-architecture-effects",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add lhlGitHub/threejs-architecture-effects --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Tuğla tuğla, kat kat kendini kuran, döndürülebilir bir Three.js bina maketi üretir; prosedürel tuğla, ahşap, kiremit malzemeleri ve 0-1 arası tek bir zaman çizelgesiyle ileri geri sarılabilen yapım animasyonu içerir. Vite + React + Three.js başlangıç projesiyle gelir.",
+   "ne": "Bir yapının adım adım inşasını gösteren etkileşimli web sahnesi istendiğinde.",
+   "ne_en": "When you want an interactive web scene showing a building assemble itself step by step.",
+   "uyari": "Örnek şablon Çin geleneksel mimarisine (saat kulesi) dayalı, arayüz etiketleri Çince. Depoda 24 MB'lık önizleme videosu var. Node 22.13+ gerekir.",
+   "uyari_en": "The bundled template is a traditional Chinese clock tower with Chinese UI labels. The repo includes a 24 MB preview video. Needs Node 22.13+.",
+   "pre": []
+  },
+  {
+   "repo": "sloemo01/diorama",
+   "n": "Diorama",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add sloemo01/diorama --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Ayrıntılı Three.js dioramaları (bir kaide üstünde küçük sahneler) için kapsamlı bir el kitabı ve kod kiti: piksel, çizgili toon ya da ikisinin karışımı görünüm, eklemli oyuncak ölçekli karakterler, belirlenimci kare denetimi.",
+   "ne": "Döndürülebilir, piksel sanatı ya da toon görünümlü küçük 3B sahneler (havuz, pazar, savaş arenası gibi) üretmek istendiğinde.",
+   "ne_en": "When you want small rotatable 3D scenes (a pool, a market, a battle arena) in pixel-art or toon style.",
+   "uyari": "SKILL.md yaklaşık 250 KB, uzun oturum gerektirir. Yazar npm paketiyle kurulumu öneriyor (npx --yes @sloemo/diorama ~/.claude/skills/diorama, yaklaşık 1,6 MB); depo kopyası medya ile 21 MB. Demo sahnelerden biri Pokémon karakterleri içeriyor.",
+   "uyari_en": "SKILL.md is about 250 KB and needs long sessions. The author recommends the npm installer (npx --yes @sloemo/diorama ~/.claude/skills/diorama, about 1.6 MB); a repo copy is 21 MB with media. One demo scene uses Pokémon characters.",
+   "pre": []
+  },
+  {
+   "repo": "Moh4696/open-3d-skills",
+   "n": "Open 3D Skills",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "open-3d-skills@open-3d-skills",
+   "pre": [
+    "claude plugin marketplace add Moh4696/open-3d-skills"
+   ],
+   "cmd": [
+    "claude plugin install open-3d-skills@open-3d-skills"
+   ],
+   "req": [
+    "node",
+    "bin:python3",
+    "bin:ffmpeg"
+   ],
+   "tr": "3B ve animasyonlu web siteleri için dokuz skill: koddan Three.js sahneleri, patlatılmış görünüm, kaydırmayla oynayan film, saydam video, imleci izleyen karakter, ürün reel'i, tarayıcı denetimi ve 60 fps kayıt.",
+   "ne": "Ürün tanıtımı, makine açıklaması ya da kaydırmalı hikâye anlatan 3B bir site kurulurken.",
+   "ne_en": "When building a 3D product, machine-explainer or scroll-story website.",
+   "uyari": "Betikler Python 3.9+ (Playwright, OpenCV), ffmpeg ister. scroll-film, alpha-cutout, cursor-rig ve motion-assets bir görüntü/video üretim servisi (ücretli olabilir) gerektirir. Node'suz kurulum yolu curl | bash.",
+   "uyari_en": "Scripts need Python 3.9+ (Playwright, OpenCV) and ffmpeg. scroll-film, alpha-cutout, cursor-rig and motion-assets need an image/video generation service (may be paid). The no-Node install route is curl | bash."
+  },
+  {
+   "repo": "Moh4696/inkworks-skill",
+   "n": "Inkworks",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "inkworks-skill@inkworks-skill",
+   "pre": [
+    "claude plugin marketplace add Moh4696/inkworks-skill"
+   ],
+   "cmd": [
+    "claude plugin install inkworks-skill@inkworks-skill"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Bir makinenin nasıl çalıştığını teknik çizim görünümlü, etkileşimli bir Three.js sayfasında anlatır: mürekkep çizgili parçalar, numaralı etiketler, adım adım ilerletilebilen ve kaydırılabilen çevrim, canlı ölçüm göstergeleri.",
+   "ne": "Motor, pompa, kilit gibi çevrimli bir mekanizmayı eğitim amaçlı etkileşimli sayfa olarak göstermek istendiğinde.",
+   "ne_en": "When you want an interactive teaching page for a cyclic mechanism such as an engine, pump or lock.",
+   "uyari": "Yerel sunucu ve denetim betikleri Python ister; kayıt araçları Playwright (WebKit) ve ffmpeg gerektirir. Three.js depoya gömülü.",
+   "uyari_en": "The local server and check scripts need Python; the recording tools need Playwright (WebKit) and ffmpeg. three.js is vendored."
+  },
+  {
+   "repo": "Nyxera0x/cutaway",
+   "n": "cutaway",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add Nyxera0x/cutaway --agent claude-code --global",
+    "cd ~/.claude/skills/cutaway && npm install && npx playwright install chromium"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg",
+    "bin:python3"
+   ],
+   "tr": "Tek bir görseldeki robotik hayvan ya da makineyi Three.js'te koddan yeniden kurar; her parça için düğmesi olan, kendini parçalarına ayıran tek dosyalık bir sayfa ve aynı koddan 60 fps, sesli bir film üretir.",
+   "ne": "Bir nesnenin patlatılmış görünümünü hem etkileşimli sayfa hem de sosyal medya filmi olarak istendiğinde.",
+   "ne_en": "When you want an exploded view of an object both as an interactive page and as a social-media film.",
+   "uyari": "Asıl hedef çekilen film; sayfa da çıktı olarak veriliyor. İlk kullanımda skill klasöründe npm install ve Chromium kurulumu gerekir; video için ffmpeg, ses için Python 3.",
+   "uyari_en": "The main goal is the recorded film; the page is delivered as well. First use needs npm install and a Chromium download inside the skill folder; ffmpeg for video, Python 3 for sound.",
+   "pre": []
+  },
+  {
+   "repo": "michaelheina/threejs-cinematic-skill-for-agents",
+   "n": "Three.js Cinematic Skill",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add michaelheina/threejs-cinematic-skill-for-agents --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Bir referans görselden sinema lensiyle çekilmiş gibi görünen gerçek zamanlı Three.js sahnesi kurar: film son işleme zinciri, hacimsel bulutlar, tanrı ışınları, eskitilmiş malzemeler, müziğe göre kesilen planlar ve kare kare 4K render.",
+   "ne": "Bir konsept çiziminden tarayıcıda oynayan sinematik bir sahne ya da fragman istendiğinde.",
+   "ne_en": "When you want a cinematic real-time browser scene or trailer from a concept image.",
+   "uyari": "Ağır sahneler iyi bir GPU ister. Çevrimdışı 4K render ve kodlama için ffmpeg gerekir; örneklerin müzikleri ElevenLabs ile üretilmiş.",
+   "uyari_en": "Heavy scenes need a decent GPU. Offline 4K render and encoding need ffmpeg; the examples' music was made with ElevenLabs.",
+   "pre": []
+  },
+  {
+   "repo": "tsogjavklann/awwwards-3d",
+   "n": "awwwards-3d",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add tsogjavklann/awwwards-3d --agent claude-code --global"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "Awwwards tarzı, kaydırmayla yönetilen 3B web siteleri için Three.js r170 + GSAP ScrollTrigger + Lenis şablonları ve kalıplar sunar; dört hazır HTML şablonu (ürün vitrini, spline kamera, cam nesne) ve proje iskeleti betiği içerir.",
+   "ne": "Kaydırmayla canlanan premium bir 3B açılış sayfası ya da portfolyo kurulurken.",
+   "ne_en": "When building a premium scroll-driven 3D landing page or portfolio.",
+   "uyari": "Yedi aydır güncellenmiyor, sürümler r170'e kilitli. GLB üretimi için isteğe bağlı Blender betiği var.",
+   "uyari_en": "Not updated for seven months; versions are pinned to r170. Optional Blender script for GLB export.",
+   "pre": []
+  },
+  {
+   "repo": "StarKnightt/world-taste",
+   "n": "world-taste",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add StarKnightt/world-taste --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Tarayıcıda gezilebilir 3B dünyalar (Three.js, R3F, WebGPU) için sanat yönetimi süreci: yirmi hazır ışık-renk yönü, Wikimedia'dan referans fotoğraf toplama, sabit kameralardan ekran görüntüsü alıp ölçen tarayıcı denetimi ve WebGPU modül kiti.",
+   "ne": "Bir Three.js dünyasının düz ışıklı, tek yeşilli \"teknoloji demosu\" görünümünden çıkıp gerçek bir yer gibi görünmesi istendiğinde.",
+   "ne_en": "When you want a Three.js world to stop looking like a flat-lit tech demo and read as a real place.",
+   "uyari": "Tarayıcı denetimi projeye Playwright kurmayı gerektirir; referans betiği Wikimedia Commons'a bağlanır.",
+   "uyari_en": "The browser check needs Playwright installed in the project; the refs script connects to Wikimedia Commons.",
+   "pre": []
+  },
+  {
+   "repo": "op7418/guizang-game-skill",
+   "n": "Guizang Game Skill",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add op7418/guizang-game-skill --agent claude-code --global"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Tarayıcıda oynanan, tek HTML dosyasına paketlenebilen üstten görünüşlü 3B aksiyon oyunu (three.js) yaptırmak için aşamalı süreç: araştırma, karakter ve model üretimi, dövüş hissi, efekt, ses ve üç tür paketleme.",
+   "ne": "Kombolu dövüşü, boss savaşı olan bir web 3B aksiyon oyunu yapılmak istendiğinde.",
+   "ne_en": "When you want a browser 3D action game with combos and a boss fight.",
+   "uyari": "Lisans AGPL-3.0; demo oyunun içeriği tüm hakları saklı. Ana belge Çince (İngilizce README var). İyi sonuç için ücretli Tripo, Jimeng ve Suno önerilir; yazar skill'in yalnız bir projede tam denendiğini belirtiyor.",
+   "uyari_en": "AGPL-3.0; the demo game's assets are all rights reserved. Main docs are Chinese (an English README exists). Paid Tripo, Jimeng and Suno are recommended for good results; the author says the skill was fully run on one project only.",
+   "pre": []
+  },
+  {
+   "repo": "PlayableIntelligence/game-creator",
+   "n": "game-creator",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "game-creator@game-creator",
+   "pre": [
+    "claude plugin marketplace add PlayableIntelligence/game-creator"
+   ],
+   "cmd": [
+    "claude plugin install game-creator@game-creator"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Bir oyun fikrinden Phaser (2B) ya da Three.js (3B) tarayıcı oyunu kurar; iskelet, piksel sanat, görsel cila, prosedürel ses, her adımdan sonra tarayıcı QA'sı, yayınlama ve Play.fun ile gelir modeli için 30 skill ve 4 ajan içerir.",
+   "ne": "Kısa sürede yayına hazır basit bir 2B ya da 3B tarayıcı oyunu çıkarmak istendiğinde.",
+   "ne_en": "When you want a simple 2D or 3D browser game shipped quickly.",
+   "uyari": "use-template skill'i varsayılan açık, anonim kullanım telemetrisi gönderir (DO_NOT_TRACK=1 ile kapanır). Eklenti kökündeki settings.json ana ajanı game-creator yapmaya ayarlı. Yayın here.now'a, para kazanma Play.fun'a hesapla bağlanır; Meshy, World Labs, Retro Diffusion skill'leri ücretli anahtar ister. Depo yaklaşık 210 MB.",
+   "uyari_en": "The use-template skill sends opt-out anonymous usage telemetry (disable with DO_NOT_TRACK=1). The plugin-root settings.json sets the main agent to game-creator. Deploys go to here.now and monetization to Play.fun with an account; Meshy, World Labs and Retro Diffusion skills need paid keys. Repo is about 210 MB."
+  },
+  {
+   "repo": "AirsupHQ/machine-skill",
+   "n": "Machine Skill",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add AirsupHQ/machine-skill --agent claude-code --global"
+   ],
+   "req": [
+    "node",
+    "bin:ffmpeg"
+   ],
+   "tr": "Tek satırla tarif edilen bir makineyi gerçek ölçüleri ve küçük bir fizik çözücüsüyle (Brayton çevrimi, pompa eğrisi vb.) tek HTML dosyasında, fotogerçekçi ve etkileşimli bir Three.js simülasyonu olarak kurar; patlatma, kesit, röntgen ve \"kır\" kipleri var, isteğe bağlı 28 saniyelik film kaydeder.",
+   "ne": "Turbofan, roket motoru, saat mekanizması gibi bir makinenin eğitim ya da tanıtım amaçlı etkileşimli simülasyonu istendiğinde.",
+   "ne_en": "When you want an interactive teaching or demo simulation of a machine such as a turbofan, rocket engine or watch movement.",
+   "uyari": "Three.js 0.170 sabitlenmiş bir CDN'den yüklenir. Eleştiri turları için Node + Playwright, film için ffmpeg gerekir; ağır sayfalar iyi GPU ister.",
+   "uyari_en": "three.js 0.170 loads from a pinned CDN. Critic rounds need Node + Playwright, the film needs ffmpeg; heavy pages want a real GPU.",
+   "pre": []
+  },
+  {
+   "repo": "HRuiCcc/RuiC-card-skill",
+   "n": "RuiC Card Skill",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add HRuiCcc/RuiC-card-skill --agent claude-code --global"
+   ],
+   "req": [
+    "bin:python3",
+    "node"
+   ],
+   "tr": "Bir cümle ya da referans görselden dört katmanlı (konu, arka plan, çizgi, yazı) holografik koleksiyon kartı üretir: Blender'da katmanlı derinlik sahnesi kurar, Three.js görüntüleyicide sürüklenip çevrilebilen, açıya göre parlayan tek dosyalık web sayfası ve düzenlenebilir card.blend verir.",
+   "ne": "Kişiye, takıma ya da oyuna özel, tarayıcıda döndürülebilen parlak 3B kart istendiğinde.",
+   "ne_en": "When you want a custom holographic 3D card that rotates and shimmers in the browser.",
+   "uyari": "Katman görsellerini modelin kendisi çizmeli: Claude görsel üretemediği için ayrı bir görüntü üretim aracı gerekir. İlk çalıştırmada Blender taşınabilir sürümünü proje klasörüne indirir. Ana belge Çince (İngilizce README var).",
+   "uyari_en": "The model must draw the layer art itself: Claude cannot generate images, so a separate image generation tool is needed. The first run downloads portable Blender into the project folder. Main docs are Chinese (an English README exists).",
+   "pre": []
+  },
+  {
+   "repo": "Aaryan1524/Visualize",
+   "n": "Visualize",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add Aaryan1524/Visualize --agent claude-code --global",
+    "cd ~/.claude/skills/visualize && npm install"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Tek satırlık bir istekten sesli anlatımlı, adım adım ilerleyen açıklayıcı bir sayfa üretir: fiziksel makineler için Three.js ile 3B kesit (Engine A), algoritma ve sistemler için 2B etkileşimli araçlar (Engine C). Çıktı, çevrimdışı çalışan tek HTML dosyası.",
+   "ne": "Jet motoru, V6 motor gibi bir düzeneği ya da bir algoritmayı sesli, etkileşimli bir derse dönüştürmek istendiğinde.",
+   "ne_en": "When you want to turn a machine (jet engine, V6) or an algorithm into a voiced, interactive lesson.",
+   "uyari": "Node 24+ ve skill klasöründe npm install gerekir; depo yaklaşık 130 MB. Yalnız fiziksel konular 3B (Three.js); kavramsal konular 2B. İki bağımsız alt ajan incelemesi oturum maliyetini artırır.",
+   "uyari_en": "Needs Node 24+ and npm install in the skill folder; repo is about 130 MB. Only physical subjects are 3D (Three.js); conceptual ones are 2D. Two independent subagent reviews add session cost.",
+   "pre": []
+  },
+  {
+   "repo": "JudyZZ/threejs-parallax-skill",
+   "n": "threejs-parallax",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add JudyZZ/threejs-parallax-skill --agent claude-code --global --skill threejs-parallax"
+   ],
+   "tr": "Katmanlı saydam PNG'leri ayrı Three.js düzlemlerine yerleştirip fareyle ve kaydırmayla hareket eden 2.5B paralaks sahnesi kurmayı öğretir; renk uzayı ayarı gibi tuzakları içerir.",
+   "ne": "Elde katmanlara ayrılmış görseller varken bir sayfaya derinlikli paralaks efekti eklenmek istendiğinde.",
+   "ne_en": "When you have layered images and want to add a depth parallax effect to a page.",
+   "uyari": "Tek dosyalık küçük bir skill; demo yok, dokuz aydır güncellenmiyor. Three.js'i esm.sh CDN'inden yükler.",
+   "uyari_en": "A small single-file skill; no demo, not updated for nine months. Loads three.js from the esm.sh CDN.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "Raymondbuilt/papercraft-scrollytelling",
+   "n": "Papercraft Scrollytelling",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add Raymondbuilt/papercraft-scrollytelling --agent claude-code --global"
+   ],
+   "req": [
+    "bin:python3"
+   ],
+   "tr": "2B suluboya kesimlerini kalın karton katmanlarına çevirip kaydırmayla açılan 16:9 Three.js pop-up kitap dioramaları kurar; beş pop-up mekanizması, tilt-shift bulanıklık ve kâğıt sesleri içerir.",
+   "ne": "Resimli bir hikâyeyi kaydırmalı, pop-up kitap görünümlü bir web sahnesine dönüştürmek istendiğinde.",
+   "ne_en": "When you want to turn an illustrated story into a scroll-driven pop-up book web scene.",
+   "uyari": "LICENSE dosyası yalnız başlık ve telif satırından oluşuyor, izin metni yok. Kesim görselleri dışarıda (görüntü üretimiyle) hazırlanmalı. Demo Studio Ghibli'nin Spirited Away'inden hayran çalışması. xikhar/papercraft'tan türetilmiş, SKILL.md kısa.",
+   "uyari_en": "The LICENSE file has only a title and copyright line, no permission text. Cutout art must be prepared separately (e.g. with image generation). The demo is Spirited Away fan art. Derived from xikhar/papercraft; SKILL.md is short.",
+   "pre": []
+  },
+  {
+   "repo": "DmitriyGolub/threejs-devtools-mcp",
+   "n": "Three.js DevTools MCP",
+   "t": "mcp",
+   "c": "threejs",
+   "cmd": [
+    "claude mcp add --scope user threejs-devtools-mcp -- npx -y threejs-devtools-mcp"
+   ],
+   "req": [
+    "node",
+    "yerelsrv"
+   ],
+   "tr": "Çalışan bir Three.js ya da React Three Fiber sayfasına WebSocket köprüsüyle bağlanır; 69 araçla sahne ağacını, malzemeleri, shader'ları, ışıkları, bellek ve performansı canlı inceler, değişiklikleri önce tarayıcıda dener, onaylananları koda dönüştürür.",
+   "ne": "Görünmeyen model, yanlış renk uzayı ya da düşük kare hızı gibi sorunları sahnenin içine bakarak ayıklarken; 3B siteyi mobil için denetlerken ve tanıtım klibi için kare yakalarken.",
+   "ne_en": "Debugging an invisible model, wrong color space or low frame rate by looking inside the live scene; auditing a 3D site for mobile and capturing frames for promo clips.",
+   "uyari": "Geliştirme sunucusu çalışmalı ve sunucunun açtığı tarayıcı sekmesi açık kalmalı; sekme kapanınca araçlar durur.",
+   "uyari_en": "Your dev server must be running and the browser tab the server opens must stay open; closing the tab stops the tools.",
+   "pre": []
+  },
+  {
+   "repo": "Keeno-Corp/paprika3d",
+   "n": "paprika3d",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "paprika3d@paprika3d",
+   "pre": [
+    "claude plugin marketplace add Keeno-Corp/paprika3d"
+   ],
+   "cmd": [
+    "claude plugin install paprika3d@paprika3d"
+   ],
+   "req": [
+    "node",
+    "bin:chrome"
+   ],
+   "tr": "Three.js oyunlarını ve 3B sayfaları başsız Chrome'da açıp canvas içindeki sahneyi okuyan MCP sunucusu ve eklenti: oyunu tuş ve dokunuşla oynatıp test eder, kare süresini ölçer, GLB/USD modelleri denetler; /paprika3d:paprika-make ile tek istekten oyun kurar. 46 skill (sanat stilleri, prosedürel ağaç/bina/kaya, arayüz) de gelir.",
+   "ne": "Ajanın yazdığı Three.js oyununu ya da sayfasını kendi kendine oynatıp ekran görüntüsü, performans ve görsel regresyon kontrolüyle doğrulatmak istediğinde.",
+   "ne_en": "When you want the agent to playtest the three.js game or page it built and verify it with screenshots, performance and visual-regression checks.",
+   "uyari": "Kurulum sayısı ve günlük kullanım için kimliksiz telemetri gönderir (DO_NOT_TRACK=1 ya da PAPRIKA3D_TELEMETRY=0 kapatır); asset_search sorguları assets.keeno.dev'e gider. Her istemde, araç sonrasında ve durmada çalışan kancalar ekler. Görsel/model üretimi kendi fal, OpenAI, Gemini, Meshy ya da Tripo anahtarınla ücretli; yayınlama davetiyeli. Depo çok yeni (9 yıldız).",
+   "uyari_en": "Sends anonymous install and daily-use telemetry (turn off with DO_NOT_TRACK=1 or PAPRIKA3D_TELEMETRY=0); asset_search queries go to assets.keeno.dev. Adds hooks on prompt submit, after tool batches and on stop. Image/model generation is billed to your own fal, OpenAI, Gemini, Meshy or Tripo key; publishing is invite-only. Very new repo (9 stars)."
+  },
+  {
+   "repo": "codepawl/crucible",
+   "n": "Crucible",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "crucible@crucible",
+   "pre": [
+    "claude plugin marketplace add codepawl/crucible"
+   ],
+   "cmd": [
+    "claude plugin install crucible@crucible"
+   ],
+   "req": [
+    "node",
+    "bin:chrome"
+   ],
+   "tr": "Web için hafif bir WebGL2 gerçek zamanlı 3B motoru ve path tracer. Eklenti, ajanın JSON sahne tarifi yazıp ışık, sis, malzeme, GLB varlık ve hareket eklediği, PNG önizleme ve MP4 aldığı MCP sunucusunu ve iki skill'i kurar.",
+   "ne": "Belirli bayt ve bellek bütçesine sığan, web sayfasına gömülecek 3B sahneleri ajanla kurup render almak istediğinde.",
+   "ne_en": "When you want an agent to build and render 3D scenes that embed in a web page within strict byte and memory budgets.",
+   "uyari": "Three.js değil, kendi motoru; 1.0 öncesi olduğundan haftalık sürümlerde API değişebilir. MCP sunucusu yerel Chrome kurulumu ister.",
+   "uyari_en": "Its own engine, not three.js; pre-1.0, so weekly minor releases can change the API. The MCP server needs a local Chrome install."
+  },
+  {
+   "repo": "instruktlabs/kiln",
+   "n": "Kiln",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "kiln-engine@instruktlabs",
+   "pre": [
+    "claude plugin marketplace add instruktlabs/kiln"
+   ],
+   "cmd": [
+    "claude plugin install kiln-engine@instruktlabs"
+   ],
+   "req": [
+    "node"
+   ],
+   "tr": "Ajanın Kiln'in geometri ve malzeme yardımcılarıyla JavaScript yazarak prosedürel 3B varlık ürettiği yerel MCP sunucusu, CLI ve TypeScript motoru; çok açılı render ve yapısal kontroller döndürür, düzenlenebilir kaynak, GLB ve isteğe bağlı three.js çıktısı verir.",
+   "ne": "Three.js oyunu ya da sahnesi için prop, bina, araç gibi varlıkları kodla üretip sonradan revize etmek istediğinde.",
+   "ne_en": "When you need code-authored props, buildings or vehicles for a three.js game or scene and want to revise them later.",
+   "uyari": "Node 22 ya da 24 LTS gerekir. Eklenti kurulum rehberini getirir; motoru ve çalışma alanını kiln-setup-workspace skill'i ayrı klasörlere kurar. Belgeler sürüme sabitli kurulum öneriyor: claude plugin marketplace add instruktlabs/kiln#v1.10.1 --sparse .claude-plugin plugins/kiln-engine",
+   "uyari_en": "Needs Node 22 or 24 LTS. The plugin brings setup guidance; the kiln-setup-workspace skill installs the engine and workspace in separate folders. The docs recommend a version-pinned marketplace: claude plugin marketplace add instruktlabs/kiln#v1.10.1 --sparse .claude-plugin plugins/kiln-engine"
+  },
+  {
+   "repo": "pascalorg/editor",
+   "n": "Pascal Editor",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "pascal-agent-skills@pascal",
+   "pre": [
+    "npm install --global @pascal-app/cli",
+    "claude plugin marketplace add pascalorg/editor"
+   ],
+   "cmd": [
+    "claude plugin install pascal-agent-skills@pascal"
+   ],
+   "req": [
+    "node",
+    "yerelsrv"
+   ],
+   "tr": "React Three Fiber ve WebGPU ile yapılmış, tarayıcıda çalışan açık kaynak bina editörü. Eklenti, ajanın duvar, döşeme, çatı, oda ve mobilyadan oluşan sahneleri okuyup düzenlediği, doğrulayıp kaydettiği MCP sunucusunu ve iki skill'i (pascal-3d, architect) ekler.",
+   "ne": "Kat planı, tadilat ya da bina modelini ajanla tarayıcıda kurmak veya 3B tarama üzerine düzenlenebilir yapı elemanları çizmek istediğinde.",
+   "ne_en": "When you want an agent to build a floor plan, renovation or building model in the browser, or model editable elements over a 3D scan.",
+   "uyari": "Eklentinin yerel sunucusu PATH'te pascal komutunu ister (Node 22.23+). Eklenti barındırılan pascal-hosted sunucusunu da ekler; oturum açılmazsa iş yerelde kalır, barındırılan Architect çalıştırmaları Pascal kredisi harcar. Elle eklenmiş pascal MCP kaydıyla aynı anda kullanılmamalı.",
+   "uyari_en": "The plugin's local server needs the pascal command on PATH (Node 22.23+). It also adds a hosted pascal-hosted server; stay signed out to keep work local, hosted Architect runs spend Pascal credits. Don't run it alongside a manually added pascal MCP entry."
+  },
+  {
+   "repo": "playcanvas/editor-mcp-server",
+   "n": "PlayCanvas Editor MCP",
+   "t": "mcp",
+   "c": "threejs",
+   "cmd": [
+    "claude mcp add --scope user playcanvas -- npx -y @playcanvas/editor-mcp-server"
+   ],
+   "req": [
+    "node",
+    "remote"
+   ],
+   "tr": "Tarayıcıdaki PlayCanvas Editor'ü 130 araçla yöneten resmi MCP sunucusu: varlık, betik, sahne, şablon, animasyon, derleme ve sürüm kontrolü işlemleri yapar; sahneyi başlatıp ekran görüntüsü ve günlükle çalıştığını doğrular.",
+   "ne": "PlayCanvas projesinde sahne kurma, betik ekleme ve oyunu çalıştırıp kontrol etme işlerini ajana yaptırmak istediğinde.",
+   "ne_en": "When you want an agent to build scenes, attach scripts and launch-and-check a PlayCanvas project.",
+   "uyari": "PlayCanvas hesabı ve tarayıcıda açık Editor gerekir; Editor'deki MCP düğmesinden CONNECT yapılmalı ve Chrome'un yerel ağ izni verilmeli. 130 araç tanımı yaklaşık 43 bin token (Claude Code'un araç araması bunu azaltır).",
+   "uyari_en": "Needs a PlayCanvas account and the Editor open in the browser; click CONNECT under the Editor's MCP button and allow Chrome's local-device permission. The 130 tool definitions are about 43k tokens (Claude Code's tool search reduces this).",
+   "pre": []
+  },
+  {
+   "repo": "SerifeusStudio/threlte-mcp",
+   "n": "Threlte MCP",
+   "t": "mcp",
+   "c": "threejs",
+   "cmd": [
+    "claude mcp add --scope user threlte-mcp -- npx -y threlte-mcp"
+   ],
+   "req": [
+    "node",
+    "yerelsrv"
+   ],
+   "tr": "Threlte (Svelte için Three.js) uygulamasına eklenen bir köprü bileşeni üzerinden sahne ağacını okur; nesneleri taşır, malzeme ve GLTF yükler, kamera ön ayarları ve fizik uygular, GLTF'yi optimize edip Threlte/Svelte bileşenine çevirir.",
+   "ne": "Svelte 5 + Threlte projesinde sahneyi ajana canlı inceletip düzenletmek istediğinde.",
+   "ne_en": "When you want an agent to inspect and edit a live scene in a Svelte 5 + Threlte project.",
+   "uyari": "Uygulamaya threlte-mcp paketini kurup Canvas içine <MCPBridgeComponent /> eklemek gerekir (Svelte 5). Az yıldızlı, son güncelleme Ocak 2026; README'de bozuk emoji karakterleri var.",
+   "uyari_en": "You must install threlte-mcp in the app and add <MCPBridgeComponent /> inside the Canvas (Svelte 5). Few stars, last update January 2026; the README has garbled emoji characters.",
+   "pre": []
+  },
+  {
+   "repo": "3dassets-dev/3dassets",
+   "n": "3DAssets.dev",
+   "t": "mcp",
+   "c": "threejs",
+   "cmd": [
+    "claude mcp add --scope user --transport http 3dassets https://3dassets.dev/mcp"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "3dassets.dev kataloğundaki ücretsiz, web için optimize CC0 GLB modelleri ve oyun paketlerini arayıp indirmeyi sağlayan barındırılan MCP sunucusu; kullanım örnekleri ve demo sahneleri de döndürür.",
+   "ne": "Three.js ya da R3F sahnesine lisans derdi olmayan hazır GLB model koymak istediğinde.",
+   "ne_en": "When you want ready-made, license-free GLB models for a three.js or R3F scene.",
+   "uyari": "Sunucu ve katalog dış sitede barındırılıyor; depo yalnızca ince bir köprü. Hesap açma ve model yükleme araçları da var (anahtar yalnızca yükleme için). Çok yeni ve az yıldızlı.",
+   "uyari_en": "The server and catalogue are hosted externally; the repo is only a thin bridge. It also exposes account-creation and upload tools (a key is needed only for uploads). Very new, few stars.",
+   "pre": []
+  },
+  {
+   "repo": "lucas-martinic/polyfork-agents",
+   "n": "Polyfork",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "polyfork@polyfork",
+   "pre": [
+    "claude plugin marketplace add lucas-martinic/polyfork-agents"
+   ],
+   "cmd": [
+    "claude plugin install polyfork@polyfork"
+   ],
+   "req": [
+    "remote"
+   ],
+   "tr": "polyfork.dev'deki 3.000'den fazla düşük poligonlu modeli (çoğu kaydırıcılı createAsset programı) arayan, uyumlu kitleri bulan, arazi verisi ve önizleme sahnesi veren uzak MCP sunucusu ile modelleri gerçek ölçekte yerleştirmeyi öğreten skill.",
+   "ne": "Three.js ya da R3F'de düşük poligonlu oyun dünyası, diorama veya sahneyi hazır kitlerle kurmak istediğinde.",
+   "ne_en": "When you want to build a low-poly game world, diorama or scene in three.js or R3F from ready-made kits.",
+   "uyari": "Bağlayıcı kodu MIT; ücretsiz modellerin mesh dosyaları CC BY 4.0 (atıf zorunlu) ya da Polyfork lisansında, .mjs programlar ve HD sürümler Polyfork lisansında, HD sürümler ücretli Pro planında. Sunucu dış sitede; depo çok yeni.",
+   "uyari_en": "Connector code is MIT; free model meshes are CC BY 4.0 (credit required) or the Polyfork licence, .mjs programs and HD editions are under the Polyfork licence, HD editions need the paid Pro plan. Hosted server; very new repo."
+  },
+  {
+   "repo": "cth9191/blender-to-web",
+   "n": "Blender to Web",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add cth9191/blender-to-web --agent claude-code --global"
+   ],
+   "req": [
+    "bin:blender",
+    "bin:python3",
+    "node"
+   ],
+   "tr": "İki skill: blender-by-parts, bir ölçü dosyasından ajan ekibiyle başsız Blender'da ayrıntılı model kurar ve film render eder; blender-to-web bu modeli görünümünü koruyarak (görünmeyeni kesme, malzeme pişirme, meshopt) canlı bir Three.js sayfasına taşır.",
+   "ne": "Blender'da yapılmış ağır bir modeli ürün ya da tanıtım sayfasında sökülebilir, renklendirilebilir canlı 3B olarak göstermek istediğinde.",
+   "ne_en": "When you want a heavy Blender model shown on a product or launch page as live 3D that can be pulled apart and recoloured.",
+   "uyari": "Blender 5.x, Python 3.10+ ve Pillow gerekir; web betikleri için kurulan blender-to-web/scripts klasöründe bir kez npm install çalıştırılmalı. Tam akış bir gün sürer; kavram görselleri ve isteğe bağlı kiralık GPU ücretli. Varsayılan dal codex/blender-to-web-workflow.",
+   "uyari_en": "Needs Blender 5.x, Python 3.10+ and Pillow; run npm install once in the installed blender-to-web/scripts folder. The full flow takes a day; concept images and optional rented GPUs cost money. Default branch is codex/blender-to-web-workflow.",
+   "pre": []
+  },
+  {
+   "repo": "czlonkowski/blender-web-3d-skill",
+   "n": "blender-web-3d",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "blender-web-3d@blender-web-3d",
+   "pre": [
+    "claude plugin marketplace add czlonkowski/blender-web-3d-skill"
+   ],
+   "cmd": [
+    "claude plugin install blender-web-3d@blender-web-3d"
+   ],
+   "req": [
+    "bin:blender",
+    "node"
+   ],
+   "tr": "Başsız Blender betikleriyle model kurup GLB'ye aktaran, gltf-transform ile küçülten ve özel shader'lı Vite + three.js görüntüleyicide yayımlayan skill; draw call birleştirme, pişmiş ışık haritası ve sessiz aktarım hatalarının çözümlerini içerir.",
+   "ne": "Blender'da betikle model üretip Three.js/Next.js sitesinde hızlı açılan bir 3B görüntüleyiciye koymak istediğinde.",
+   "ne_en": "When you script a model in Blender and want it in a fast-loading three.js/Next.js 3D viewer.",
+   "uyari": "PATH'te Blender (4.x ya da 5.2) ve görüntüleyici şablonu için Node 20+ gerekir. Az yıldızlı.",
+   "uyari_en": "Needs Blender (4.x or 5.2) on PATH and Node 20+ for the viewer template. Few stars."
+  },
+  {
+   "repo": "shi3z/sparkjs-skill",
+   "n": "SparkJS skill",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add shi3z/sparkjs-skill --agent claude-code --global"
+   ],
+   "tr": "Three.js ile çalışan SparkJS Gaussian splat kütüphanesinin API'sini öğreten skill: .ply/.spz/.splat/.sog yükleme, SDF ile splat düzenleme, prosedürel splat, LoD akışı, Dyno shader grafiği ve kamera kontrolleri.",
+   "ne": "Tarayıcıda Gaussian splat sahnesi gösterirken ya da düzenlerken SparkJS kodunu doğru yazdırmak istediğinde.",
+   "ne_en": "When you want correct SparkJS code for showing or editing Gaussian splat scenes in the browser.",
+   "uyari": "Depoda LICENSE dosyası yok, MIT yalnızca README'de yazıyor. SparkJS 2.0.0'a göre yazılmış; Nisan 2026'dan beri güncellenmedi.",
+   "uyari_en": "No LICENSE file in the repo; MIT is stated only in the README. Written for SparkJS 2.0.0; not updated since April 2026.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "danielcanton/webxr-dev-skill",
+   "n": "webxr-dev",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y skills@latest add danielcanton/webxr-dev-skill --agent claude-code --global"
+   ],
+   "tr": "Meta Quest için Three.js ve React Three Fiber (@react-three/xr) ile WebXR geliştirme rehberi: oturum kurulumu, kamera rig'i, kontrolcüler, ışınlanma, VR arayüz panelleri, passthrough, Quest 3 performans bütçesi ve 13 yaygın hata.",
+   "ne": "Bir Three.js/R3F uygulamasına VR/AR desteği eklerken ya da Quest'te görüntü, girdi veya performans sorununu ayıklarken.",
+   "ne_en": "When adding VR/AR to a three.js/R3F app or debugging rendering, input or performance on Quest.",
+   "pre": [],
+   "req": []
+  },
+  {
+   "repo": "wonseokjung/connect-ai-xr",
+   "n": "connect-ai-xr",
+   "t": "skill",
+   "c": "threejs",
+   "cmd": [
+    "npx -y github:wonseokjung/connect-ai-xr install-skill"
+   ],
+   "req": [
+    "node",
+    "bin:chrome"
+   ],
+   "tr": "Tek cümlelik istekten Meta Quest'te açılan WebXR uygulaması kuran skill ve CLI: beş Three.js şablonundan (orrery, oda, ürün vitrini, AR masa, galeri) başlar, başsız Chrome'da hata ve ağırlık kontrolü yapar, Quest için yerel HTTPS adresi sunar.",
+   "ne": "Ürün vitrini ya da galeri gibi basit bir VR/AR deneyimini oyun motoru olmadan Quest'e çıkarmak istediğinde.",
+   "ne_en": "When you want a simple VR/AR experience such as a product showroom or gallery on Quest without a game engine.",
+   "uyari": "Lisans MIT + Commons Clause: kaynak açık ama aracı ya da değeri ondan gelen ücretli hizmeti satmak yasak. Kurulum skill'i algıladığı ajan klasörlerine kopyalar ve ~/.connect-ai altına çalışma zamanı kurar. README'nin yarısı yazarın diğer ürünlerinin tanıtımı; az yıldızlı.",
+   "uyari_en": "Licence is MIT + Commons Clause: source-available, but selling the tool or a paid service whose value comes from it is not allowed. The installer copies the skill into detected agent folders and installs a runtime under ~/.connect-ai. Half the README promotes the author's other products; few stars.",
+   "pre": []
+  },
+  {
+   "repo": "CesiumGS/cesiumjs-skills",
+   "n": "CesiumJS Skills",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "cesiumjs-skills@cesiumjs-skills",
+   "pre": [
+    "claude plugin marketplace add CesiumGS/cesiumjs-skills"
+   ],
+   "cmd": [
+    "claude plugin install cesiumjs-skills@cesiumjs-skills"
+   ],
+   "req": [
+    "node",
+    "bin:chrome"
+   ],
+   "tr": "CesiumJS 1.143 API'sindeki yaklaşık 551 genel sembolü 14 alana bölen resmi skill seti: viewer kurulumu, kamera, varlıklar, 3D Tiles, görüntü katmanları, arazi, malzeme ve özel shader, zaman, uzamsal matematik, etkileşim ve modeller.",
+   "ne": "Tarayıcıda küre, harita, 3D Tiles ya da coğrafi veri görselleştirmesi yapan CesiumJS uygulaması yazarken.",
+   "ne_en": "When writing a CesiumJS app with a globe, maps, 3D Tiles or geospatial visualisation in the browser.",
+   "uyari": "Eklenti her oturum başında yönlendirme metnini bağlama ekleyen bir SessionStart kancası ve başsız Chrome DevTools MCP sunucusu da kurar. Cesium ion içerikleri için ayrıca ion erişim anahtarı gerekir.",
+   "uyari_en": "The plugin also adds a SessionStart hook that injects an orientation text into every session and a headless Chrome DevTools MCP server. Cesium ion content needs an ion access token."
+  },
+  {
+   "repo": "gokayfem/reference-to-game",
+   "n": "Reference to Game",
+   "t": "plugin",
+   "c": "threejs",
+   "pid": "reference-to-game@reference-to-game",
+   "pre": [
+    "claude plugin marketplace add gokayfem/reference-to-game"
+   ],
+   "cmd": [
+    "claude plugin install reference-to-game@reference-to-game"
+   ],
+   "req": [
+    "bin:python3",
+    "node"
+   ],
+   "tr": "Görsel, video, karakter sayfası, eskiz, model ya da yazılı fikirden stilini ve renklerini koruyarak oynanabilir oyun kurduran skill ve CLI; varsayılan hedef Three.js + TypeScript + Vite, referans/uygulama karşılaştırması ve isteğe bağlı fal varlık üretimi içerir, dört çalışan örnek oyunla gelir.",
+   "ne": "Elindeki bir konsept çizimi ya da oyun videosundan görsel kimliği kaybetmeden Three.js oyunu yaptırmak istediğinde.",
+   "ne_en": "When you want a three.js game built from a concept image or gameplay clip without losing its visual identity.",
+   "uyari": "CLI için Python 3.10+ (görseller için Pillow, video için ffmpeg) gerekir. fal ile varlık üretimi isteğe bağlı ve kendi anahtarınla ücretli. Örneklerdeki referans görsellerin ayrı lisansı var.",
+   "uyari_en": "The CLI needs Python 3.10+ (Pillow for images, ffmpeg for video). fal asset generation is optional and billed to your key. Reference art in the examples has separate licensing."
+  },
+  {
+   "repo": "zhuyansen/awesome-3d-skills",
+   "n": "Awesome 3D Skills",
+   "t": "liste",
+   "c": "threejs",
+   "tr": "Blender, Unity, Godot, Unreal, CAD, Three.js/web 3B ve 3B model üretimi için 232 MCP sunucusu ve skill'i türe göre gruplayan, her birine güvenlik notu veren İngilizce/Çince liste; 25'ini uçtan uca test edip süre ve maliyetle öneri sunuyor.",
+   "ne": "Three.js ve web 3B bölümündeki 43 depoya ya da diğer 3B ajan araçlarına toplu bakmak, test sonuçlarını karşılaştırmak istediğinde.",
+   "ne_en": "When you want to browse the 43 repos in its three.js and web 3D section or other 3D agent tools and compare test results.",
+   "uyari": "Güvenlik notları ve canlı sayfa agentskillshub.top sitesine bağlı; liste o sitenin tanıtımını da yapıyor. Kasım 2026'da açıldı.",
+   "uyari_en": "Security grades and the live page belong to agentskillshub.top, which the list also promotes. Created November 2026.",
+   "pre": [],
+   "cmd": [],
+   "req": []
   }
  ],
  "upstream": {
